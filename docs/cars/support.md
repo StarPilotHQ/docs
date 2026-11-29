@@ -1,6 +1,6 @@
 ---
 title: Supported Cars & Vehicle Compatibility
-description: Browse the full StarPilot compatibility list by make, model year, trim, steering and speed control, with Stable, Testing, and dashcam coverage.
+description: Browse the full StarPilot compatibility list by make, model year, trim, steering and speed control, with dashcam coverage.
 ---
 
 # Vehicle Compatibility
@@ -655,15 +655,6 @@ Inventory source [Stable `5ae118400d`](https://github.com/StarPilotHQ/StarPilot/
 | V60 2010-18 | Pilot Assist & Adaptive Cruise Control | No listed minimum | Factory cruise / optional Alpha Long | No listed minimum | Yes | Developer connector |
 | XC40 Recharge 2021-23 | Pilot Assist & Adaptive Cruise Control | No listed minimum | Factory cruise | No listed minimum | Yes | Developer connector |
 
-## Testing additions
-
-These configurations are additional to the Stable list. Development-only entries require the exact stated setup.
-
-| Vehicle | Package or required setup | Lane centering min. | Speed control | Engage min. | Resume from stop | Connector | Channel / status |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Hyundai i30 2026 | Development builds with matching firmware and camera SCC configuration | 11 mph | Factory cruise | — | — | — | Development-only steering; otherwise dashcam |
-| Kia Carnival (with HDA II) 2027 | Highway Driving Assist II | No listed minimum | Factory cruise / optional Alpha Long | No listed minimum | Yes | Hyundai Q connector | Testing only |
-| Leapmotor B10 2025 | Adaptive Cruise Control (ACC) & Lane Centering Control (LCC) | No listed minimum | Factory cruise / optional Alpha Long | No listed minimum | Yes | Developer connector | Testing only |
 
 ## Dashcam only
 
@@ -681,7 +672,6 @@ These configurations record drives. StarPilot steering and speed control are una
 | GMC Yukon 2019-20 | Adaptive Cruise Control (ACC) & LKAS | Stable |
 | Hyundai Ioniq 5 PE (with HDA II & LFA2) 2025-27 | Highway Driving Assist II & Lane Follow Assist 2 | Stable |
 | Hyundai Kona 2022-23 | Smart Cruise Control (SCC) | Stable |
-| Hyundai Kona Electric SE 2023 | Non-SCC | Testing only |
 | Jeep Cherokee 2019-23 | Adaptive Cruise Control (ACC) | Stable |
 | Kia EV9 2025-26 | Smart Cruise Control (SCC) | Stable |
 | Kia Optima Hybrid 2017 | Advanced Smart Cruise Control | Stable |

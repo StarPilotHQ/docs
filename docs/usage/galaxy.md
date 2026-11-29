@@ -141,10 +141,10 @@ Navigation is a driving aid: it does not guarantee the car will complete a route
 ## Steering, speed, and driving preferences
 
 StarPilot offers settings for lateral tuning, driving personalities, curve speed control,
-and **Driving Mode**. Choose **Automatic**, **Chill**, or **End to End** (**E2E**).
-Automatic switches between Chill and End to End using your saved conditions. Availability
-and behavior depend on your vehicle's steering and longitudinal capabilities. See
-[End to End](./operation.md#end-to-end) for how the mode works.
+and **Driving Mode**. Choose **Automatic**, **Chill**, or **Experimental**.
+Automatic switches between Chill and Experimental using your saved conditions. Configure
+them under **Automatic conditions** (see [Driving Mode and Automatic conditions](./settings.md#conditional-experimental-mode-recommended)). Availability
+and behavior depend on your vehicle's steering and longitudinal capabilities.
 
 The experimental **Lane Centering** feature adjusts the model's path using detected lane
 lines when conditions allow. Its settings include **Lane offset**, **Model path preference**,

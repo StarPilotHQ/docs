@@ -62,18 +62,15 @@ Lane-change assistance depends on the minimum-speed setting and vehicle capabili
 | Dark teal | AOL armed and waiting to assist |
 | Teal | Steering assistance without active speed control |
 | Pink | StarPilot speed control only |
-| Green | Steering and speed assistance together, steering with factory cruise, or cruising with E2E as the primary planner |
+| Green | Steering and speed assistance together, or steering with factory cruise |
 | Yellow | Manually selected Chill mode |
-| Orange | Slowing with E2E as the primary planner, or a stop-related state |
+| Orange | A stop-related state |
 | Red | Traffic Mode |
 | Purple | Switchback Mode |
 | Grey | Manual steering or speed override |
 
 Mode and override colors can take precedence over the steering/speed colors. Alerts and
 optional turn-signal or blindspot edge indicators can also change the displayed border.
-
-When [End to End (E2E)](#end-to-end) is the primary planner, the display shows the reason
-for slowing alongside the orange border.
 
 ### Max Speed
 
@@ -156,25 +153,21 @@ hold the vehicle with the brake. This option applies on the next drive.
 
 <span id="experimental-mode"></span>
 
-## End to End
+## Experimental Mode
 
-**Driving Mode** offers **Automatic**, **Chill** and **End to End**.
+**Driving Mode** offers **Automatic**, **Chill** and **Experimental**.
 
-**End to End** (**E2E** on compact displays) lets the driving model influence
-acceleration and braking on supported configurations. The active planner and vehicle limits
-still apply.
+**Experimental** lets the driving model influence acceleration and braking on supported
+configurations. The active planner and vehicle limits still apply.
 
 Behavior varies with the driving model and conditions. It may brake or accelerate
 unexpectedly; stay attentive and ready to take control.
-
-See [End to End acceleration](./settings.md#end-to-end-acceleration) for how the driving
-personalities use the model acceleration boost.
 
 <span id="conditional-experimental-mode"></span>
 
 ## Automatic Driving Mode
 
-**Automatic** switches between **Chill** and **End to End** using your saved conditions.
+**Automatic** switches between **Chill** and **Experimental** using your saved conditions.
 Configure these under **Automatic conditions**.
 
 <span id="cem-widgets-and-meaning"></span>
