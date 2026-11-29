@@ -14,7 +14,17 @@
       {% set icon = config.theme.icon.menu or "material/menu" %}
       {% include ".icons/" ~ icon ~ ".svg" %}
     </label>
-    <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="starpilot-header-brand" aria-label="StarPilot home">StarPilot</a>
+    {% set channel = config.extra.channel %}
+    {% set path = page.url if page and page.url != "404.html" else "" %}
+    <div class="starpilot-header-title">
+      <a href="{{ config.extra.homepage | d(nav.homepage.url, true) | url }}" class="starpilot-header-brand" aria-label="StarPilot home">StarPilot</a>
+      {% if channel == "preview" %}
+        <a class="channel-badge channel-badge--preview" href="{{ config.extra.docs_repo_url }}/pull/{{ config.extra.preview_pr | e }}" title="Preview of docs PR #{{ config.extra.preview_pr | e }}">PR #{{ config.extra.preview_pr | e }}</a>
+      {% endif %}
+      {% if channel == "testing" or (channel == "preview" and config.extra.preview_base != "stable") %}
+        <a class="channel-badge channel-badge--testing" href="/{{ path }}" title="Testing branch documentation. Open this page on stable." aria-label="Testing branch documentation. Open this page on stable.">testing</a>
+      {% endif %}
+    </div>
     {% if config.theme.palette %}
       {% if not config.theme.palette is mapping %}
         {% include "partials/palette.html" %}
