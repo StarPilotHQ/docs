@@ -13,6 +13,8 @@ The docs say what StarPilot does on the version the reader is running. They are 
 - One fact lives in one place. If a detail page covers it, link there instead of repeating it. Keep `usage/galaxy.md` aligned with the feature guides it summarizes.
 - Pages grow only for a real new user-facing capability. A sync that adds many lines and removes none is suspect.
 - If the docs already match the code, change nothing. Maintainers often document features by hand.
+- Safety warnings carry over. When you rename or rewrite a section, keep its warnings about unexpected braking, acceleration, steering or disabled safety systems unless the feature itself is gone.
+- Do not replace a number with one counted a different way (cars vs configurations, makes vs models). If a count looks wrong and you cannot recount it the same way, leave it and record a note.
 
 ## What belongs in the docs
 

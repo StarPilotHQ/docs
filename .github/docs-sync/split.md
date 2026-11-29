@@ -15,7 +15,8 @@ Your StarPilot read tools (`starpilot_read`, `starpilot_grep`) are pinned to the
    - A feature Stable has in a different form: rewrite the sentence to match Stable's labels, defaults and behavior.
 4. Record every removal or rewrite with `add_note(kind=removal)`: what you removed and the evidence (the label and its Stable/Testing counts, or the commit). Pass the commit SHAs when the evidence is a commit.
 5. If you are not sure, leave the text and record `add_note(kind=needs_human)`.
-6. Call `finish` with a short summary.
+6. Do not record notes for pages that were already correct for Stable.
+7. Call `finish` with a short summary.
 
 ## Rules
 
