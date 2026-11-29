@@ -51,3 +51,7 @@ tmp
 
 # AI Agents
 .claude/
+
+# docs sync bot
+.docs-sync-work/
+.docs-sync-gate-*.yml

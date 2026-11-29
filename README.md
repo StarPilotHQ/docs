@@ -87,3 +87,42 @@ Google chooses search titles and rankings; these changes do not guarantee a posi
 See Google's guidance on [page titles](https://developers.google.com/search/docs/appearance/title-link),
 [site names](https://developers.google.com/search/docs/appearance/site-names), and
 [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+## Docs sync bot
+
+`.github/workflows/docs-sync.yml` keeps the `testing` docs branch in step with StarPilot `testing`.
+Every 4 hours it reads the StarPilot commits since the last synced commit, skips internal ones
+(tests, CI, bots, vendored trees; see `.github/docs-sync/paths.yml`), and has an LLM edit the docs to
+match the code. A code-grounded reviewer and a plain-language reader check the edits, then the bot
+opens or updates one rolling PR into `testing`. Merging it advances the sync; closing it skips that
+range. When StarPilot `stable` moves, the bot syncs up to that commit and opens a PR promoting the
+`testing` docs into `main`.
+
+The LLM is any OpenAI-compatible chat-completions endpoint with tool calling, configured like StarBot:
+
+| Name | Kind | Example |
+| --- | --- | --- |
+| `OPENAI_ENDPOINT` | Actions variable | `https://openrouter.ai/api/v1` |
+| `OPENAI_MODEL` | Actions variable | the provider's model id |
+| `OPENAI_API_KEY` | Actions secret | |
+
+The house style and prompts live in `.github/docs-sync/`. The bot's code and prompts always run from
+`main`. Run the tests with `python -m pytest scripts/docs_sync`.
+
+Comment on a bot PR (write access required):
+
+- `/docs-bot revise <instructions>` reworks the PR with your instructions.
+- `/docs-bot create-page <path>` writes a page the bot suggested and adds it to the navigation.
+- `/docs-bot skip <docs/path.md>` drops the bot's edits to one file.
+
+Manual runs (Actions, docs-sync, Run workflow): `append` (default), `fresh` closes the open PR and
+starts over, `dry_run` uploads the diff and PR body as an artifact without pushing. `base_sha` and
+`target_sha` override the StarPilot range.
+
+First-time setup:
+
+1. `git push origin main:testing`
+2. Run docs-sync with mode `split`. It opens a PR into `main` that removes text describing
+   Testing-only behavior, with the evidence for each removal. Review and merge it.
+3. Run docs-sync with mode `split_finalize`. It records the split on `testing` so the removals do not
+   flow into it, and seeds the `docs-sync-state` branch. Scheduled runs start after this.

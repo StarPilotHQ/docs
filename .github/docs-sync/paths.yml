@@ -1,0 +1,41 @@
+include:
+  - openpilot/starpilot/**
+  - openpilot/selfdrive/ui/**
+  - openpilot/selfdrive/controls/**
+  - openpilot/common/params*
+  - opendbc_repo/opendbc/car/**
+  - opendbc_repo/opendbc/safety/modes/**
+  - mapd_repo/**
+  - upstream-sync.json
+  - docs/VEHICLE_COMPATIBILITY.md
+  - docs/CARS.md
+  - RELEASES.md
+  - launch_*.sh
+
+exclude:
+  - "**/tests/**"
+  - "**/test/**"
+  - "**/process_replay/**"
+  - "**/*_test.py"
+  - "**/test_*.py"
+  - .github/**
+  - ci-results/**
+  - services/**
+  - third_party/**
+  - tinygrad*/**
+  - "**/*.lock"
+  - "**/*.onnx"
+  - "**/*.pkl"
+  - "**/*.thneed"
+  - "**/*.png"
+  - "**/*.jpg"
+  - "**/*.webp"
+  - "**/*.wav"
+  - "**/*.ttf"
+  - msgq_repo/**
+  - rednose_repo/**
+  - teleoprtc_repo/**
+  - sentry_sdk_repo/**
+  - jetlink_repo/**
+
+upstream_path: openpilot

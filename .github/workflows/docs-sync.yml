@@ -1,0 +1,101 @@
+name: docs-sync
+
+on:
+  schedule:
+    - cron: "17 */4 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "append: update the rolling PR. fresh: close it and start over. split / split_finalize: one-time bootstrap."
+        type: choice
+        options: [append, fresh, dry_run, split, split_dry_run, split_finalize]
+        default: append
+      base_sha:
+        description: "Override the StarPilot commit to diff from (testing_synced)"
+        type: string
+        default: ""
+      target_sha:
+        description: "Override the StarPilot testing commit to diff to"
+        type: string
+        default: ""
+
+concurrency:
+  group: docs-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Stage bot code from main
+        run: |
+          bot="$RUNNER_TEMP/bot"
+          mkdir -p "$bot"
+          cp -r scripts/docs_sync "$bot/docs_sync"
+          cp -r .github/docs-sync "$bot/config"
+          {
+            echo "BOT=$bot/docs_sync/docs_sync.py"
+            echo "DOCS_SYNC_CONFIG=$bot/config"
+            echo "DOCS_SYNC_DOCS_ROOT=$GITHUB_WORKSPACE"
+            echo "DOCS_SYNC_WORK=$RUNNER_TEMP/docs-sync"
+          } >> "$GITHUB_ENV"
+
+      - run: pip install -r requirements.txt
+
+      - name: Prepare
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ inputs.mode || 'append' }}
+          BASE_SHA: ${{ inputs.base_sha }}
+          TARGET_SHA: ${{ inputs.target_sha }}
+        run: |
+          case "$MODE" in
+            split) python "$BOT" prepare-split ;;
+            split_dry_run) python "$BOT" prepare-split --dry-run ;;
+            split_finalize) python "$BOT" split-finalize ;;
+            *) python "$BOT" prepare --mode "$MODE" --base-sha "$BASE_SHA" --target-sha "$TARGET_SHA" ;;
+          esac
+
+      - name: Write
+        if: steps.prepare.outputs.mode != '' && steps.prepare.outputs.mode != 'none'
+        env:
+          OPENAI_ENDPOINT: ${{ vars.OPENAI_ENDPOINT }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python "$BOT" write
+
+      - name: Finalize
+        if: steps.prepare.outputs.mode != '' && steps.prepare.outputs.mode != 'none'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$BOT" finalize
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docs-sync-${{ github.run_id }}
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/docs-sync/*.json
+            ${{ runner.temp }}/docs-sync/*.md
+            ${{ runner.temp }}/docs-sync/*.patch
+            ${{ runner.temp }}/docs-sync/transcripts/

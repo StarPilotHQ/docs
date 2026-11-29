@@ -1,0 +1,77 @@
+name: docs-bot-command
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+
+jobs:
+  command:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/docs-bot ')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    concurrency:
+      group: docs-bot-command-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Stage bot code from main
+        run: |
+          bot="$RUNNER_TEMP/bot"
+          mkdir -p "$bot"
+          cp -r scripts/docs_sync "$bot/docs_sync"
+          cp -r .github/docs-sync "$bot/config"
+          {
+            echo "BOT=$bot/docs_sync/docs_sync.py"
+            echo "DOCS_SYNC_CONFIG=$bot/config"
+            echo "DOCS_SYNC_DOCS_ROOT=$GITHUB_WORKSPACE"
+            echo "DOCS_SYNC_WORK=$RUNNER_TEMP/docs-sync"
+          } >> "$GITHUB_ENV"
+
+      - run: pip install -r requirements.txt
+
+      - name: Prepare
+        id: prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$BOT" prepare-command
+
+      - name: Write
+        if: steps.prepare.outputs.mode != '' && steps.prepare.outputs.mode != 'none'
+        env:
+          OPENAI_ENDPOINT: ${{ vars.OPENAI_ENDPOINT }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python "$BOT" write
+
+      - name: Finalize
+        if: always() && steps.prepare.outputs.mode != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python "$BOT" finalize
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: docs-bot-command-${{ github.run_id }}
+          if-no-files-found: ignore
+          path: |
+            ${{ runner.temp }}/docs-sync/*.json
+            ${{ runner.temp }}/docs-sync/*.md
+            ${{ runner.temp }}/docs-sync/*.patch
+            ${{ runner.temp }}/docs-sync/transcripts/
