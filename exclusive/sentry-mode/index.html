@@ -81,13 +81,127 @@
     
     
   
+  
   <meta property="og:site_name" content="StarPilot Docs">
+  
   <link rel="icon" href="../../assets/images/galaxy-icon.svg" type="image/svg+xml">
   
   
   <link rel="preload" href="../../assets/fonts/sora/Sora.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../../assets/theme-ui.css">
   <script src="../../assets/theme-loader.js?v=3"></script>
+  
+    <script>
+      try {
+        if (localStorage.getItem("starpilot-testing-banner-dismissed")) {
+          document.documentElement.classList.add("channel-banner-dismissed");
+        }
+      } catch (error) {}
+    </script>
+  
+  <style>
+    :root,
+    html[data-site-theme="galaxy"] {
+      --channel-bg: #120c1d;
+      --channel-fg: #c4bbd1;
+      --channel-link: #d0b3ff;
+      --channel-border: rgba(177, 126, 255, 0.2);
+      --channel-warning-bg: linear-gradient(135deg, #7a4a05, #9a620c);
+      --channel-warning-fg: #fff4dc;
+      --channel-warning-link: #ffe2a0;
+      --channel-warning-border: #f0a92e;
+      --channel-preview-accent: #ad7cff;
+    }
+
+    html[data-site-theme="material"] {
+      --channel-bg: #1b5e20;
+      --channel-fg: rgba(255, 255, 255, 0.86);
+      --channel-link: #fff;
+      --channel-border: rgba(0, 0, 0, 0.12);
+      --channel-warning-bg: #fff3cd;
+      --channel-warning-fg: #5c3c00;
+      --channel-warning-link: #7a4b00;
+      --channel-warning-border: #f5b400;
+      --channel-preview-accent: #1677c8;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      html[data-site-theme="material"] {
+        --channel-bg: #17421b;
+        --channel-border: rgba(255, 255, 255, 0.12);
+        --channel-warning-bg: #3d2e0a;
+        --channel-warning-fg: #fde7a9;
+        --channel-warning-link: #ffd479;
+        --channel-warning-border: #d99a1c;
+        --channel-preview-accent: #7dd3fc;
+      }
+    }
+
+    .md-banner {
+      background: var(--channel-bg);
+      border-bottom: 1px solid var(--channel-border);
+      color: var(--channel-fg);
+    }
+
+    .md-banner__inner {
+      margin: 0.45rem auto;
+    }
+
+    
+
+    
+
+    .channel-banner {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .channel-banner + .channel-banner {
+      margin-top: 0.35rem;
+    }
+
+    .md-typeset .channel-banner p {
+      flex: 1;
+      margin: 0;
+    }
+
+    .md-typeset .channel-banner a.channel-banner__link {
+      color: var(--channel-link);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .md-typeset .channel-banner a.channel-banner__link:hover {
+      color: var(--channel-link);
+      text-decoration-thickness: 0.12em;
+    }
+
+    .channel-banner__icon {
+      flex: none;
+      display: flex;
+    }
+
+    .channel-banner__icon svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      fill: currentcolor;
+    }
+
+    .channel-banner .md-banner__button {
+      margin-inline-start: auto;
+    }
+
+    .md-typeset .channel-banner__action {
+      flex: none;
+      white-space: nowrap;
+    }
+
+    html.channel-banner-dismissed [data-md-component="announce"] {
+      display: none;
+    }
+  </style>
 
   </head>
   
@@ -107,6 +221,30 @@
       
     </div>
     <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+            
+  
+  
+  
+  
+  
+    <div class="channel-banner channel-banner--stable">
+      <span class="channel-banner__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span>
+      <a class="channel-banner__link" href="/testing/exclusive/sentry-mode/">Testing channel docs</a>
+      
+        <button type="button" class="md-banner__button md-icon" data-channel-banner-dismiss aria-label="Don't show this again">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      
+    </div>
+  
+
+          </div>
+          
+        </aside>
       
     </div>
     
@@ -2191,6 +2329,17 @@ parked. Set up monitoring and review events through <a href="../../usage/galaxy/
       <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
       
     
+  
+    <script>
+      document.addEventListener("click", (event) => {
+        if (!event.target.closest("[data-channel-banner-dismiss]")) return;
+        document.documentElement.classList.add("channel-banner-dismissed");
+        try {
+          localStorage.setItem("starpilot-testing-banner-dismissed", "1");
+        } catch (error) {}
+      });
+    </script>
+  
 
   </body>
 </html>
