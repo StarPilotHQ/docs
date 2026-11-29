@@ -1,0 +1,19 @@
+<div class="md-copyright">
+  {% if config.extra.channel == "stable" %}
+    {% set path = page.url if page and page.url != "404.html" else "" %}
+    <div class="md-copyright__highlight channel-footer">
+      <a href="/testing/{{ path }}">Looking for <code>testing</code> branch documentation?</a>
+    </div>
+  {% endif %}
+  {% if config.copyright %}
+    <div class="md-copyright__highlight">
+      {{ config.copyright }}
+    </div>
+  {% endif %}
+  {% if not config.extra.generator == false %}
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  {% endif %}
+</div>

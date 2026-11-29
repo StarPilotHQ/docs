@@ -114,6 +114,7 @@ extra:
   channel: !ENV [DOCS_CHANNEL, stable]
   preview_pr: !ENV [DOCS_PREVIEW_PR, '']
   preview_base: !ENV [DOCS_PREVIEW_BASE, testing]
+  starpilot_sha: !ENV [DOCS_STARPILOT_SHA, '']
   docs_repo_url: https://github.com/StarPilotHQ/docs
   social:
     - icon: fontawesome/brands/discord

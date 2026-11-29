@@ -14,9 +14,11 @@ Preview the docs website locally using:
 
 The site has two channels, each built from its own branch:
 
-- `main` publishes the stable docs at https://wiki.firestar.link/ and describes StarPilot Stable.
-- `testing` publishes https://wiki.firestar.link/testing/ and describes StarPilot Testing. Its pages
-  carry a warning banner linking back to the same page on stable, and search engines are told not to index them.
+- `main` publishes the stable docs at https://wiki.firestar.link/ and describes StarPilot's `stable`
+  branch. The footer links to the same page in the testing docs.
+- `testing` publishes https://wiki.firestar.link/testing/ and describes StarPilot's `testing` branch.
+  Its pages carry a banner naming the StarPilot commit the docs were last synced to, with a link back
+  to the same page on stable, and search engines are told not to index them.
 
 Make changes that apply to Stable on `main`. Each publish run merges `main` into `testing`; when
 that merge conflicts, it opens a `docs-backmerge` PR into `testing` to resolve by hand.
@@ -34,7 +36,8 @@ pushes branches has to start it with `gh workflow run publish.yml`.
 
 `mkdocs.yml` reads the channel from environment variables so it stays identical on both branches:
 `DOCS_CHANNEL` (`stable`, `testing` or `preview`), `DOCS_SITE_URL`, `DOCS_BRANCH`,
-`DOCS_PREVIEW_PR` and `DOCS_PREVIEW_BASE`. To build the testing channel locally:
+`DOCS_PREVIEW_PR`, `DOCS_PREVIEW_BASE` and `DOCS_STARPILOT_SHA` (the commit shown in the testing
+banner; `publish.yml` reads it from the newest `Docs-Sync-Range` trailer on the branch). To build the testing channel locally:
 
 ```bash
 DOCS_CHANNEL=testing DOCS_SITE_URL=https://wiki.firestar.link/testing/ DOCS_BRANCH=testing mkdocs build

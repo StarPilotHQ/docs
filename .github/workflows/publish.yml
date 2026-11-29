@@ -113,6 +113,16 @@ jobs:
             (cd "$tree" && env "$@" mkdocs build -d "$GITHUB_WORKSPACE/$out")
           }
 
+          starpilot_sha() {
+            local sha
+            sha=$(git log -n 300 --format=%B "$1" |
+              sed -nE 's/^Docs-Sync-Range: [0-9a-f]{40}\.\.([0-9a-f]{40})$/\1/p' | head -n 1)
+            if [ -z "$sha" ]; then
+              sha=$(git show origin/docs-sync-state:state.json 2>/dev/null | jq -r '.testing_synced // empty')
+            fi
+            echo "$sha"
+          }
+
           keep_previous() {
             if git cat-file -e "origin/gh-pages:$1" 2>/dev/null; then
               git archive origin/gh-pages "$1" | tar -x -C site
@@ -123,7 +133,8 @@ jobs:
 
           if git rev-parse --verify -q origin/testing >/dev/null; then
             if ! build_tree testing origin/testing site/testing \
-              DOCS_CHANNEL=testing DOCS_SITE_URL="${SITE_URL}testing/" DOCS_BRANCH=testing; then
+              DOCS_CHANNEL=testing DOCS_SITE_URL="${SITE_URL}testing/" DOCS_BRANCH=testing \
+              DOCS_STARPILOT_SHA="$(starpilot_sha origin/testing)"; then
               echo "::error::The testing docs failed to build; republishing the previous testing build."
               rm -rf site/testing
               keep_previous testing
@@ -140,7 +151,8 @@ jobs:
             status=ok
             if ! build_tree "pr-$number" "refs/remotes/pr/$number" "$out" \
               DOCS_CHANNEL=preview DOCS_SITE_URL="${SITE_URL}preview/pr-$number/" DOCS_BRANCH="$head" \
-              DOCS_PREVIEW_PR="$number" DOCS_PREVIEW_BASE="$preview_base"; then
+              DOCS_PREVIEW_PR="$number" DOCS_PREVIEW_BASE="$preview_base" \
+              DOCS_STARPILOT_SHA="$(starpilot_sha "refs/remotes/pr/$number")"; then
               echo "::warning::The preview for PR #$number failed to build."
               status=failed
               rm -rf "$out"
