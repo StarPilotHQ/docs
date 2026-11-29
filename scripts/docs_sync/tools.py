@@ -38,6 +38,7 @@ class RunContext:
   approved_page: dict | None = None
   skip_files: frozenset[str] = frozenset()
   changed_pages: tuple[str, ...] = ()
+  focus_pages: tuple[str, ...] = ()
 
   @property
   def docs_dir(self) -> Path:
@@ -277,6 +278,8 @@ class Toolbox:
     rel = doc_rel(self.ctx, target)
     if rel in self.ctx.skip_files or f"docs/{rel}" in self.ctx.skip_files:
       raise ToolError(f"{rel} was excluded from this pull request by a maintainer")
+    if self.ctx.focus_pages and rel not in self.ctx.focus_pages:
+      raise ToolError(f"this pass covers only {', '.join(self.ctx.focus_pages)}; record other pages with add_note(kind=needs_human)")
     if not old:
       raise ToolError("old must not be empty")
     text = target.read_text()
@@ -336,16 +339,21 @@ class Toolbox:
     if kind == "missing_page":
       resolve_doc(self.ctx, doc_path, must_exist=False)
     known = {c.sha for c in self.ctx.commits} | {c.sha for _, c in self.ctx.dependency_commits}
-    full = []
+    full, refs = [], []
     for sha in shas or []:
       match = [k for k in known if len(sha) >= 7 and k.startswith(sha)]
-      if len(match) != 1:
-        raise ToolError(f"{sha} does not identify one commit in scope")
-      full.append(match[0])
+      if len(match) == 1:
+        full.append(match[0])
+      else:
+        refs.append(str(sha)[:40])
     note = {"kind": kind, "text": text.strip(), "doc_path": (doc_path or "").removeprefix("docs/") or None, "shas": full}
+    if refs:
+      note["refs"] = refs
     if kind == "missing_page":
       note |= {"title": title, "nav_after": nav_after.removeprefix("docs/")}
     self.notes.append(note)
+    if refs:
+      return f"noted; {', '.join(refs)} kept as plain references because they are not StarPilot commits in scope"
     return "noted"
 
   def report_finding(self, category: str, file: str, text: str, line: int | None = None,

@@ -14,7 +14,7 @@ import docs_sync
 import lint
 import prbody
 from gitio import Repo, write_branch_files
-from llm import AgentCapReached, LLMClient, LLMError, run_agent
+from llm import LLMClient, LLMError, run_agent
 from paths import PathRules
 from tools import RunContext, Toolbox, nav_insert, ToolError
 
@@ -287,9 +287,9 @@ def test_add_note_validates(docs_root):
   box = Toolbox(make_ctx(docs_root), "writer")
   assert box.call("add_note", {"kind": "bogus", "text": "x"}).startswith("error")
   assert "missing_page needs" in box.call("add_note", {"kind": "missing_page", "text": "x"})
-  assert "does not identify" in box.call("add_note", {"kind": "source", "text": "x", "shas": ["deadbeef"]})
+  assert "kept as plain references" in box.call("add_note", {"kind": "source", "text": "x", "shas": ["deadbeef"]})
   assert box.call("add_note", {"kind": "needs_human", "text": "recapture screenshot", "doc_path": "docs/faq.md"}) == "noted"
-  assert box.notes[0]["doc_path"] == "faq.md"
+  assert box.notes[-1]["doc_path"] == "faq.md"
 
 
 def test_unknown_tool_and_bad_args(docs_root):
@@ -452,8 +452,8 @@ def test_agent_requires_tool_calling(docs_root):
 def test_agent_step_cap(docs_root):
   replies = [tool_reply("list_docs", {}, f"c{i}") for i in range(3)]
   client = LLMClient("https://llm.example/v1", "k", "m", opener=FakeHTTP(replies), sleep=lambda s: None)
-  with pytest.raises(AgentCapReached):
-    run_agent(client, "s", "u", Toolbox(make_ctx(docs_root), "writer"), max_steps=3)
+  result = run_agent(client, "s", "u", Toolbox(make_ctx(docs_root), "writer"), max_steps=3)
+  assert result.capped and result.steps == 3
 
 
 def test_non_retryable_http_error(docs_root):
@@ -681,3 +681,26 @@ def test_reader_findings_scoped_to_changed_lines():
   assert not docs_sync.in_scope({"file": "usage/settings.md", "line": None}, scope)
   assert not docs_sync.in_scope({"file": "faq.md", "line": 11}, scope)
   assert "usage/settings.md: lines 11, 12" in docs_sync.reader_prompt(scope)
+
+
+def test_add_note_keeps_unmatched_refs(docs_root):
+  box = Toolbox(make_ctx(docs_root), "split")
+  out = box.call("add_note", {"kind": "removal", "text": "Removed End to End naming", "doc_path": "faq.md", "shas": ["749bb60"]})
+  assert out.startswith("noted;") and box.notes[0]["refs"] == ["749bb60"] and box.notes[0]["shas"] == []
+  body = prbody.render(prbody.merge_record(None, {"base": "a" * 40, "target": "a" * 40, "notes": box.notes}), "T")
+  assert "`749bb60`" in body
+
+
+def test_focus_pages_limit_edits(docs_root):
+  box = Toolbox(make_ctx(docs_root, focus_pages=("faq.md",)), "split")
+  assert "covers only faq.md" in box.call("edit_doc", {"path": "usage/settings.md", "old": "Other text.", "new": "x"})
+  assert box.call("edit_doc", {"path": "faq.md", "old": "# FAQ", "new": "# Questions"}) == "edited"
+
+
+def test_split_batches_by_page():
+  plan = {"role": "split", "base": "a" * 40, "target": "a" * 40, "compare_rev": "b" * 40, "commits": [], "dependency_commits": [], "evidence": {
+    "labels_only_in_testing": [{"label": "End to End", "doc_lines": ["docs/usage/galaxy.md:144", "docs/usage/operation.md:161"]}],
+    "docs_files_since_cut": ["docs/usage/settings.md", "docs/cars/support.md"]}}
+  batches = docs_sync.writer_batches(plan, 8)
+  assert [b["focus_pages"] for b in batches] == [["cars/support.md", "usage/galaxy.md"], ["usage/operation.md", "usage/settings.md"]]
+  assert "Work only on these pages: cars/support.md, usage/galaxy.md" in docs_sync.writer_prompt(batches[0])

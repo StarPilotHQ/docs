@@ -47,7 +47,7 @@ def render(record: dict, title_line: str) -> str:
     for path in sorted(by_file):
       out.append(f"\n**`{path}`**")
       for note in by_file[path]:
-        links = " ".join(sha_link(s) for s in note.get("shas", []))
+        links = " ".join([sha_link(s) for s in note.get("shas", [])] + [f"`{r}`" for r in note.get("refs", [])])
         label = "Removed: " if note["kind"] == "removal" else ""
         out.append(f"- {label}{note['text']} {links}".rstrip())
 

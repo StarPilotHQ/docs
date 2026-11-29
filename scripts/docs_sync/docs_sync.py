@@ -437,7 +437,7 @@ def build_ctx(plan: dict, sp: Repo, rules: PathRules, work: Path) -> RunContext:
     commits=[commit_from(c) for c in plan.get("commits", [])],
     dependency_commits=[(name, commit_from(c)) for name, c in plan.get("dependency_commits", []) if name in deps],
     dependencies=deps, compare_rev=plan.get("compare_rev"), approved_page=plan.get("approved_page"),
-    skip_files=frozenset(plan.get("skip_files", [])),
+    skip_files=frozenset(plan.get("skip_files", [])), focus_pages=tuple(plan.get("focus_pages", ())),
   )
 
 
@@ -452,8 +452,21 @@ def commit_lines(plan: dict) -> str:
   return "\n".join(rows) or "(none)"
 
 
+def split_pages(plan: dict) -> list[str]:
+  evidence = plan.get("evidence") or {}
+  pages = {line.split(":", 1)[0].removeprefix("docs/") for c in evidence.get("labels_only_in_testing", []) for line in c["doc_lines"]}
+  pages |= {p.removeprefix("docs/") for p in evidence.get("docs_files_since_cut", [])}
+  return sorted(p for p in pages if p.endswith(".md"))
+
+
 def writer_batches(plan: dict, size: int) -> list[dict]:
-  if plan["role"] != "writer" or plan.get("instructions") or plan.get("approved_page"):
+  if plan.get("instructions") or plan.get("approved_page"):
+    return [plan]
+  if plan["role"] == "split":
+    pages = split_pages(plan)
+    chunks = [pages[i:i + 2] for i in range(0, len(pages), 2)]
+    return [{**plan, "focus_pages": chunk, "batch": f"{n} of {len(chunks)}"} for n, chunk in enumerate(chunks, 1)] or [plan]
+  if plan["role"] != "writer":
     return [plan]
   items = [("", c) for c in plan.get("commits", [])] + [(name, c) for name, c in plan.get("dependency_commits", [])]
   if len(items) <= size:
@@ -469,7 +482,10 @@ def writer_batches(plan: dict, size: int) -> list[dict]:
 
 def writer_prompt(plan: dict, findings: list[str] | None = None) -> str:
   parts = []
-  if plan.get("batch"):
+  if plan.get("focus_pages"):
+    parts.append(f"This is pass {plan['batch']}. Work only on these pages: {', '.join(plan['focus_pages'])}. Other passes "
+                 "cover the rest. Record problems you notice on other pages with add_note(kind=needs_human).")
+  elif plan.get("batch"):
     parts.append(f"This is batch {plan['batch']} of the commits in this run. Other batches run separately, and earlier "
                  "batches may already have edited pages: read a page before editing it, and do not redo their work.")
   if plan["role"] == "split":
@@ -560,6 +576,7 @@ def changed_pages(repo: Repo) -> list[str]:
   return [line.removeprefix("docs/") for line in out.splitlines() if line.endswith(".md") and (ROOT / line).exists()]
 
 
+CAPPED: list[str] = []
 STEP_DEFAULTS = {"writer": 40, "split": 80, "reviewer": 25, "reader": 12, "fix": 30}
 
 
@@ -587,6 +604,8 @@ def run_role(client: LLMClient, plan: dict, role: str, system_files: tuple[str, 
                      token_budget=env_int("DOCS_SYNC_TOKEN_BUDGET", 4_000_000),
                      transcript=work / "transcripts" / f"{tag}.json")
   log.info("%s finished in %d steps, %d tokens: %s", tag, result.steps, result.tokens, result.summary[:300])
+  if result.capped:
+    CAPPED.append(tag)
   return box
 
 
@@ -674,10 +693,13 @@ def cmd_write(args) -> None:
 
   diff = docs_diff(repo)
   result["changed"] = bool(diff.strip())
-  result["notes"] = notes
   result["findings"] = [f for f in findings if f["severity"] == "binding"]
   result["lint"] = lint_left
-  result["draft"] = bool(result["findings"] or lint_left)
+  for tag in CAPPED:
+    notes.append({"kind": "needs_human", "text": f"The {tag} pass stopped at its budget before finishing, so its coverage "
+                  "may be incomplete. Check the pages it touched and anything it did not reach.", "doc_path": None, "shas": []})
+  result["notes"] = notes
+  result["draft"] = bool(result["findings"] or lint_left or CAPPED)
   result["stats"] = diff_stats(repo)
   (work / "diff.patch").write_text(repo.run("diff", "HEAD", "--", "docs", "mkdocs.yml"))
   (work / "result.json").write_text(json.dumps(result, indent=1))

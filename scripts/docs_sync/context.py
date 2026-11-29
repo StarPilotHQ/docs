@@ -163,5 +163,7 @@ def evidence_pack(docs_root: Path, repo: Repo, stable: str, testing: str, rules:
     if counts["testing"] > 0 and counts["stable"] == 0:
       candidates.append({"label": label, "doc_lines": where, **counts})
   since = repo.commit_date(since_rev)
-  doc_commits = docs_repo.run("log", f"--since={since}", "--format=%h %an %cI %s", "origin/main", "--", "docs").strip()
-  return {"labels_only_in_testing": candidates, "docs_commits_since_stable_cut": doc_commits.splitlines()}
+  doc_commits = docs_repo.run("log", f"--since={since}", "--format=%h %an %cI %s", "refs/remotes/origin/main", "--", "docs").strip()
+  doc_files = docs_repo.run("log", f"--since={since}", "--name-only", "--format=", "refs/remotes/origin/main", "--", "docs").split()
+  return {"labels_only_in_testing": candidates, "docs_commits_since_stable_cut": doc_commits.splitlines(),
+          "docs_files_since_cut": sorted(set(doc_files))}

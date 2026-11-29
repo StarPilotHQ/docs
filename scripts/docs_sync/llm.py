@@ -17,10 +17,6 @@ class LLMError(RuntimeError):
   pass
 
 
-class AgentCapReached(LLMError):
-  pass
-
-
 def completions_url(endpoint: str) -> str:
   endpoint = endpoint.rstrip("/")
   if endpoint.endswith("/chat/completions"):
@@ -84,6 +80,7 @@ class AgentResult:
   steps: int
   tokens: int
   messages: list[dict] = field(default_factory=list)
+  capped: bool = False
 
 
 def truncate(text: str, limit: int = TOOL_RESULT_LIMIT) -> str:
@@ -147,14 +144,16 @@ def run_agent(client: LLMClient, system: str, user: str, toolbox, max_steps: int
       if toolbox.finished is not None:
         return AgentResult(toolbox.finished, step, tokens, messages)
       if tokens > token_budget * 1.25:
-        raise AgentCapReached(f"token budget {token_budget} exceeded after {step} steps")
+        log.warning("token budget %d exceeded after %d steps; keeping the work so far", token_budget, step)
+        return AgentResult(f"stopped at the token budget after {step} steps", step, tokens, messages, capped=True)
       if not finish_forced and (step >= max_steps - 2 or tokens > token_budget):
         messages.append({"role": "user", "content": FINISH_NOW})
         finish_forced = nudged = True
       elif not nudged and (step >= int(max_steps * 0.6) or tokens > token_budget * 0.6):
         messages.append({"role": "user", "content": WRAP_UP})
         nudged = True
-    raise AgentCapReached(f"no finish after {max_steps} steps")
+    log.warning("no finish after %d steps; keeping the work so far", max_steps)
+    return AgentResult(f"stopped at the {max_steps}-step cap", max_steps, tokens, messages, capped=True)
   finally:
     if transcript is not None:
       transcript.parent.mkdir(parents=True, exist_ok=True)
