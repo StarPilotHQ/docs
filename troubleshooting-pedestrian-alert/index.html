@@ -194,6 +194,44 @@
       color: var(--channel-link);
     }
 
+    .starpilot-header-title {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow: hidden;
+    }
+
+    .starpilot-header-title .starpilot-header-brand {
+      flex: 0 1 auto;
+    }
+
+    .channel-badge {
+      flex: none;
+      padding: 0.1rem 0.45rem;
+      border: 1px solid var(--channel-warning-border);
+      border-radius: 0.3rem;
+      background: var(--channel-warning-bg);
+      color: var(--channel-warning-fg);
+      font-family: var(--md-code-font-family, monospace);
+      font-size: 0.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .channel-badge:hover,
+    .channel-badge:focus-visible {
+      color: var(--channel-warning-link);
+      text-decoration: underline;
+    }
+
+    .channel-badge--preview {
+      border-color: var(--channel-preview-accent);
+      border-style: dashed;
+    }
+
     .md-copyright .channel-footer {
       margin-bottom: 0.4rem;
     }
@@ -242,7 +280,13 @@
       
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
     </label>
-    <a href=".." class="starpilot-header-brand" aria-label="StarPilot home">StarPilot</a>
+    
+    
+    <div class="starpilot-header-title">
+      <a href=".." class="starpilot-header-brand" aria-label="StarPilot home">StarPilot</a>
+      
+      
+    </div>
     
     
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
