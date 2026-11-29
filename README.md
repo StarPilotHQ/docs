@@ -10,6 +10,36 @@ Preview the docs website locally using:
 2. Navigate to http://localhost:8000
 3. When finished, `Ctrl+C` the docker command to stop the server.
 
+## Channels and previews
+
+The site has two channels, each built from its own branch:
+
+- `main` publishes the stable docs at https://wiki.firestar.link/ and describes StarPilot Stable.
+- `testing` publishes https://wiki.firestar.link/testing/ and describes StarPilot Testing. Its pages
+  carry a warning banner linking back to the same page on stable, and search engines are told not to index them.
+
+Make changes that apply to Stable on `main`. Each publish run merges `main` into `testing`; when
+that merge conflicts, it opens a `docs-backmerge` PR into `testing` to resolve by hand.
+
+Every open PR from a branch in this repository gets a preview at
+`https://wiki.firestar.link/preview/pr-<number>/`, plus a comment linking the preview and the pages
+the PR changes. Previews rebuild on each push and are removed when the PR closes. PRs from forks get
+no preview, because their workflow runs cannot write to GitHub Pages. Push the branch to this
+repository instead if you need one.
+
+`.github/workflows/publish.yml` rebuilds stable, testing and every preview on each run, then
+force-pushes the result to `gh-pages`. It runs on pushes to `main` and `testing`, on PR updates,
+and on `workflow_dispatch`. Pushes made with `GITHUB_TOKEN` trigger nothing, so automation that
+pushes branches has to start it with `gh workflow run publish.yml`.
+
+`mkdocs.yml` reads the channel from environment variables so it stays identical on both branches:
+`DOCS_CHANNEL` (`stable`, `testing` or `preview`), `DOCS_SITE_URL`, `DOCS_BRANCH`,
+`DOCS_PREVIEW_PR` and `DOCS_PREVIEW_BASE`. To build the testing channel locally:
+
+```bash
+DOCS_CHANNEL=testing DOCS_SITE_URL=https://wiki.firestar.link/testing/ DOCS_BRANCH=testing mkdocs build
+```
+
 ## Galaxy screenshots
 
 Use collapsed `??? example "See this in Galaxy: …"` blocks near the relevant instructions.
