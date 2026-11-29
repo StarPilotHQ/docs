@@ -1,0 +1,135 @@
+{
+ "range": [
+  "5ae118400dc20c19eed04bc151069d7c37398967",
+  "b13976776a6d1028d65e4226bb78a431f0e18d9a"
+ ],
+ "notes": [
+  {
+   "kind": "source",
+   "text": "StarPort troubleshooting step 3 now says the send-logs page warns when the comma runs a StarPilot fork and names the fork's repository, and tells the reader to check the fork is current with StarPilotHQ or share logs with the fork's maintainer. Backed by commit b9f349c72d (fork/repo flag surfaced to log-help.js; the page already points at Send StarPort logs).",
+   "doc_path": "exclusive/starport.md",
+   "shas": [
+    "b9f349c72df375d0d7eac7dce8364c05e7d5477b"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Could not confirm from code whether the Connections Page Polish commit (2f508d507c) changed any Galaxy labels a driver would notice; the diff is mostly CSS reorganization and tests. If it renamed or moved anything on the Galaxy Access & Install screens, the Galaxy Access section of usage/galaxy.md and the companion-apps pages (usage/companion-apps/android.md, ios.md) may need label updates. A screenshot check of the current Access & Install page would settle it.",
+   "doc_path": "usage/galaxy.md",
+   "shas": []
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit 139d8cbe03 makes stop-release tolerate Model Y launch-prediction noise so Conditional Cruise releases more reliably from a stop on Model Y. usage/operation.md (Conditional Chill Mode section) does not mention car-specific release behavior, so I added nothing; if that section ever lists release conditions, Model Y may deserve a line. Behavior should be confirmed on a Model Y before documenting.",
+   "doc_path": "usage/operation.md",
+   "shas": []
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit 5e7287a796 keeps verified steering evidence from shorter windows in the FLM offroad processor. usage/galaxy.md's Tools table lists \"Tuning and Analysis | FLM Auto Learn results and live plots\" but no page documents FLM Auto Learn itself, so there is no place to state the new collection behavior. If a maintainer wants this covered, a dedicated FLM Auto Learn page would be the home; needs on-road verification first.",
+   "doc_path": "usage/galaxy.md",
+   "shas": []
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit 749878055a introduces a device-wide simple/advanced preference but makes no toggle use it, so no driver-visible behavior exists yet and no page was edited. If a later batch turns specific toggles simple or advanced, document those toggles with their on-screen labels and update usage/settings.md and usage/galaxy.md together. I could not confirm any on-screen label or menu change from this commit.",
+   "doc_path": null,
+   "shas": []
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commits 7ff81a0ffb and 12b51d0308 refine when Subaru Always On Lateral stays armed across an early paddle denial and paddle-exit gear transitions. usage/operation.md describes AOL generically (armed, active or paused, pedal and Cancel/OFF behavior vehicle-dependent), which still matches the code, so no edit was made. The full diffs were unavailable in this run, so I could not confirm whether a specific Subaru behavior is worth documenting; check if a Subaru AOL page should cover arming around paddle presses.",
+   "doc_path": null,
+   "shas": []
+  },
+  {
+   "kind": "needs_human",
+   "text": "Not edited in this batch, diffs were elided before I could read them fully: f2b5c13620 (2018 Yukon XL CC wheelbase), 1317718b6d (ninth-gen Accord steering damping), 542b4f463a (Ioniq 6 highway steering damping), 3670055c6b (Subaru SNG counter handling), aadc1f5700 (VASM logging). These look like internal tuning, fingerprinting or logging that no docs page covers; a human may want to confirm no behavior section (for example per-car tuning notes or support-table trim entries) needs updating.",
+   "doc_path": null,
+   "shas": []
+  },
+  {
+   "kind": "needs_human",
+   "text": "The range adds recognition of the 2023 Kona Electric SE in dashcam mode and support for the 2023 Kona Electric SE with conventional (non-SCC) cruise. cars/support.md has no matching row: \"Kona Electric Non-SCC\" covers 2019 only and the other Kona Electric rows list SCC. I could not confirm the table values (connector letter, engage minimum, resume from stop, and whether it belongs in the Stable list or the Testing section) before the budget cutoff, so no row was written. A maintainer should check the fingerprints and car params and add the row.",
+   "doc_path": "cars/support.md",
+   "shas": [
+    "33f726c85db70b3544e3fc8eb8aef12bcb8f69f7",
+    "8c34e34701e4d87f1f547969225e729137207e4d"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Dashcam-mode recognition of the 2023 Kona Electric SE depends on which openpilot/car port list the support page's dashcam note references, and that page section was outside the budget I had left. If cars/support.md has a dashcam footnote or list of dashcam-only vehicles, it likely needs the 2023 Kona Electric SE added there too.",
+   "doc_path": "cars/support.md",
+   "shas": [
+    "33f726c85db70b3544e3fc8eb8aef12bcb8f69f7"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "The Kona commits restore steering requests on the Panda host transport, the stopping ramp, and cruise display synchronization, which reads as fixes to internal control behavior rather than a change a driver would see in the docs. No page I read describes different behavior. If any Kona-specific page has a workaround for lost steering requests or a wrong cruise display, that page may need an edit.",
+   "doc_path": "cars/support.md",
+   "shas": [
+    "06ea4e19137b0f201fd7f13290780b2b821dfbae",
+    "ebb76dce4e0ab7cec5339212a2b761487ddda067"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "The commit softens Palisade HDA II friction feedback in the lateral policy (larger friction threshold at highway speeds on shallow steering requests, applied only when the driver is not steering). No docs page I found describes Palisade steering tuning, so there is nothing to edit. No on-road behavior change a driver would see in the docs.",
+   "doc_path": "cars/support.md",
+   "shas": [
+    "250c0917bb55e52207eaba5297212cd1ef235420"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "The commit restores parked PID steering evidence and checkpoint replay in offroad controller checks (a testing tool). This is internal tooling, not something a driver sees, so no docs change was made.",
+   "doc_path": "cars/support.md",
+   "shas": [
+    "3ca28e6f24f7f316d95383ad0c587f27bd3255d3"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Both RAV4 radar commits touch configure_radar() and the ARS510 receiver selection: the object-list receiver (ars510_radar.py) and its ARS510_FUSED flag were removed, and the ACC-target receiver is kept under alpha long's radar disable (UDS CommunicationControl). No docs page mentions ARS510, configure_radar, or Toyota radar handling, so I found nothing to edit. A maintainer should confirm no Toyota or RAV4 page describes a radar disable behavior that changed.",
+   "doc_path": "cars/support.md",
+   "shas": [
+    "7f8c0301d57a91765c07798a4eb181b8abd68b89",
+    "a147e084dc6225d77ff117831d8d83702e603f2d"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Galaxy settings rows can carry an advanced level: code sets level=SettingLevel.ADVANCED on some rows (openpilot/starpilot/galaxy/device_settings.py) and galaxy-setting-row.js shows an \"Advanced control\" marker on those labels. I could not confirm whether advanced rows are hidden, filtered by a saved settings-level preference, or only marked, or whether the on-device settings UI exposes a matching preference. Please open Galaxy and the device Settings to check what a driver sees, then decide whether usage/galaxy.md or usage/settings.md should document it.",
+   "doc_path": null,
+   "shas": [
+    "c33241ba7e896f642b896c3c3e0b1cbb27b60f8e"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Conditional-mode launch behavior changed in launch_geometry.py: launches resume on sustained straight model launches, and gradual launches get confirmation while acceleration builds. No existing docs page describes launch-from-standstill behavior or its confirmation (usage/settings.md and usage/operation.md cover Automatic conditions and Enhanced Stops but not launches). Please confirm the on-road behavior and on-screen wording, then decide whether this needs its own section and where it belongs.",
+   "doc_path": null,
+   "shas": [
+    "e8cab3328224c43eb23f83be15f67e23f70cfa2b",
+    "0413e9baa97045521f23299f955bc6803e33a4f5"
+   ]
+  }
+ ],
+ "skipped": 17,
+ "commits": 32,
+ "findings": [],
+ "lint": [],
+ "stats": {
+  "added": 1,
+  "removed": 1,
+  "files": 1
+ },
+ "unexpanded": [],
+ "truncated": true,
+ "dependency_truncated": false,
+ "kind": "sync",
+ "draft": false,
+ "skip_files": []
+}

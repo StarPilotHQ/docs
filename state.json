@@ -1,5 +1,11 @@
 {
   "testing_synced": "5ae118400dc20c19eed04bc151069d7c37398967",
   "stable_promoted": "5ae118400dc20c19eed04bc151069d7c37398967",
-  "pending": null
+  "pending": {
+    "pr": 35,
+    "target": "b13976776a6d1028d65e4226bb78a431f0e18d9a",
+    "kind": "sync",
+    "commits": 32,
+    "base": "5ae118400dc20c19eed04bc151069d7c37398967"
+  }
 }
