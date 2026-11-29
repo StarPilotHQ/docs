@@ -155,7 +155,7 @@
   {% set testing_base = channel == "testing" or (channel == "preview" and config.extra.preview_base != "stable") %}
   {% if channel == "preview" %}
     <div class="channel-banner channel-banner--preview">
-      <span class="channel-banner__icon">{% include ".icons/material/eye-outline.svg" %}</span>
+      <span class="channel-banner__icon" aria-hidden="true">{% include ".icons/material/eye-outline.svg" %}</span>
       <p>
         Preview of docs
         <a class="channel-banner__link" href="{{ config.extra.docs_repo_url }}/pull/{{ config.extra.preview_pr | e }}">PR #{{ config.extra.preview_pr | e }}</a>.
@@ -165,13 +165,13 @@
   {% endif %}
   {% if testing_base %}
     <div class="channel-banner channel-banner--testing" role="note">
-      <span class="channel-banner__icon">{% include ".icons/material/alert.svg" %}</span>
+      <span class="channel-banner__icon" aria-hidden="true">{% include ".icons/material/alert.svg" %}</span>
       <p>These docs describe StarPilot Testing. Features here may not be in Stable yet, and may change or disappear.</p>
       <a class="channel-banner__link channel-banner__action" href="/{{ path }}">Stable docs</a>
     </div>
   {% else %}
     <div class="channel-banner channel-banner--stable">
-      <span class="channel-banner__icon">{% include ".icons/material/flask-outline.svg" %}</span>
+      <span class="channel-banner__icon" aria-hidden="true">{% include ".icons/material/flask-outline.svg" %}</span>
       <a class="channel-banner__link" href="/testing/{{ path }}">Testing channel docs</a>
       {% if channel == "stable" %}
         <button type="button" class="md-banner__button md-icon" data-channel-banner-dismiss aria-label="{{ lang.t('announce.dismiss') }}">
