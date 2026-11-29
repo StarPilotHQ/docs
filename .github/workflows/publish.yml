@@ -114,13 +114,8 @@ jobs:
           }
 
           starpilot_sha() {
-            local sha
-            sha=$(git log -n 300 --format=%B "$1" |
-              sed -nE 's/^Docs-Sync-Range: [0-9a-f]{40}\.\.([0-9a-f]{40})$/\1/p' | head -n 1)
-            if [ -z "$sha" ]; then
-              sha=$(git show origin/docs-sync-state:state.json 2>/dev/null | jq -r '.testing_synced // empty')
-            fi
-            echo "$sha"
+            git log -n 300 --format=%B "$1" |
+              sed -nE 's/^Docs-Sync-Range: [0-9a-f]{40}\.\.([0-9a-f]{40})$/\1/p' | head -n 1
           }
 
           keep_previous() {

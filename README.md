@@ -17,7 +17,7 @@ The site has two channels, each built from its own branch:
 - `main` publishes the stable docs at https://wiki.firestar.link/ and describes StarPilot's `stable`
   branch. The footer links to the same page in the testing docs.
 - `testing` publishes https://wiki.firestar.link/testing/ and describes StarPilot's `testing` branch.
-  Its pages carry a banner naming the StarPilot commit the docs were last synced to, with a link back
+  Its pages carry a banner naming the StarPilot commit the last merged sync covered, with a link back
   to the same page on stable, and search engines are told not to index them.
 
 Make changes that apply to Stable on `main`. Each publish run merges `main` into `testing`; when

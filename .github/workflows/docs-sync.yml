@@ -32,7 +32,9 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 300
+    env:
+      DOCS_SYNC_MAX_COMMITS: "32"
     steps:
       - uses: actions/checkout@v4
         with:
