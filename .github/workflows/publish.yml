@@ -16,6 +16,10 @@ permissions:
 env:
   SITE_URL: https://wiki.firestar.link/
 
+defaults:
+  run:
+    shell: bash
+
 jobs:
   publish:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -53,6 +57,7 @@ jobs:
       # Runs on every event, not only main pushes: a queued main run can be replaced by a
       # newer pending run in the gh-pages group, and its back-merge must not be lost.
       - name: Merge main into testing
+        continue-on-error: true
         run: |
           if ! git rev-parse --verify -q origin/testing >/dev/null; then
             echo "No testing branch yet, skipping the back-merge."
@@ -90,6 +95,10 @@ jobs:
           rm -rf site "$RUNNER_TEMP/trees"
           mkdir -p .cache/plugin/social-starpilot "$RUNNER_TEMP/trees"
           : > "$RUNNER_TEMP/previews.tsv"
+          gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 1000 \
+            --json number,isCrossRepository,headRefName,baseRefName \
+            --jq '.[] | select(.isCrossRepository | not) | [.number, .headRefName, .baseRefName] | @tsv' \
+            > "$RUNNER_TEMP/prs.tsv"
           failed=0
 
           # git-committers caches authors by file path alone, so each branch keeps its own
@@ -138,9 +147,7 @@ jobs:
               keep_previous "preview/pr-$number"
             fi
             printf '%s\t%s\t%s\t%s\n' "$number" "$sha" "$base" "$status" >> "$RUNNER_TEMP/previews.tsv"
-          done < <(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 \
-            --json number,isCrossRepository,headRefName,baseRefName \
-            --jq '.[] | select(.isCrossRepository | not) | [.number, .headRefName, .baseRefName] | @tsv')
+          done < "$RUNNER_TEMP/prs.tsv"
 
           echo "failed=$failed" >> "$GITHUB_OUTPUT"
 
@@ -192,7 +199,7 @@ jobs:
                   *) page="$page/" ;;
                 esac
                 [ -f "site/preview/pr-$number/${page}index.html" ] || continue
-                pages+=("- [${file#docs/}](${url}${page})")
+                pages+=("- [\`${file#docs/}\`](${url}${page})")
               done < <(git diff --name-only --diff-filter=AMR "origin/$base...$sha" -- \
                 'docs/*.md' ':(exclude)docs/hardware/embed/*')
             fi
