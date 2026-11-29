@@ -1,0 +1,353 @@
+/* StarPilot Galaxy theme. Every rule is scoped so Material remains untouched. */
+
+/* Variables */
+html[data-site-theme="galaxy"] {
+  --galaxy-bg: #070a12;
+  --galaxy-surface: rgba(15, 16, 28, 0.84);
+  --galaxy-surface-strong: rgba(11, 12, 22, 0.96);
+  --galaxy-surface-soft: rgba(22, 20, 38, 0.82);
+  --galaxy-purple: #ad7cff;
+  --galaxy-purple-bright: #d0b3ff;
+  --galaxy-purple-deep: #4b2772;
+  --galaxy-text: #f2edfa;
+  --galaxy-muted: #c4bbd1;
+  --galaxy-border: rgba(177, 126, 255, 0.2);
+  --site-theme-menu-bg: transparent;
+  --site-theme-menu-border: var(--galaxy-border);
+  --site-theme-menu-fg: var(--galaxy-muted);
+  --site-theme-select-bg: #171121;
+
+  --md-primary-fg-color: #4b2772;
+  --md-primary-fg-color--light: #70439e;
+  --md-primary-fg-color--dark: #301748;
+  --md-accent-fg-color: var(--galaxy-purple);
+  --md-accent-fg-color--transparent: rgba(173, 124, 255, 0.12);
+  --md-default-bg-color: transparent;
+  --md-default-fg-color: var(--galaxy-text);
+  --md-default-fg-color--light: #cec5d9;
+  --md-default-fg-color--lighter: #a097ac;
+  --md-typeset-a-color: var(--galaxy-purple-bright);
+  --md-code-bg-color: rgba(8, 9, 17, 0.72);
+  --md-code-fg-color: #eee8f7;
+  color-scheme: dark;
+}
+
+/* Base / page */
+html[data-site-theme="galaxy"] body {
+  background: var(--galaxy-bg);
+  color: var(--galaxy-text);
+}
+
+/* Starfield */
+html[data-site-theme="galaxy"] .galaxy-starfield {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-site-theme="galaxy"] .galaxy-star {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  animation: galaxy-star-breathe 10s ease-in-out infinite alternate;
+  will-change: opacity;
+}
+
+@keyframes galaxy-star-breathe {
+  0% {
+    box-shadow: 0 0 1px rgba(var(--star-glow-color), 0.08);
+    filter: brightness(0.55);
+    opacity: var(--star-dim-opacity);
+  }
+
+  45% {
+    box-shadow: 0 0 calc(var(--star-glow-radius) * 0.45) rgba(var(--star-glow-color), 0.3);
+    filter: brightness(1);
+    opacity: 0.72;
+  }
+
+  100% {
+    box-shadow:
+      0 0 var(--star-glow-radius) rgba(var(--star-glow-color), 0.62),
+      0 0 calc(var(--star-glow-radius) * 1.8) rgba(var(--star-glow-color), 0.22);
+    filter: brightness(1.7);
+    opacity: 1;
+  }
+}
+
+/* Header */
+html[data-site-theme="galaxy"] .md-header {
+  background: linear-gradient(135deg, rgba(31, 18, 49, 0.97), rgba(67, 35, 99, 0.97));
+  border-bottom: 1px solid var(--galaxy-border);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+}
+
+html[data-site-theme="galaxy"] .md-header__button,
+html[data-site-theme="galaxy"] .md-header__title {
+  color: #fff;
+}
+
+html[data-site-theme="galaxy"] .md-tabs {
+  background: rgba(28, 16, 43, 0.94);
+  border-bottom: 1px solid rgba(177, 126, 255, 0.14);
+}
+
+html[data-site-theme="galaxy"] .md-tabs__link {
+  color: var(--galaxy-muted);
+}
+
+html[data-site-theme="galaxy"] .md-tabs__link:is(:hover, .md-tabs__link--active) {
+  color: #fff;
+}
+
+/* Navigation */
+html[data-site-theme="galaxy"] .md-nav,
+html[data-site-theme="galaxy"] .md-sidebar__scrollwrap {
+  background: transparent;
+}
+
+html[data-site-theme="galaxy"] .md-nav__link {
+  color: var(--galaxy-muted);
+}
+
+html[data-site-theme="galaxy"] .md-nav__link:hover {
+  color: #fff;
+}
+
+html[data-site-theme="galaxy"] .md-nav__link--active {
+  color: var(--galaxy-purple-bright);
+}
+
+html[data-site-theme="galaxy"] .md-nav__icon {
+  color: var(--galaxy-purple-bright);
+}
+
+/* StarPilot navigation banner */
+@media screen and (min-width: 76.25em) {
+  html[data-site-theme="galaxy"] .md-sidebar--primary .md-sidebar__scrollwrap::before {
+    content: "";
+    display: block;
+    width: calc(100% - 0.8rem);
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    margin: 0.4rem 0.4rem 1rem;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.07)),
+      url("../../images/starpilot-banner.png") center / cover no-repeat;
+    border: 1px solid var(--galaxy-border);
+    border-radius: 0.6rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  }
+}
+
+/* Mobile navigation */
+@media screen and (max-width: 76.234375em) {
+  html[data-site-theme="galaxy"] .md-nav--primary,
+  html[data-site-theme="galaxy"] .md-nav--primary .md-nav {
+    background: var(--galaxy-surface-strong);
+  }
+
+  html[data-site-theme="galaxy"] .md-nav--primary .md-nav__title[for="__drawer"] {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    box-sizing: border-box;
+    padding: 0;
+    background:
+      linear-gradient(rgba(0, 0, 0, 0.07), rgba(0, 0, 0, 0.07)),
+      url("../../images/starpilot-banner.png") center / cover no-repeat;
+    border-bottom: 1px solid var(--galaxy-border);
+    box-shadow: none;
+    color: transparent;
+    font-size: 0;
+  }
+
+  html[data-site-theme="galaxy"] .md-nav__title[for="__drawer"] .md-logo,
+  html[data-site-theme="galaxy"] .md-nav__title[for="__drawer"] .md-ellipsis {
+    display: none;
+  }
+
+  html[data-site-theme="galaxy"] .md-nav--primary .md-nav__source {
+    background: rgba(48, 28, 72, 0.96);
+    border-bottom: 1px solid var(--galaxy-border);
+  }
+}
+
+/* Content panels */
+html[data-site-theme="galaxy"] .md-content__inner {
+  padding: 1.2rem 1.4rem 1.6rem;
+  background: var(--galaxy-surface);
+  border: 1px solid rgba(177, 126, 255, 0.13);
+  border-radius: 0.75rem;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+html[data-site-theme="galaxy"] .grid.cards > ul > li,
+html[data-site-theme="galaxy"] .md-typeset details,
+html[data-site-theme="galaxy"] .md-typeset .admonition {
+  background: var(--galaxy-surface-soft);
+  border-color: var(--galaxy-border);
+}
+
+/* Typography and links */
+html[data-site-theme="galaxy"] .md-typeset {
+  color: var(--galaxy-text);
+}
+
+html[data-site-theme="galaxy"] .md-typeset h1,
+html[data-site-theme="galaxy"] .md-typeset h2,
+html[data-site-theme="galaxy"] .md-typeset h3 {
+  color: #f7f2ff;
+}
+
+html[data-site-theme="galaxy"] .md-typeset a {
+  color: #7dd3fc;
+}
+
+html[data-site-theme="galaxy"] .md-typeset a:hover {
+  color: #bae6fd;
+}
+
+html[data-site-theme="galaxy"] .md-typeset mark {
+  background: rgba(199, 164, 255, 0.25);
+  color: #fff;
+}
+
+/* Code */
+html[data-site-theme="galaxy"] .md-typeset code,
+html[data-site-theme="galaxy"] .highlight pre {
+  border-color: rgba(177, 126, 255, 0.16);
+}
+
+/* Tables */
+html[data-site-theme="galaxy"] .md-typeset table:not([class]) {
+  background: rgba(10, 11, 20, 0.68);
+  border-color: var(--galaxy-border);
+}
+
+html[data-site-theme="galaxy"] .md-typeset table:not([class]) th {
+  background: rgba(59, 34, 86, 0.82);
+}
+
+/* Search */
+/* A backdrop filter contains fixed descendants inside the header. Release it
+   while search is open so the mobile dialog can fill the viewport. */
+html[data-site-theme="galaxy"] [data-md-toggle="search"]:checked ~ .md-header {
+  backdrop-filter: none;
+}
+
+html[data-site-theme="galaxy"] .md-search__form,
+html[data-site-theme="galaxy"] [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+  background: var(--galaxy-surface-strong);
+  color: var(--galaxy-text);
+  border: 1px solid var(--galaxy-border);
+}
+
+html[data-site-theme="galaxy"] .md-search__input {
+  color: var(--galaxy-text);
+  caret-color: var(--galaxy-purple-bright);
+}
+
+html[data-site-theme="galaxy"] .md-search__input::placeholder {
+  color: var(--galaxy-muted);
+  opacity: 1;
+}
+
+html[data-site-theme="galaxy"] .md-search__icon,
+html[data-site-theme="galaxy"] .md-search__options {
+  color: var(--galaxy-muted);
+}
+
+html[data-site-theme="galaxy"] .md-search__output {
+  background: var(--galaxy-surface-strong);
+  color: var(--galaxy-text);
+  border: 1px solid var(--galaxy-border);
+  border-top: 0;
+}
+
+html[data-site-theme="galaxy"] .md-search__scrollwrap {
+  background: var(--galaxy-surface-strong);
+  scrollbar-color: var(--galaxy-purple-deep) transparent;
+}
+
+html[data-site-theme="galaxy"] .md-search__form {
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+html[data-site-theme="galaxy"] .md-search-result__meta {
+  background: rgba(54, 31, 80, 0.86);
+  color: var(--galaxy-muted);
+}
+
+html[data-site-theme="galaxy"] .md-search-result__list {
+  background: var(--galaxy-surface-strong);
+}
+
+html[data-site-theme="galaxy"] .md-search-result__link {
+  background: transparent;
+  color: var(--galaxy-text);
+}
+
+html[data-site-theme="galaxy"] .md-search-result__link:is(:focus, :hover) {
+  background: rgba(173, 124, 255, 0.12);
+}
+
+html[data-site-theme="galaxy"] .md-search-result__title {
+  color: var(--galaxy-purple-bright);
+}
+
+html[data-site-theme="galaxy"] .md-search-result__teaser {
+  color: var(--galaxy-muted);
+}
+
+html[data-site-theme="galaxy"] .md-search-result .md-typeset {
+  color: var(--galaxy-muted);
+}
+
+html[data-site-theme="galaxy"] .md-search-result .md-typeset h1,
+html[data-site-theme="galaxy"] .md-search-result .md-typeset h2,
+html[data-site-theme="galaxy"] .md-search-result__terms {
+  color: var(--galaxy-text);
+}
+
+html[data-site-theme="galaxy"] .md-search-result mark {
+  background: rgba(199, 164, 255, 0.25);
+  color: #fff;
+}
+
+html[data-site-theme="galaxy"] .md-search__overlay,
+html[data-site-theme="galaxy"] [data-md-toggle="search"]:checked ~ .md-header .md-search__overlay {
+  background: rgba(3, 4, 10, 0.72);
+}
+
+/* Footer */
+html[data-site-theme="galaxy"] .md-footer {
+  background: rgba(18, 12, 29, 0.96);
+}
+
+/* Narrow screens */
+@media screen and (max-width: 44.984375em) {
+  html[data-site-theme="galaxy"] .md-content__inner {
+    padding: 0.9rem 0.8rem 1.2rem;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-site-theme="galaxy"] .galaxy-star {
+    animation: none;
+  }
+
+  html[data-site-theme="galaxy"] *,
+  html[data-site-theme="galaxy"] *::before,
+  html[data-site-theme="galaxy"] *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+  }
+}
