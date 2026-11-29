@@ -88,15 +88,6 @@
   <link rel="preload" href="../../assets/fonts/sora/Sora.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../../assets/theme-ui.css">
   <script src="../../assets/theme-loader.js?v=3"></script>
-  
-    <script>
-      try {
-        if (localStorage.getItem("starpilot-testing-banner-dismissed")) {
-          document.documentElement.classList.add("channel-banner-dismissed");
-        }
-      } catch (error) {}
-    </script>
-  
   <style>
     :root,
     html[data-site-theme="galaxy"] {
@@ -196,8 +187,22 @@
       white-space: nowrap;
     }
 
-    html.channel-banner-dismissed [data-md-component="announce"] {
-      display: none;
+    .md-typeset .channel-banner code {
+      background: rgba(0, 0, 0, 0.18);
+      color: inherit;
+    }
+
+    .md-typeset .channel-banner a.channel-banner__link code {
+      color: var(--channel-link);
+    }
+
+    .md-copyright .channel-footer {
+      margin-bottom: 0.4rem;
+    }
+
+    .md-copyright .channel-footer a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
   </style>
 
@@ -219,30 +224,6 @@
       
     </div>
     <div data-md-component="announce">
-      
-        <aside class="md-banner">
-          <div class="md-banner__inner md-grid md-typeset">
-            
-            
-  
-  
-  
-  
-  
-    <div class="channel-banner channel-banner--stable">
-      <span class="channel-banner__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5 19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1c0-.21-.07-.41-.18-.57L13 8.35V4h-2v4.35L5.18 18.43c-.11.16-.18.36-.18.57m1 3a3 3 0 0 1-3-3c0-.6.18-1.16.5-1.63L9 7.81V6a1 1 0 0 1-1-1V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1v1.81l5.5 9.56c.32.47.5 1.03.5 1.63a3 3 0 0 1-3 3zm7-6 1.34-1.34L16.27 18H7.73l2.66-4.61zm-.5-4a.5.5 0 0 1 .5.5.5.5 0 0 1-.5.5.5.5 0 0 1-.5-.5.5.5 0 0 1 .5-.5"/></svg></span>
-      <a class="channel-banner__link" href="/testing/hardware/obd-harness/">Testing channel docs</a>
-      
-        <button type="button" class="md-banner__button md-icon" data-channel-banner-dismiss aria-label="Don't show this again">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-        </button>
-      
-    </div>
-  
-
-          </div>
-          
-        </aside>
       
     </div>
     
@@ -2077,6 +2058,12 @@ connector for CAN diagnostics with a panda.</p>
     <div class="md-footer-meta__inner md-grid">
       <div class="md-copyright">
   
+    
+    <div class="md-copyright__highlight channel-footer">
+      <a href="/testing/hardware/obd-harness/">Looking for <code>testing</code> branch documentation?</a>
+    </div>
+  
+  
   
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
@@ -2120,17 +2107,6 @@ connector for CAN diagnostics with a panda.</p>
       <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
       
     
-  
-    <script>
-      document.addEventListener("click", (event) => {
-        if (!event.target.closest("[data-channel-banner-dismiss]")) return;
-        document.documentElement.classList.add("channel-banner-dismissed");
-        try {
-          localStorage.setItem("starpilot-testing-banner-dismissed", "1");
-        } catch (error) {}
-      });
-    </script>
-  
 
   </body>
 </html>

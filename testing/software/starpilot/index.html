@@ -92,7 +92,6 @@
   <link rel="preload" href="../../assets/fonts/sora/Sora.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="../../assets/theme-ui.css">
   <script src="../../assets/theme-loader.js?v=3"></script>
-  
   <style>
     :root,
     html[data-site-theme="galaxy"] {
@@ -199,8 +198,22 @@
       white-space: nowrap;
     }
 
-    html.channel-banner-dismissed [data-md-component="announce"] {
-      display: none;
+    .md-typeset .channel-banner code {
+      background: rgba(0, 0, 0, 0.18);
+      color: inherit;
+    }
+
+    .md-typeset .channel-banner a.channel-banner__link code {
+      color: var(--channel-link);
+    }
+
+    .md-copyright .channel-footer {
+      margin-bottom: 0.4rem;
+    }
+
+    .md-copyright .channel-footer a {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
     }
   </style>
 
@@ -227,18 +240,13 @@
           <div class="md-banner__inner md-grid md-typeset">
             
             
-  
-  
-  
-  
-  
     <div class="channel-banner channel-banner--testing" role="note">
       <span class="channel-banner__icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 14h-2V9h2m0 9h-2v-2h2M1 21h22L12 2z"/></svg></span>
-      <p>These docs describe StarPilot Testing. Features here may not be in Stable yet, and may change or disappear.</p>
-      <a class="channel-banner__link channel-banner__action" href="/software/starpilot/">Stable docs</a>
+      <p>
+        You are viewing documentation for StarPilot's <code>testing</code> branch.
+      </p>
+      <a class="channel-banner__link channel-banner__action" href="/software/starpilot/">Back to stable</a>
     </div>
-  
-
           </div>
           
         </aside>
@@ -2501,6 +2509,7 @@ instead.</p>
       <div class="md-copyright">
   
   
+  
     Made with
     <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
       Material for MkDocs
@@ -2543,7 +2552,6 @@ instead.</p>
       <script src="../../assets/javascripts/bundle.56ea9cef.min.js"></script>
       
     
-  
 
   </body>
 </html>
