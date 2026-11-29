@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://squidfunk.github.io/mkdocs-material/schema.json
 
 site_name: StarPilot Docs
-site_url: https://wiki.firestar.link/
+site_url: !ENV [DOCS_SITE_URL, 'https://wiki.firestar.link/']
 site_description: Official StarPilot documentation for comma 3, 3X, and 4. Installation, supported cars, features, Galaxy, and troubleshooting.
 
 # Reusable include fragments are not standalone documentation pages.
@@ -103,7 +103,7 @@ plugins:
       type: date
   - git-committers:
       repository: StarPilot-Docs/docs
-      branch: main
+      branch: !ENV [DOCS_BRANCH, main]
   - callouts
   - include-markdown
 
@@ -111,6 +111,10 @@ repo_url: https://github.com/StarPilotHQ/StarPilot
 repo_name: StarPilotHQ/StarPilot
 
 extra:
+  channel: !ENV [DOCS_CHANNEL, stable]
+  preview_pr: !ENV [DOCS_PREVIEW_PR, '']
+  preview_base: !ENV [DOCS_PREVIEW_BASE, testing]
+  docs_repo_url: https://github.com/StarPilotHQ/docs
   social:
     - icon: fontawesome/brands/discord
       link: https://firestar.link/discord
