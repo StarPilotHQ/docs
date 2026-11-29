@@ -14,6 +14,8 @@ Check each changed hunk:
 - **duplicate**: the same fact now lives in two places where one should link to the other.
 - **style**: a clear house style violation that lint would not catch (promotional words, metaphors, recap closers, wrong callout syntax, unbolded or misspelled UI labels).
 - **reverted-maintainer-edit**: the diff undoes a maintainer edit listed in the prompt.
+- **missed**: a commit the writer marked as needing no docs change is covered by an existing page (a vehicle row, a feature section, a setting label) that now reads wrong or incomplete. Name the page and what it should say.
+- **unjustified-page**: a page the diff creates covers something an existing page should hold, repeats another page, or is too thin to stand alone.
 - **dropped-safety**: the diff removes or weakens a safety warning (unexpected braking, acceleration or steering, disabled factory safety systems) while the feature it warns about still exists.
 
-Use severity `binding` for unsupported, wrong, accretion, stale-left, internal, reverted-maintainer-edit and dropped-safety. Use `binding` or `advisory` for duplicate and style as you judge. Give the file, the line in the new text when you can, and one or two sentences that say what is wrong and what the code shows. Do not report taste. If the diff is correct, report nothing and finish.
+Use severity `binding` for unsupported, wrong, accretion, stale-left, internal, reverted-maintainer-edit, unjustified-page, missed and dropped-safety. Use `binding` or `advisory` for duplicate and style as you judge. Give the file, the line in the new text when you can, and one or two sentences that say what is wrong and what the code shows. Do not report taste. If the diff is correct, report nothing and finish.

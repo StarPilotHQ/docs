@@ -19,7 +19,7 @@ import prbody
 from gitio import Commit, GitError, Repo, blobless_clone, ls_remote, prefetch, tree_blobs, write_branch_files
 from llm import LLMClient, run_agent
 from paths import PathRules
-from tools import Dependency, RunContext, Toolbox, environment_is_clean
+from tools import Dependency, RunContext, ToolError, Toolbox, environment_is_clean, nav_remove
 
 log = logging.getLogger("docs_sync")
 
@@ -31,7 +31,9 @@ BOT = ("github-actions[bot]", "41898282+github-actions[bot]@users.noreply.github
 BOT_ENV = {"GIT_AUTHOR_NAME": BOT[0], "GIT_AUTHOR_EMAIL": BOT[1], "GIT_COMMITTER_NAME": BOT[0], "GIT_COMMITTER_EMAIL": BOT[1]}
 LABELS = {"docs-sync": "1d76db", "docs-release": "0e8a16", "docs-split": "d93f0b"}
 WRITE_PERMISSIONS = {"admin", "maintain", "write"}
-COMMAND = re.compile(r"^/docs-bot\s+(revise|create-page|skip)\b[ \t]*(.*)", re.S)
+COMMAND = re.compile(r"^/docs-bot\s+(revise|create-page|remove-page|skip|apply|answer)\b[ \t]*(.*)", re.S)
+NOTE_ID = re.compile(r"H\d{1,4}")
+PAGE_PATH = re.compile(r"[A-Za-z0-9_./-]+\.md")
 
 
 def env_int(name: str, default: int) -> int:
@@ -299,7 +301,7 @@ def cmd_prepare(args) -> None:
       record = load_record(repo, pr) or {}
       if not record.get("paused"):
         record["paused"] = decision.reason
-        gh("pr", "edit", str(pr), "-R", repo_slug(), "--body", prbody.render(record, sync_title(record)), check=False)
+        gh("pr", "edit", str(pr), "-R", repo_slug(), "--body", prbody.render(record, sync_title(record), pr), check=False)
         save_state(repo, None, {pr: record}, "pause rolling PR")
     return write_plan({"mode": "none", "reason": decision.reason})
 
@@ -321,6 +323,8 @@ def cmd_prepare(args) -> None:
     "remote_head": remote_sha(repo, head),
     "pr_base": "testing", "state": new_state, "sync": vars(sync), "compare_rev": None,
     "maintainer_edits": edits, "skip_files": record.get("skip_files", []), **range_plan(rng),
+    "removed_pages": record.get("removed_pages", []), "max_new_pages": env_int("DOCS_SYNC_MAX_NEW_PAGES", 2),
+    "carry_notes": [] if sync.append_pr else (new_state or {}).get("carry_notes", []),
   })
 
 
@@ -387,9 +391,26 @@ def cmd_prepare_command(args) -> None:
           "remote_head": remote_sha(repo, head),
           "reply": reply, "state": None, "maintainer_edits": maintainer_edits(repo, f"refs/remotes/origin/{pr['baseRefName']}"),
           "skip_files": record.get("skip_files", []), "kind": record.get("kind", "sync")}
+  plan["removed_pages"] = record.get("removed_pages", [])
+  if verb == "remove-page":
+    target = rest.split()[0].removeprefix("docs/") if rest else ""
+    added = {n["doc_path"] for n in record.get("notes", []) if n["kind"] == "new_page"}
+    if target not in added or target in plan["removed_pages"]:
+      return write_plan({**plan, "mode": "none", "reason": f"{target!r} is not a page the bot added in this PR"})
+    if repo.read(f"refs/remotes/origin/{pr['baseRefName']}", f"docs/{target}") is not None:
+      return write_plan({**plan, "mode": "none", "reason": f"docs/{target} exists on {pr['baseRefName']}; use skip instead"})
+    repo.run("rm", "--quiet", "--ignore-unmatch", f"docs/{target}")
+    mkdocs = ROOT / "mkdocs.yml"
+    try:
+      mkdocs.write_text(nav_remove(mkdocs.read_text(), target))
+    except ToolError as err:
+      log.warning("could not remove the nav entry for %s: %s", target, err)
+    plan["removed_pages"] = sorted(set(plan["removed_pages"]) | {target})
+    plan["role"] = None
+    return write_plan(plan)
   if verb == "skip":
     target = rest.split()[0].removeprefix("docs/") if rest else ""
-    if not re.fullmatch(r"[A-Za-z0-9_./-]+\.md", target) or ".." in target:
+    if not PAGE_PATH.fullmatch(target) or ".." in target:
       return write_plan({**plan, "mode": "none", "reason": f"bad path {target!r}"})
     path = f"docs/{target}"
     if repo.read(f"refs/remotes/origin/{pr['baseRefName']}", path) is None:
@@ -414,6 +435,28 @@ def cmd_prepare_command(args) -> None:
     if not rest:
       return write_plan({**plan, "mode": "none", "reason": "revise needs instructions"})
     plan["instructions"] = rest
+  elif verb in ("apply", "answer"):
+    note_id, _, detail = rest.partition(" ")
+    note_id, detail = note_id.upper(), detail.strip()
+    note = next((n for n in record.get("notes", []) if n.get("id") == note_id and n["kind"] == "needs_human"), None)
+    if not NOTE_ID.fullmatch(note_id) or note is None:
+      return write_plan({**plan, "mode": "none", "reason": f"no Needs a human item {note_id!r} in this PR"})
+    if note_id in record.get("resolved", {}):
+      return write_plan({**plan, "mode": "none", "reason": f"{note_id} is already resolved"})
+    page = note.get("doc_path") or "the page it concerns"
+    context = f"Needs a human item {note_id} on {page}: {note['text']}"
+    if verb == "apply":
+      options = note.get("options") or []
+      if not detail.isdigit() or not 1 <= int(detail) <= len(options):
+        return write_plan({**plan, "mode": "none", "reason": f"{note_id} has options 1-{len(options)}" if options else f"{note_id} has no suggested fixes; use answer"})
+      choice = options[int(detail) - 1]["text"]
+      plan["instructions"] = f"{context}\nA maintainer chose this fix. Apply it to {page}: {choice}"
+      plan["resolve"] = {note_id: f"applied fix {detail} for @{login}"}
+    else:
+      if not detail:
+        return write_plan({**plan, "mode": "none", "reason": "answer needs text"})
+      plan["instructions"] = f"{context}\nA maintainer answered it. Update {page} to match: {detail}"
+      plan["resolve"] = {note_id: f"answered by @{login}"}
   else:
     path_text, opts = parse_command_args(rest)
     wanted = path_text.split()[0].removeprefix("docs/") if path_text else ""
@@ -438,6 +481,7 @@ def build_ctx(plan: dict, sp: Repo, rules: PathRules, work: Path) -> RunContext:
     dependency_commits=[(name, commit_from(c)) for name, c in plan.get("dependency_commits", []) if name in deps],
     dependencies=deps, compare_rev=plan.get("compare_rev"), approved_page=plan.get("approved_page"),
     skip_files=frozenset(plan.get("skip_files", [])), focus_pages=tuple(plan.get("focus_pages", ())),
+    max_new_pages=int(plan.get("max_new_pages", 0) or 0), removed_pages=frozenset(plan.get("removed_pages", [])),
   )
 
 
@@ -609,10 +653,15 @@ def run_role(client: LLMClient, plan: dict, role: str, system_files: tuple[str, 
   return box
 
 
-def review_prompt(plan: dict, diff: str) -> str:
+def review_prompt(plan: dict, diff: str, notes: list[dict] | None = None) -> str:
+  no_impact = [n for n in notes or [] if n["kind"] == "no_impact"]
+  claims = "\n".join(f"- {', '.join(s[:10] for s in n.get('shas', []))}: {n['text']}" for n in no_impact)
   return (f"StarPilot range: {plan['base']}..{plan['target']}. Commits in scope:\n{commit_lines(plan)}\n\n"
           + (f"Maintainer edits on this branch (the bot must not revert them):\n{plan['maintainer_edits'][:10000]}\n\n" if plan.get("maintainer_edits") else "")
-          + f"Docs diff to review:\n{diff[:60000]}")
+          + (f"The writer marked these commits as needing no docs change. Check each against the docs with search_docs "
+             f"(vehicle names, feature names, setting labels) and report any that an existing page covers as category "
+             f"missed:\n{claims}\n\n" if claims else "")
+          + (f"Docs diff to review:\n{diff[:60000]}" if diff.strip() else "The writer made no docs edits in this run."))
 
 
 def reader_prompt(changed: dict[str, set[int]]) -> str:
@@ -646,11 +695,12 @@ def cmd_write(args) -> None:
   baseline_ok, _ = mkdocs_gate(work)
 
   def review(diff: str, with_reader: bool, tag: str) -> tuple[list[str], list[dict]]:
+    with_reader = with_reader and bool(diff.strip())
     lint_found = [v.render() for v in lint.lint_diff(diff)]
     gate_ok, gate_log = mkdocs_gate(work)
     found = [] if gate_ok or not baseline_ok else [{"source": "mkdocs", "category": "build", "file": "mkdocs build --strict",
                                                     "line": None, "text": gate_log, "severity": "binding"}]
-    roles = [("reviewer", ("style.md", "reviewer.md"), review_prompt(plan, diff))]
+    roles = [("reviewer", ("style.md", "reviewer.md"), review_prompt(plan, diff, notes))]
     if with_reader:
       roles.append(("reader", ("style.md", "reader.md"), reader_prompt(changed_lines(diff))))
     with ThreadPoolExecutor(max_workers=len(roles)) as pool:
@@ -663,19 +713,22 @@ def cmd_write(args) -> None:
     return lint_found, found + kept
 
   notes = []
+  pages_left = int(plan.get("max_new_pages", 0) or 0)
   for index, batch in enumerate(writer_batches(plan, env_int("DOCS_SYNC_BATCH", 8))):
+    batch = {**batch, "max_new_pages": pages_left}
     writer = run_role(client, batch, plan["role"], writer_files, writer_prompt(batch), sp, rules, work, f"writer-{index}")
     notes += writer.notes
+    pages_left = max(pages_left - len(writer.created), 0)
   findings: list[dict] = []
   lint_left: list[str] = []
   diff = docs_diff(repo)
-  if diff.strip():
+  if diff.strip() or any(n["kind"] == "no_impact" for n in notes):
     lint_left, findings = review(diff, True, "0")
     if lint_left or findings:
       rendered = [f"- lint: {line}" for line in lint_left]
       rendered += [f"- [{f['severity']}/{f['source']}] {f['file']}{':' + str(f['line']) if f.get('line') else ''} "
                    f"{f['category']}: {f['text']}" for f in findings]
-      fixer = run_role(client, plan, plan["role"], writer_files, writer_prompt(plan, rendered), sp, rules, work, "writer-fix",
+      fixer = run_role(client, {**plan, "max_new_pages": 0}, plan["role"], writer_files, writer_prompt(plan, rendered), sp, rules, work, "writer-fix",
                        steps=step_cap("fix"))
       notes += fixer.notes
       had_binding = bool(lint_left) or any(f["severity"] == "binding" for f in findings)
@@ -740,16 +793,20 @@ def cmd_finalize(args) -> None:
   fetch_docs(repo)
   number = plan.get("pr")
   record = load_record(repo, number) if number else None
-  run = {"base": plan["base"], "target": plan["target"], "notes": result["notes"], "findings": result["findings"],
+  fresh_pr = plan["mode"] == "sync" and number is None
+  run_notes = (plan.get("carry_notes", []) if fresh_pr else []) + result["notes"]
+  run = {"base": plan["base"], "target": plan["target"], "notes": run_notes, "findings": result["findings"],
          "lint": result["lint"], "stats": result.get("stats"), "kind": plan.get("kind"), "draft": result["draft"],
-         "skip_files": plan.get("skip_files", [])}
+         "skip_files": plan.get("skip_files", []), "removed_pages": plan.get("removed_pages", [])}
+  if result["changed"]:
+    run["resolved"] = plan.get("resolve", {})
   if plan["mode"] in ("sync", "split"):
     run |= {"skipped": plan.get("skipped", 0), "commits": len(plan.get("commits", [])), "truncated": plan.get("truncated"),
             "unexpanded": plan.get("unexpanded", []), "dependency_truncated": plan.get("dependency_truncated")}
   merged = prbody.merge_record(record, run)
   if plan["mode"] == "split":
     merged |= {"compare": plan.get("compare_rev"), "evidence": plan.get("evidence")}
-  body = prbody.render(merged, sync_title(merged))
+  body = prbody.render(merged, sync_title(merged), number)
   (work / "pr-body.md").write_text(body)
   if plan.get("dry_run"):
     log.info("dry run: diff, PR body and plan are in %s", work)
@@ -758,8 +815,23 @@ def cmd_finalize(args) -> None:
   if not result["changed"]:
     if plan["mode"] == "sync":
       sync = decmod.SyncRange(**plan["sync"])
-      save_state(repo, decmod.after_write(plan["state"], sync, plan["target"], False, len(plan["commits"]), number),
-                 message=f"advance docs sync to {plan['target'][:10]} (no docs changes)")
+      state = decmod.after_write(plan["state"], sync, plan["target"], False, len(plan["commits"]), number)
+      records = {}
+      marker = f"docs: sync testing docs with StarPilot testing (no docs changes)\n\nDocs-Sync-Range: {plan['base']}..{plan['target']}"
+      if number and pr_status(number) == "open":
+        repo.run("commit", "--quiet", "--allow-empty", "-m", marker, env=BOT_ENV)
+        push_branch(repo, plan["branch"], plan.get("remote_head", ""), rebase=True)
+        gh("pr", "edit", str(number), "-R", repo_slug(), "--body", body, check=False)
+        records[number] = merged
+      elif number is None:
+        keep = [n for n in result["notes"] if n["kind"] in ("needs_human", "missing_page")]
+        state["carry_notes"] = (state.get("carry_notes") or []) + keep
+        testing = remote_sha(repo, "testing")
+        repo.run("checkout", "--quiet", "--detach", testing)
+        repo.run("commit", "--quiet", "--allow-empty", "-m", marker, env=BOT_ENV)
+        repo.run("push", "--quiet", f"--force-with-lease=refs/heads/testing:{testing}", "origin", "HEAD:refs/heads/testing")
+      save_state(repo, state, records, message=f"advance docs sync to {plan['target'][:10]} (no docs changes)")
+      dispatch_publish()
     elif plan["mode"] == "command":
       reply(plan["reply"], "No docs changes came out of that.")
     else:
@@ -780,6 +852,7 @@ def cmd_finalize(args) -> None:
 
   if number is None:
     number = create_pr(plan, body, result["draft"])
+    gh("pr", "edit", str(number), "-R", repo_slug(), "--body", prbody.render(merged, sync_title(merged), number), check=False)
   else:
     gh("pr", "edit", str(number), "-R", repo_slug(), "--body", body)
     if result["draft"]:
@@ -789,6 +862,8 @@ def cmd_finalize(args) -> None:
   if plan["mode"] == "sync":
     sync = decmod.SyncRange(**plan["sync"])
     state = decmod.after_write(plan["state"], sync, plan["target"], True, len(plan["commits"]), number)
+    if fresh_pr:
+      state.pop("carry_notes", None)
   save_state(repo, state, {number: merged}, f"record docs sync run for PR #{number}")
   dispatch_publish()
   if plan["mode"] == "command":

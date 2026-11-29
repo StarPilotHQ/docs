@@ -16,7 +16,7 @@ import prbody
 from gitio import Repo, write_branch_files
 from llm import LLMClient, LLMError, run_agent
 from paths import PathRules
-from tools import RunContext, Toolbox, nav_insert, ToolError
+from tools import RunContext, Toolbox, nav_insert, nav_remove, ToolError
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parents[1]
@@ -169,6 +169,8 @@ def test_lint_flags(text):
   "Run `pip install mkdocs==1.6.1` first.",
   "See [the guide](https://example.com/v1.2.3/page).",
   "Hold the button for 2 seconds, then release it.",
+  "Select coverage under **Canada \u2014 Provinces and territories**.",
+  "Tap **New Ticket** in Discord.",
 ])
 def test_lint_allows(text):
   assert not lint.lint_line("x.md", 1, text)
@@ -491,7 +493,7 @@ def test_pr_body_renders_sections():
     {"kind": "missing_page", "text": "Explains Boost tuning", "doc_path": "usage/boost.md", "title": "Boost", "nav_after": "usage/settings.md", "shas": []},
   ], "stats": {"added": 4, "removed": 2, "files": 1}})
   body = prbody.render(record, "Title")
-  assert "/docs-bot create-page usage/boost.md" in body and "- [ ] `usage/settings.md`: Recapture" in body
+  assert "/docs-bot create-page usage/boost.md" in body and "- [ ] **H1** `usage/settings.md`: Recapture" in body
   assert "compare/" + "a" * 40 in body and "\u2014" not in body
   again = prbody.merge_record(record, {"base": "b" * 40, "target": "d" * 40, "commits": 2, "skipped": 1, "notes": []})
   assert again["range"] == ["a" * 40, "d" * 40] and again["commits"] == 5 and len(again["notes"]) == 3
@@ -704,3 +706,113 @@ def test_split_batches_by_page():
   batches = docs_sync.writer_batches(plan, 8)
   assert [b["focus_pages"] for b in batches] == [["cars/support.md", "usage/galaxy.md"], ["usage/operation.md", "usage/settings.md"]]
   assert "Work only on these pages: cars/support.md, usage/galaxy.md" in docs_sync.writer_prompt(batches[0])
+
+
+def test_writer_can_create_pages_within_the_limit(docs_root):
+  box = Toolbox(make_ctx(docs_root, max_new_pages=1, removed_pages=frozenset({"usage/gone.md"})), "writer")
+  assert "create_doc" in box.names()
+  assert "removed usage/gone.md" in box.call("create_doc", {"path": "usage/gone.md", "title": "Gone", "description": "D", "nav_after": "usage/settings.md", "body": "x"})
+  assert box.call("create_doc", {"path": "usage/lead-line.md", "title": "Lead line", "description": "How the lead line works.", "nav_after": "usage/settings.md", "body": "The driving screen draws a lead line."}) == "created"
+  assert "at most 1" in box.call("create_doc", {"path": "usage/other.md", "title": "O", "description": "D", "nav_after": "usage/settings.md", "body": "x"})
+  assert box.notes[-1] == {"kind": "new_page", "text": "How the lead line works.", "doc_path": "usage/lead-line.md", "title": "Lead line", "shas": []}
+  assert "create_doc" not in Toolbox(make_ctx(docs_root), "writer").names()
+  assert "create_doc" not in Toolbox(make_ctx(docs_root, max_new_pages=2), "split").names()
+
+
+def test_nav_remove():
+  text = "nav:\n  - A: a.md\n  - X: x.md\n  - B: b.md\n"
+  assert nav_remove(text, "x.md") == "nav:\n  - A: a.md\n  - B: b.md\n"
+  with pytest.raises(ToolError):
+    nav_remove(text, "missing.md")
+
+
+def test_needs_human_rules(docs_root):
+  box = Toolbox(make_ctx(docs_root), "writer")
+  assert "doc_path" in box.call("add_note", {"kind": "needs_human", "text": "check it"})
+  assert "no such page" in box.call("add_note", {"kind": "needs_human", "text": "x", "doc_path": "nope.md"})
+  assert "confidence" in box.call("add_note", {"kind": "needs_human", "text": "x", "doc_path": "faq.md", "options": [{"text": "y", "confidence": "sure"}]})
+  assert "only for needs_human" in box.call("add_note", {"kind": "removal", "text": "x", "options": [{"text": "y", "confidence": "high"}]})
+  assert "needs the shas" in box.call("add_note", {"kind": "no_impact", "text": "internal"})
+  out = box.call("add_note", {"kind": "needs_human", "text": "Confirm the label", "doc_path": "faq.md",
+                              "options": [{"text": "Call it  Boost", "confidence": "high"}, {"text": "Call it Nudge", "confidence": "low"}]})
+  assert out == "noted" and box.notes[-1]["options"][0] == {"text": "Call it Boost", "confidence": "high"}
+
+
+def test_pr_body_ids_options_new_pages_and_commands():
+  notes = [
+    {"kind": "needs_human", "text": "Confirm the label", "doc_path": "faq.md", "shas": [],
+     "options": [{"text": "Call it Boost", "confidence": "high"}]},
+    {"kind": "needs_human", "text": "Recapture the screenshot", "doc_path": "usage/galaxy.md", "shas": []},
+    {"kind": "new_page", "text": "How the lead line works.", "doc_path": "usage/lead-line.md", "title": "Lead line", "shas": []},
+    {"kind": "no_impact", "text": "Leapmotor tuning", "doc_path": None, "shas": ["c" * 40, "d" * 40]},
+  ]
+  record = prbody.merge_record(None, {"base": "a" * 40, "target": "b" * 40, "notes": notes})
+  body = prbody.render(record, "T", 35)
+  assert "- [ ] **H1** `faq.md`: Confirm the label" in body and "**H2**" in body
+  assert "`/docs-bot apply H1 1`" in body and "`/docs-bot answer H1 <your answer>`" in body and "`/docs-bot answer H2 <your answer>`" in body
+  assert "[preview](https://wiki.firestar.link/preview/pr-35/usage/lead-line/)" in body
+  assert "`/docs-bot remove-page usage/lead-line.md`" in body
+  assert "Commits with no docs impact (2)" in body and "## Bot commands" in body and "<details><summary>Bot commands" not in body
+  again = prbody.merge_record(record, {"base": "b" * 40, "target": "e" * 40, "resolved": {"H1": "applied fix 1 for @me"},
+                                       "removed_pages": ["usage/lead-line.md"],
+                                       "notes": [{"kind": "needs_human", "text": "New one", "doc_path": "faq.md", "shas": []}]})
+  body = prbody.render(again, "T", 35)
+  assert "- [x] **H1**" in body and "Resolved: applied fix 1 for @me" in body and "**H3** `faq.md`: New one" in body
+  assert "## New pages" not in body and "Pages removed by maintainers: `usage/lead-line.md`" in body
+
+
+def test_page_url():
+  assert prbody.page_url("usage/settings.md") == "usage/settings/"
+  assert prbody.page_url("index.md") == ""
+  assert prbody.page_url("usage/companion-apps/index.md") == "usage/companion-apps/"
+
+
+@pytest.mark.parametrize("body,verb", [("/docs-bot remove-page usage/x.md", "remove-page"), ("/docs-bot apply H3 2", "apply"),
+                                       ("/docs-bot answer H3 It is under Toggles", "answer")])
+def test_new_command_verbs(body, verb):
+  assert docs_sync.COMMAND.match(body).group(1) == verb
+
+
+def no_change_result(env, notes):
+  (env["work"] / "result.json").write_text(json.dumps({"changed": False, "notes": notes, "findings": [], "lint": [],
+                                                       "draft": False, "stats": {"added": 0, "removed": 0, "files": 0}}))
+
+
+def test_no_change_append_run_updates_the_open_pr(docs_origin):
+  env = docs_origin
+  plan_extra = {"pr": 3, "remote_head": "",
+                "sync": {"base": "a" * 40, "cap": "b" * 40, "kind": "sync", "append_pr": 3, "commits_so_far": 5},
+                "state": {"testing_synced": "a" * 40, "stable_promoted": "a" * 40,
+                          "pending": {"pr": 3, "target": "a" * 40, "kind": "sync", "commits": 5, "base": "c" * 40}}}
+  stage_run(env, "docs-sync/aaaaaaaa", plan_extra)
+  no_change_result(env, [{"kind": "missing_page", "text": "Lead line visuals", "doc_path": "lead-line.md", "title": "Lead line",
+                          "nav_after": "x.md", "shas": []}])
+  docs_sync.cmd_finalize(None)
+  record = json.loads(sh(env["origin"], "show", "docs-sync-state:notes/pr-3.json"))
+  assert record["notes"][0]["kind"] == "missing_page"
+  edits = [c for c in env["fake"].calls if c[:3] == ("pr", "edit", "3")]
+  assert edits and "/docs-bot create-page lead-line.md" in edits[-1][edits[-1].index("--body") + 1]
+  assert remote_state(env["origin"])["pending"]["target"] == "b" * 40
+  assert "Docs-Sync-Range: " + "a" * 40 + ".." + "b" * 40 in sh(env["origin"], "log", "-1", "--format=%B", "docs-sync/aaaaaaaa")
+
+
+def test_no_change_run_without_pr_carries_notes(docs_origin):
+  env = docs_origin
+  stage_run(env, "docs-sync/aaaaaaaa", {"pr": None, "remote_head": ""})
+  no_change_result(env, [{"kind": "needs_human", "text": "Confirm label", "doc_path": "x.md", "shas": []},
+                         {"kind": "no_impact", "text": "internal", "doc_path": None, "shas": ["c" * 40]}])
+  docs_sync.cmd_finalize(None)
+  state = remote_state(env["origin"])
+  assert state["testing_synced"] == "b" * 40 and [n["kind"] for n in state["carry_notes"]] == ["needs_human"]
+  head = sh(env["origin"], "log", "-1", "--format=%B", "testing")
+  assert "Docs-Sync-Range: " + "a" * 40 + ".." + "b" * 40 in head
+  assert sh(env["origin"], "diff", "testing~1", "testing") == ""
+
+
+def test_review_prompt_lists_no_impact_claims():
+  plan = {"base": "a" * 40, "target": "b" * 40, "commits": [], "dependency_commits": []}
+  notes = [{"kind": "no_impact", "text": "Tucson recognition, no page", "shas": ["c" * 40]},
+           {"kind": "source", "text": "x", "shas": []}]
+  text = docs_sync.review_prompt(plan, "", notes)
+  assert "cccccccccc: Tucson recognition, no page" in text and "category missed" in text
+  assert "made no docs edits" in text

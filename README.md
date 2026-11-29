@@ -115,8 +115,14 @@ The house style and prompts live in `.github/docs-sync/`. The bot's code and pro
 Comment on a bot PR (write access required):
 
 - `/docs-bot revise <instructions>` reworks the PR with your instructions.
+- `/docs-bot apply <H#> <option>` applies one of the suggested fixes listed under a Needs a human item.
+- `/docs-bot answer <H#> <your answer>` resolves a Needs a human item with your own answer.
 - `/docs-bot create-page <path>` writes a page the bot suggested and adds it to the navigation.
-- `/docs-bot skip <docs/path.md>` drops the bot's edits to one file.
+- `/docs-bot remove-page <path>` drops a page the bot added, with its navigation entry.
+- `/docs-bot skip <docs/path.md>` drops the bot's edits to one existing page.
+
+The bot may add up to two new pages per run when a feature has no home in the existing pages. Each
+PR lists its commands, new pages, Needs a human items and suggested pages in the description.
 
 Manual runs (Actions, docs-sync, Run workflow): `append` (default), `fresh` closes the open PR and
 starts over, `dry_run` uploads the diff and PR body as an artifact without pushing. `base_sha` and

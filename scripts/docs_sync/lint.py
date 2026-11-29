@@ -28,6 +28,7 @@ RULES: list[tuple[str, re.Pattern, str]] = [
 ]
 
 INLINE_CODE = re.compile(r"`[^`]*`")
+UI_LABEL = re.compile(r"\*\*[^*\n]+\*\*")
 LINK_TARGET = re.compile(r"\]\([^)]*\)|<https?://[^>]*>|https?://\S+")
 
 
@@ -44,7 +45,7 @@ class Violation:
 
 
 def scrub(line: str) -> str:
-  return LINK_TARGET.sub("]", INLINE_CODE.sub("``", line))
+  return UI_LABEL.sub("**label**", LINK_TARGET.sub("]", INLINE_CODE.sub("``", line)))
 
 
 def lint_line(file: str, line_no: int, line: str) -> list[Violation]:
