@@ -77,7 +77,7 @@ Android Auto. The fix is for head unit **39100-T5A-L313-M1** with build **83.01D
 
 1. Try to reproduce the issue while parked. Open **Connection Logs** in StarPort and find the attempt by time, car and connection type. The list shows up to 20 sessions, newest first.
 2. Check the outcome. **Projected** means the connection reached the projection stage. **Failed** shows the recorded error. A stop at **RFCOMM** means the attempt ended during Bluetooth setup. Include the last status shown in Galaxy if the log gives little detail.
-3. For a StarPort issue, use **Send StarPort logs** if it is available. A short note about what happened is required. You can also use **Download all logs** over a network connection and attach the zip to a [support ticket](../ticketsystem.md). Include the car year/model, adapter model, connection type and steps you tried. Bluetooth-only access shows summaries and can send the archive from the comma when **Send StarPort logs** is available.
+3. For a StarPort issue, use **Send StarPort logs** if it is available. A short note about what happened is required. If your comma runs a fork of StarPilot, the send-logs page shows a warning that names the fork's repository. Check the fork is current with StarPilotHQ before sending, or share the logs with the fork's maintainer. You can also use **Download all logs** over a network connection and attach the zip to a [support ticket](../ticketsystem.md). Include the car year/model, adapter model, connection type and steps you tried. Bluetooth-only access shows summaries and can send the archive from the comma when **Send StarPort logs** is available.
 
 ## Other phones and audio
 
