@@ -1,0 +1,219 @@
+name: publish
+
+on:
+  push:
+    branches:
+      - main
+      - testing
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  SITE_URL: https://wiki.firestar.link/
+
+jobs:
+  publish:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-22.04
+    concurrency:
+      group: gh-pages
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      MKDOCS_GIT_COMMITTERS_APIKEY: ${{ github.token }}
+      EVENT_NAME: ${{ github.event_name }}
+      EVENT_ACTION: ${{ github.event.action }}
+      EVENT_PR: ${{ github.event.pull_request.number }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Configure Git Credentials
+        run: |
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV
+      - uses: actions/cache@v4
+        with:
+          key: mkdocs-material-${{ env.cache_id }}
+          path: .cache
+          restore-keys: |
+            mkdocs-material-
+      - run: pip install -r requirements.txt
+
+      # Runs on every event, not only main pushes: a queued main run can be replaced by a
+      # newer pending run in the gh-pages group, and its back-merge must not be lost.
+      - name: Merge main into testing
+        run: |
+          if ! git rev-parse --verify -q origin/testing >/dev/null; then
+            echo "No testing branch yet, skipping the back-merge."
+            exit 0
+          fi
+          if git merge-base --is-ancestor origin/main origin/testing; then
+            echo "testing already contains main."
+            exit 0
+          fi
+          git worktree add --detach "$RUNNER_TEMP/backmerge" origin/testing
+          cd "$RUNNER_TEMP/backmerge"
+          if git merge --no-edit -m "chore: merge main into testing" origin/main; then
+            git push origin HEAD:testing ||
+              echo "::warning::testing moved during this run, so the back-merge was not pushed."
+            exit 0
+          fi
+          git merge --abort
+          echo "::warning::main does not merge cleanly into testing; using a docs-backmerge PR."
+          existing=$(gh pr list --repo "$GITHUB_REPOSITORY" --head docs-backmerge --base testing \
+            --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            git push origin origin/main:refs/heads/docs-backmerge ||
+              echo "::notice::docs-backmerge has new commits; leaving PR #$existing as it is."
+            exit 0
+          fi
+          git push --force origin origin/main:refs/heads/docs-backmerge
+          gh pr create --repo "$GITHUB_REPOSITORY" --base testing --head docs-backmerge \
+            --title "chore: merge main into testing" \
+            --body "main has changes that conflict with testing. Merge testing into this branch, resolve the conflicts, then merge this PR so the testing docs pick up the stable changes."
+
+      - name: Build stable, testing and PR previews
+        id: build
+        run: |
+          git fetch --prune origin '+refs/heads/*:refs/remotes/origin/*'
+          rm -rf site "$RUNNER_TEMP/trees"
+          mkdir -p .cache/plugin/social-starpilot "$RUNNER_TEMP/trees"
+          : > "$RUNNER_TEMP/previews.tsv"
+          failed=0
+
+          # git-committers caches authors by file path alone, so each branch keeps its own
+          # cache; only the social card cache is shared.
+          build_tree() {
+            local name=$1 ref=$2 out=$3
+            shift 3
+            local tree="$RUNNER_TEMP/trees/$name"
+            git worktree add --detach "$tree" "$ref"
+            mkdir -p "$tree/.cache/plugin"
+            ln -s "$GITHUB_WORKSPACE/.cache/plugin/social-starpilot" "$tree/.cache/plugin/social-starpilot"
+            (cd "$tree" && env "$@" mkdocs build -d "$GITHUB_WORKSPACE/$out")
+          }
+
+          keep_previous() {
+            if git cat-file -e "origin/gh-pages:$1" 2>/dev/null; then
+              git archive origin/gh-pages "$1" | tar -x -C site
+            fi
+          }
+
+          mkdocs build -d site
+
+          if git rev-parse --verify -q origin/testing >/dev/null; then
+            if ! build_tree testing origin/testing site/testing \
+              DOCS_CHANNEL=testing DOCS_SITE_URL="${SITE_URL}testing/" DOCS_BRANCH=testing; then
+              echo "::error::The testing docs failed to build; republishing the previous testing build."
+              rm -rf site/testing
+              keep_previous testing
+              failed=1
+            fi
+          fi
+
+          while IFS=$'\t' read -r number head base; do
+            git fetch origin "+refs/pull/$number/head:refs/remotes/pr/$number"
+            sha=$(git rev-parse "refs/remotes/pr/$number")
+            preview_base=testing
+            [ "$base" = main ] && preview_base=stable
+            out="site/preview/pr-$number"
+            status=ok
+            if ! build_tree "pr-$number" "refs/remotes/pr/$number" "$out" \
+              DOCS_CHANNEL=preview DOCS_SITE_URL="${SITE_URL}preview/pr-$number/" DOCS_BRANCH="$head" \
+              DOCS_PREVIEW_PR="$number" DOCS_PREVIEW_BASE="$preview_base"; then
+              echo "::warning::The preview for PR #$number failed to build."
+              status=failed
+              rm -rf "$out"
+              keep_previous "preview/pr-$number"
+            fi
+            printf '%s\t%s\t%s\t%s\n' "$number" "$sha" "$base" "$status" >> "$RUNNER_TEMP/previews.tsv"
+          done < <(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 200 \
+            --json number,isCrossRepository,headRefName,baseRefName \
+            --jq '.[] | select(.isCrossRepository | not) | [.number, .headRefName, .baseRefName] | @tsv')
+
+          echo "failed=$failed" >> "$GITHUB_OUTPUT"
+
+      - name: Deploy to GitHub Pages
+        run: |
+          if git rev-parse --verify -q origin/gh-pages >/dev/null; then
+            git branch -f gh-pages origin/gh-pages
+          fi
+          ghp-import -n -p -f -m "Publish main $(git rev-parse --short HEAD)" site
+
+      - name: Comment preview links on PRs
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          upsert_comment() {
+            local number=$1 body=$2 id current
+            id=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$number/comments" \
+              --jq '.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- docs-preview -->"))) | .id' |
+              awk 'NR == 1')
+            if [ -z "$id" ]; then
+              gh pr comment "$number" --repo "$GITHUB_REPOSITORY" --body "$body"
+              return
+            fi
+            current=$(gh api "repos/$GITHUB_REPOSITORY/issues/comments/$id" --jq .body)
+            if [ "$current" != "$body" ]; then
+              gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -f body="$body" > /dev/null
+            fi
+          }
+
+          while IFS=$'\t' read -r number sha base status; do
+            url="${SITE_URL}preview/pr-$number/"
+            body="<!-- docs-preview -->"$'\n'"### Docs preview"$'\n\n'
+            if [ "$status" = ok ]; then
+              body+="Built from ${sha::7}: $url"
+            elif [ -d "site/preview/pr-$number" ]; then
+              body+="Commit ${sha::7} failed to build ([log]($run_url)). $url still shows an earlier commit."
+            else
+              body+="Commit ${sha::7} failed to build ([log]($run_url)). There is no preview yet."
+            fi
+
+            pages=()
+            if [ -d "site/preview/pr-$number" ] && git rev-parse --verify -q "origin/$base" >/dev/null; then
+              while IFS= read -r file; do
+                page=${file#docs/}
+                page=${page%.md}
+                case "$page" in
+                  index) page="" ;;
+                  */index) page=${page%index} ;;
+                  *) page="$page/" ;;
+                esac
+                [ -f "site/preview/pr-$number/${page}index.html" ] || continue
+                pages+=("- [${file#docs/}](${url}${page})")
+              done < <(git diff --name-only --diff-filter=AMR "origin/$base...$sha" -- \
+                'docs/*.md' ':(exclude)docs/hardware/embed/*')
+            fi
+            if [ ${#pages[@]} -gt 0 ]; then
+              body+=$'\n\n'"Changed pages:"$'\n'
+              body+=$(printf '%s\n' "${pages[@]:0:30}")
+              if [ ${#pages[@]} -gt 30 ]; then
+                body+=$'\n'"- and $(( ${#pages[@]} - 30 )) more"
+              fi
+            fi
+            body+=$'\n\n'"Updated on every push to this PR, main or testing. GitHub Pages can take a minute to catch up."
+            upsert_comment "$number" "$body"
+          done < "$RUNNER_TEMP/previews.tsv"
+
+          if [ "$EVENT_NAME" = pull_request ] && [ "$EVENT_ACTION" = closed ]; then
+            upsert_comment "$EVENT_PR" \
+              "<!-- docs-preview -->"$'\n'"### Docs preview"$'\n\n'"Removed now that this PR is closed."
+          fi
+
+      - name: Report testing build failure
+        if: steps.build.outputs.failed == '1'
+        run: |
+          echo "::error::The testing docs failed to build, so the previous testing build was republished."
+          exit 1
