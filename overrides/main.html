@@ -143,6 +143,44 @@
       color: var(--channel-link);
     }
 
+    .starpilot-header-title {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      overflow: hidden;
+    }
+
+    .starpilot-header-title .starpilot-header-brand {
+      flex: 0 1 auto;
+    }
+
+    .channel-badge {
+      flex: none;
+      padding: 0.1rem 0.45rem;
+      border: 1px solid var(--channel-warning-border);
+      border-radius: 0.3rem;
+      background: var(--channel-warning-bg);
+      color: var(--channel-warning-fg);
+      font-family: var(--md-code-font-family, monospace);
+      font-size: 0.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .channel-badge:hover,
+    .channel-badge:focus-visible {
+      color: var(--channel-warning-link);
+      text-decoration: underline;
+    }
+
+    .channel-badge--preview {
+      border-color: var(--channel-preview-accent);
+      border-style: dashed;
+    }
+
     .md-copyright .channel-footer {
       margin-bottom: 0.4rem;
     }
