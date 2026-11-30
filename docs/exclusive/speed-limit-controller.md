@@ -65,8 +65,12 @@ Use **Adopt higher limits early** and **Adopt lower limits early** for upcoming 
 **Match Speed Limit on Engage** can initialize SET to the adjusted speed limit when you engage. Use **RES** to restore the previous SET speed where supported. An ordinary limit accepted later still caps the target below SET without changing it.
 
 On supported Hyundai setups using **Redneck Cruise**, pressing **SET** to engage can lower
-the new SET speed to the adjusted limit. The adjusted limit must be within the vehicle's
-cruise range and below the new SET speed.
+the new SET speed to the adjusted limit. Holding the accelerator while pressing **SET** is
+optional. While you hold it, the car follows your foot. Release the accelerator within half
+a second of pressing **SET**: the SET speed then lowers to the adjusted limit and the car
+slows to it. Releasing later leaves SET at the speed you were driving. The adjusted limit
+must be at least 20 mph (30 km/h) and below the SET speed the car takes when you press
+**SET**, which is your current speed.
 
 ## When a reading is unavailable
 
