@@ -41,6 +41,6 @@ The docs say what StarPilot does on the version the reader is running. They are 
 - Keep the page's existing heading levels, tone and structure.
 - Callouts use the existing syntax: `> [!WARNING] Title`, `> [!TIP]`, `> [!NOTE]`.
 - UI labels are bold and spelled exactly as on screen: **Toggle backup**, **Manage**.
-- Collapsed Galaxy examples use `??? example "See this in Galaxy: ..."`. Never add, move or edit images; ask for screenshots in a note.
+- Collapsed Galaxy examples use `??? example "See this in Galaxy: ..."`. Never add, move or edit images. Text that names the on-screen label and where to tap is enough; most changes need no new image.
 - Front matter `title` and `description` must stay accurate for the page. Keep URLs and the navigation stable.
 - Relative links between pages use the existing style, e.g. `[Galaxy](./galaxy.md)`.

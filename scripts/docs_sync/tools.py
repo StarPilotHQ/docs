@@ -12,7 +12,9 @@ from paths import PathRules
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 IMAGE_REF = re.compile(r"!\[")
 EDITABLE_FRONT_MATTER = {"title", "description"}
-NOTE_KINDS = {"source", "needs_human", "missing_page", "removal", "declined"}
+NOTE_KINDS = {"source", "needs_human", "missing_page", "removal", "declined", "no_impact"}
+CONFIDENCE = ("high", "medium", "low")
+MAX_OPTIONS = 4
 
 
 @dataclass(frozen=True)
@@ -36,6 +38,8 @@ class RunContext:
   dependencies: dict[str, Dependency] = field(default_factory=dict)
   compare_rev: str | None = None
   approved_page: dict | None = None
+  max_new_pages: int = 0
+  removed_pages: frozenset[str] = frozenset()
   skip_files: frozenset[str] = frozenset()
   changed_pages: tuple[str, ...] = ()
   focus_pages: tuple[str, ...] = ()
@@ -88,6 +92,15 @@ def doc_rel(ctx: RunContext, path: Path) -> str:
   return path.resolve().relative_to(ctx.docs_dir.resolve()).as_posix()
 
 
+def nav_remove(mkdocs_text: str, path: str) -> str:
+  lines = mkdocs_text.splitlines(keepends=True)
+  hits = [i for i, line in enumerate(lines) if re.match(rf"^\s*-\s+[^:]+:\s*{re.escape(path)}\s*$", line)]
+  if len(hits) != 1:
+    raise ToolError(f"nav entry for {path} found {len(hits)} times")
+  del lines[hits[0]]
+  return "".join(lines)
+
+
 def nav_insert(mkdocs_text: str, after_path: str, label: str, new_path: str) -> str:
   lines = mkdocs_text.splitlines(keepends=True)
   if any(re.search(rf":\s*{re.escape(new_path)}\s*$", line) for line in lines):
@@ -117,6 +130,7 @@ class Toolbox:
     self.notes: list[dict] = []
     self.findings: list[dict] = []
     self.edited: set[str] = set()
+    self.created: list[str] = []
     self._tools: dict[str, tuple[dict, Callable]] = {}
     self._register()
 
@@ -163,11 +177,21 @@ class Toolbox:
         self._add("starpilot_compare", "Count fixed-string matches of a label or identifier at the Stable revision and at the Testing revision.", {"pattern": s}, ["pattern"], self.starpilot_compare)
     if self.role in {"writer", "split"}:
       self._add("edit_doc", "Replace one exact, unique snippet in an existing page. Returns lint problems in the new text.", {"path": s, "old": s, "new": s}, ["path", "old", "new"], self.edit_doc)
-      self._add("add_note", "Record a note for the pull request. kind: source (commits backing an edit), needs_human (screenshots, behavior you could not confirm), missing_page (path, title, nav_after, purpose in text), removal (split runs: what was removed and the evidence), declined (a review finding you chose not to apply, with the reason).",
-                {"kind": s, "text": s, "doc_path": s, "shas": arr, "title": s, "nav_after": s}, ["kind", "text"], self.add_note)
-      if self.ctx.approved_page:
-        self._add("create_doc", "Create the one approved new page and add it to the navigation after nav_after (an existing page path in nav).",
-                  {"path": s, "title": s, "description": s, "nav_after": s, "body": s}, ["path", "title", "description", "nav_after", "body"], self.create_doc)
+      option = {"type": "object", "properties": {"text": s, "confidence": {"type": "string", "enum": list(CONFIDENCE)}},
+                "required": ["text", "confidence"]}
+      self._add("add_note", "Record a note for the pull request. kind: source (commits backing an edit), needs_human (a concrete "
+                "action a person must take on a named page: doc_path required; add options when you can propose fixes), "
+                "missing_page (a page idea you are not confident enough to create: path, title, nav_after, purpose in text), "
+                "no_impact (commits you read that need no docs change: shas required, text is one short reason), "
+                "removal (split runs: what was removed and the evidence), declined (a review finding you chose not to apply, "
+                "with the reason).",
+                {"kind": s, "text": s, "doc_path": s, "shas": arr, "title": s, "nav_after": s,
+                 "options": {"type": "array", "items": option}}, ["kind", "text"], self.add_note)
+      if self.ctx.approved_page or (self.role == "writer" and self.ctx.max_new_pages > 0):
+        self._add("create_doc", "Create a new page and add it to the navigation right after nav_after (an existing page path in "
+                  "nav). Only for a user-facing feature that has no home in the existing pages.",
+                  {"path": s, "title": s, "description": s, "nav_after": s, "body": s, "shas": arr},
+                  ["path", "title", "description", "nav_after", "body"], self.create_doc)
     if self.role in {"reviewer", "reader"}:
       required = ["category", "file", "line", "text"] if self.role == "reader" else ["category", "file", "text"]
       self._add("report_finding", "Report one problem. severity: binding or advisory.", {"category": s, "file": s, "line": i, "text": s, "severity": s}, required, self.report_finding)
@@ -302,11 +326,18 @@ class Toolbox:
       return "edited, but fix these:\n" + "\n".join(p.render() for p in problems)
     return "edited"
 
-  def create_doc(self, path: str, title: str, description: str, nav_after: str, body: str) -> str:
-    approved = self.ctx.approved_page or {}
-    want = approved.get("path", "").removeprefix("docs/")
-    if path.removeprefix("docs/") != want:
-      raise ToolError(f"only {want} is approved for creation")
+  def create_doc(self, path: str, title: str, description: str, nav_after: str, body: str,
+                 shas: list[str] | None = None) -> str:
+    requested = path.removeprefix("docs/")
+    if self.ctx.approved_page:
+      want = self.ctx.approved_page.get("path", "").removeprefix("docs/")
+      if requested != want:
+        raise ToolError(f"only {want} is approved for creation")
+    else:
+      if requested in self.ctx.removed_pages:
+        raise ToolError(f"a maintainer removed {requested} from this pull request; do not recreate it")
+      if len(self.created) >= self.ctx.max_new_pages:
+        raise ToolError(f"this run may create at most {self.ctx.max_new_pages} pages; record further ideas with add_note(kind=missing_page)")
     target = resolve_doc(self.ctx, path, must_exist=False)
     if target.exists():
       raise ToolError(f"{path} already exists")
@@ -324,29 +355,53 @@ class Toolbox:
     target.write_text(page)
     mkdocs.write_text(updated_nav)
     self.edited.add(rel)
+    self.created.append(rel)
     self.ctx.approved_page = None
+    self.notes.append({"kind": "new_page", "text": description, "doc_path": rel, "title": title,
+                       "shas": self._resolve_shas(shas or [])[0]})
     problems = lint.lint_lines(rel, list(enumerate(page.splitlines(), 1)))
     if problems:
       return "created, but fix these with edit_doc:\n" + "\n".join(p.render() for p in problems)
     return "created"
 
+  def _resolve_shas(self, shas: list[str]) -> tuple[list[str], list[str]]:
+    known = {c.sha for c in self.ctx.commits} | {c.sha for _, c in self.ctx.dependency_commits}
+    full, refs = [], []
+    for sha in shas:
+      match = [k for k in known if len(str(sha)) >= 7 and k.startswith(str(sha))]
+      if len(match) == 1:
+        full.append(match[0])
+      else:
+        refs.append(str(sha)[:40])
+    return full, refs
+
   def add_note(self, kind: str, text: str, doc_path: str | None = None, shas: list[str] | None = None,
-               title: str | None = None, nav_after: str | None = None) -> str:
+               title: str | None = None, nav_after: str | None = None, options: list[dict] | None = None) -> str:
     if kind not in NOTE_KINDS:
       raise ToolError(f"kind must be one of {sorted(NOTE_KINDS)}")
     if kind == "missing_page" and not (doc_path and title and nav_after):
       raise ToolError("missing_page needs doc_path, title and nav_after")
     if kind == "missing_page":
       resolve_doc(self.ctx, doc_path, must_exist=False)
-    known = {c.sha for c in self.ctx.commits} | {c.sha for _, c in self.ctx.dependency_commits}
-    full, refs = [], []
-    for sha in shas or []:
-      match = [k for k in known if len(sha) >= 7 and k.startswith(sha)]
-      if len(match) == 1:
-        full.append(match[0])
-      else:
-        refs.append(str(sha)[:40])
+    if kind == "needs_human":
+      if not doc_path:
+        raise ToolError("needs_human must name the page a person should act on (doc_path); use no_impact for commits that need nothing")
+      resolve_doc(self.ctx, doc_path)
+    full, refs = self._resolve_shas(shas or [])
+    if kind == "no_impact" and not full:
+      raise ToolError("no_impact needs the shas of the commits in scope it covers")
     note = {"kind": kind, "text": text.strip(), "doc_path": (doc_path or "").removeprefix("docs/") or None, "shas": full}
+    if options:
+      if kind != "needs_human":
+        raise ToolError("options are only for needs_human notes")
+      if not isinstance(options, list) or len(options) > MAX_OPTIONS:
+        raise ToolError(f"options must be a list of at most {MAX_OPTIONS}")
+      cleaned = []
+      for option in options:
+        if not isinstance(option, dict) or not str(option.get("text", "")).strip() or option.get("confidence") not in CONFIDENCE:
+          raise ToolError("each option needs text and confidence (high, medium or low)")
+        cleaned.append({"text": " ".join(str(option["text"]).split()), "confidence": option["confidence"]})
+      note["options"] = cleaned
     if refs:
       note["refs"] = refs
     if kind == "missing_page":
