@@ -275,11 +275,16 @@ def cmd_prepare(args) -> None:
   sp = ensure_starpilot(work, (args.target_sha, args.base_sha))
   testing = sp.rev(args.target_sha or "refs/heads/testing")
   stable = sp.rev("refs/heads/stable")
-  if args.base_sha:
-    state = {**state, "testing_synced": sp.rev(args.base_sha)}
   decision = decmod.decide(state, status, stable, testing, sp.is_ancestor, sp.merge_base,
                            mode="fresh" if args.mode == "fresh" else "append",
-                           max_pr_commits=env_int("DOCS_SYNC_MAX_PR_COMMITS", decmod.MAX_PR_COMMITS))
+                           max_pr_commits=env_int("DOCS_SYNC_MAX_PR_COMMITS", decmod.MAX_PR_COMMITS),
+                           base_override=sp.rev(args.base_sha) if args.base_sha else None)
+  if decision.stable_only:
+    start, end = decision.stable_only
+    relevant, _ = ctxmod.relevant_commits(sp, start, end, rules)
+    if relevant:
+      log.warning("stable-only commits touch user-facing code; check the stable docs by hand: %s",
+                  ", ".join(f"{c.sha[:10]} {c.subject}" for c in relevant))
   for note in decision.notes:
     log.warning(note)
   new_state = decision.state

@@ -816,3 +816,24 @@ def test_review_prompt_lists_no_impact_claims():
   text = docs_sync.review_prompt(plan, "", notes)
   assert "cccccccccc: Tucson recognition, no page" in text and "category missed" in text
   assert "made no docs edits" in text
+
+
+def test_stable_only_move_is_not_a_promotion():
+  def anc(x, y):
+    if x == "s2":
+      return y == "s2"
+    if y == "s2":
+      return linear_ancestor(x, "b")
+    return linear_ancestor(x, y)
+  d = decmod.decide(state(synced="d", promoted="b"), None, "s2", "f", anc, lambda a, b: "b")
+  assert d.promotion is None and d.stable_only == ("b", "s2") and d.state["stable_promoted"] == "s2"
+  assert d.sync.base == "d" and d.sync.cap == "f" and d.sync.kind == "sync"
+
+
+def test_base_override_survives_merged_pr():
+  d = decmod.decide(state(pending={"pr": 35, "target": "d", "commits": 64}), "merged", "b", "f", linear_ancestor, mb,
+                    base_override="c")
+  assert d.state["testing_synced"] == "c" and d.sync.base == "c"
+  d = decmod.decide(state(pending={"pr": 35, "target": "d", "commits": 9}), "open", "b", "f", linear_ancestor, mb,
+                    base_override="c")
+  assert d.sync.base == "d" and d.sync.append_pr == 35
