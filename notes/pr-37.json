@@ -1,0 +1,252 @@
+{
+ "range": [
+  "b13976776a6d1028d65e4226bb78a431f0e18d9a",
+  "bdf5acef740ae2db897085ad3ea742b58ad0c227"
+ ],
+ "notes": [
+  {
+   "kind": "source",
+   "text": "exclusive/speed-limit-controller.md, \"Match the limit when engaging\": the Redneck Cruise paragraph now says you can press SET while holding the accelerator, and the lowered SET speed applies when you release it.",
+   "doc_path": null,
+   "shas": [
+    "4ff8e7a5da62f1f4639e778ed39772f2f3eca24c"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Searched docs for Mazda, AOL, Palisade and HDA II. No page describes steering tuning or EPS-fault arming: usage/operation.md's AOL section states the generic armed/active/paused behavior and cars/support.md's Palisade (with HDA II) row is unchanged. These commits add no new label, alert or setting, so the Mazda EPS retention and Palisade curve smoothing leave the matching text correct.",
+   "doc_path": null,
+   "shas": [
+    "1bc4c35a0e5e2f955348c8f7847c154a6ad6a0c2",
+    "ca17d3963dfd542587dfe241f78d8fd720147f4b"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Searched docs for Leapmotor: cars/support.md already lists the Leapmotor B10 2025 under Testing additions with ACC & LCC, Factory cruise / optional Alpha Long, resume from stop Yes, Developer connector, Testing only, which matches this port's user-facing details.",
+   "doc_path": null,
+   "shas": [
+    "544b9c0d6c6d51d366ed511ae648d109d1bde0eb"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Searched docs for Leapmotor: the B10 row in cars/support.md carries no curb-weight or fault-handling detail. Curb weight (1780 kg) and treating the CAN2 interrupt-rate fault as diagnostic are internal tuning and fault classification a driver does not see.",
+   "doc_path": null,
+   "shas": [
+    "fcb9fd0d399b48325faaa6ef717dbb4ba6fc8490",
+    "4b1644d4a6bc406947bb5fe31fb7c6e72664f68b"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit 227dffc5b4 releases gradual launches on the current model frame in conditional_mode. I could not find any page describing gradual launch release timing (searched launch, gradual, Conditional Chill Mode). Confirm whether the Conditional Chill Mode section of usage/operation.md should state when a gradual launch releases and from what speed.",
+   "doc_path": "usage/operation.md",
+   "shas": [],
+   "id": "H1"
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit 00a65fc19f allows model downloads while the device is offroad without a panda connected (a powered bench). I read only the header of usage/model-manager.md before running out of budget; confirm whether its download section implies a vehicle must be connected.",
+   "doc_path": "usage/model-manager.md",
+   "shas": [],
+   "options": [
+    {
+     "text": "In the downloads section, add: downloads work while the device is offroad, including on a powered bench with no vehicle connected.",
+     "confidence": "medium"
+    }
+   ],
+   "id": "H2"
+  },
+  {
+   "kind": "no_impact",
+   "text": "Internal Leapmotor steering tuning (ramp boost ceiling, 56-step ramp comment, held-bend hand-rest detection, stricter override rule while the wheel tracks openpilot). Searched the docs for \"leapmotor|b10\", \"torque|EPS|override\", and \"hand|nudge|bend|steering override\": the only hits are the B10 compatibility row in cars/support.md and unrelated GM/Hyundai text (Bolt Sport Mode, Prius EPS retrofit). No page describes Leapmotor steering-override thresholds or disengage behavior, so nothing existing became wrong.",
+   "doc_path": null,
+   "shas": [
+    "81e08eb4f875db14bffbae07bb2506206c1824d3",
+    "541af7124d2fa2a2acae66ed8ca5c56f62edb693",
+    "704d27bfce535079e5e58bce60244f4305f0b628",
+    "f0886a5a2397a445dac3ca6143fc7bd6698205db"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Line-wrap reformat of the Platform union in opendbc values.py and safety-test branch coverage for the Leapmotor camera accel history. Not driver-visible. Searched the docs for \"leapmotor|b10\"; only the cars/support.md compatibility row matches, and it is unchanged by these commits.",
+   "doc_path": null,
+   "shas": [
+    "25da2438a3f84e3058ece943a2683bbf6d2a3af4",
+    "e6acb363ed3d77c5c1d6e61c34c85b5c86978f8e"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Leapmotor B10 now feeds the camera's posted speed limit to SLC as the Dashboard source. Searched \"speed limit\" and \"dashboard\" across the docs: exclusive/speed-limit-controller.md already says the Dashboard source \"reads a speed limit supplied by a supported vehicle\" and no page enumerates which vehicles supply dashboard limits (for any brand), so the existing text stays correct and no per-brand list is started.",
+   "doc_path": null,
+   "shas": [
+    "fe89adeca1fd23ce8920b0b8886fa915d7a2d20b"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit eb9f52a9fe makes the Leapmotor port tell a car-initiated ACC cancel (for example, front passenger unbuckle) apart from the driver's stalk push, so openpilot announces the car's own cancel instead of a generic disengage. The alert's on-screen wording is not in the user-facing paths I could read, and no docs page documents Leapmotor disengage alerts (searched \"cancel|disengage\"). A maintainer should confirm the alert text on a B10 and decide whether the generic operation page should mention car-initiated cancels.",
+   "doc_path": "usage/operation.md",
+   "shas": [],
+   "options": [
+    {
+     "text": "In usage/operation.md, in the disengagement coverage, add: \"If the car cancels cruise by itself, for example when a passenger unbuckles, StarPilot announces that the car cancelled cruise.\"",
+     "confidence": "medium"
+    }
+   ],
+   "id": "H3"
+  },
+  {
+   "kind": "no_impact",
+   "text": "Leapmotor EPS effort limiting (panda safety): search_docs for \"EPS effort|LCC_RAMP|effort\" returned no matches and \"Leapmotor\" matched only the B10 vehicle row in cars/support.md. No page documents steering effort behavior, and neither commit changes vehicle support, alerts, or menus.",
+   "doc_path": null,
+   "shas": [
+    "4dbf3f18f5441d65cead987d6bf8b3be7b2c15e9",
+    "487227cea9b30354722e05652313ff505a559527"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Leapmotor CAN2 exemption removal: starpilot_diff on openpilot/starpilot/aol/panda_faults.py shows no net change across the run range, so behavior at the end of the range is unchanged. search_docs for \"interrupt|CAN2|panda fault|fault\" matched only GM pedal text in cars/bolt.md and GM LKAS faults in cars/volt.md, neither related to Leapmotor AOL faults.",
+   "doc_path": null,
+   "shas": [
+    "763d32b415430d7a0a64dd9ba40ec203ac28cbfe"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Kona CCNC stop smoothing, neutral fill for missed steering slots, and standby cruise status correction (opendbc hyundai carcontroller and safety): search_docs for \"Kona|CCNC\" matched only vehicle rows in cars/support.md. No page documents stop behavior, steering output details, or cruise status for these cars, and the support matrix rows are unchanged.",
+   "doc_path": null,
+   "shas": [
+    "ea5143fe2cc8afcbfedd6d66377dabd0e6b03443",
+    "26cb9ba73c77c5d6c6dfcf5be0ccd9e44164e01e",
+    "3c93f8167728e39dcda6a0ec64c9eaa92c3912b3"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit ab02163241 adds the 2026 European Hyundai i30 fingerprint (HYUNDAI_I30_2026, sharing Elantra GT/i30 specs) with an empty CarDocs list, so the code provides no confirmed row values. Confirm whether cars/support.md should list this car and with which values.",
+   "doc_path": "cars/support.md",
+   "shas": [],
+   "options": [
+    {
+     "text": "In cars/support.md, after the \"| i30 2017-19 |\" row in the Hyundai table, add \"| i30 2026 (Europe) | Smart Cruise Control (SCC) | 32 mph | Factory cruise | No listed minimum | Yes | Hyundai E connector |\". Values are copied from the i30 2017-19 row; the new platform does not carry the MIN_STEER_32_MPH flag, so the 32 mph lane-centering minimum and the resume-from-stop and connector values need confirmation before applying.",
+     "confidence": "low"
+    }
+   ],
+   "id": "H4"
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit e81f4ff1c7 changes arming on mixed HDA II cars that keep factory speed control (qualified_blended_stock with the CANFD LKA steer message): pressing Cruise Main while the car does not yet report factory cruise available starts a short pending window (about 100 ms) and the arm applies when the car reports cruise available within it; other arming paths are unchanged. Confirm whether this page's Cruise Main instructions for factory-speed-control configurations still match this behavior.",
+   "doc_path": "cars/hkg-hda2-longitudinal.md",
+   "shas": [],
+   "id": "H5"
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit 586da8495e sets the ForceStops param default to on (params_keys.h: {\"ForceStops\", {PERSISTENT, BOOL, \"1\"}}). I ran out of budget before reading the Enhanced Stops sections, so I could not check whether Operation or Galaxy states a default for the feature. Neither page I could read (usage/galaxy.md lines 130-190) mentions a default. Please confirm the pages describe Force Stops / Enhanced Stops as enabled by default, and that the toggle name on screen matches.",
+   "doc_path": "usage/operation.md",
+   "shas": [
+    "586da8495e919550ed0ea17cf424975128e83a1f"
+   ],
+   "options": [
+    {
+     "text": "In the Longitudinal planner / Enhanced Stops section, state the default as on: \"Enhanced Stops is on by default.\" (params_keys.h shows {\"ForceStops\", {PERSISTENT, BOOL, \"1\"}}); only if the section currently says or implies it is off.",
+     "confidence": "medium"
+    },
+    {
+     "text": "In usage/galaxy.md's planner paragraph, add \"It is on by default\" after the Enhanced Stops sentence, only if that page should carry the default.",
+     "confidence": "low"
+    }
+   ],
+   "id": "H6"
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit 586da8495e also corrects the Lane Centering default to off (starpilot feature_defaults.py: \"LaneCentering\": False, and params_keys.h LaneCentering \"0\"). I could not read exclusive/lane-centering.md before the budget stopped, so I could not check whether it states the feature is on by default. usage/galaxy.md's Lane Centering paragraph states no default and needs no change.",
+   "doc_path": "exclusive/lane-centering.md",
+   "shas": [
+    "586da8495e919550ed0ea17cf424975128e83a1f"
+   ],
+   "options": [
+    {
+     "text": "If the page says Lane Centering is on by default, replace that with \"Lane Centering is off by default.\" (code shows the default is off; I did not read the page text).",
+     "confidence": "medium"
+    }
+   ],
+   "id": "H7"
+  },
+  {
+   "kind": "needs_human",
+   "text": "Commit 3db077ff93 replaces the on-screen lead chevron with a line drawn along the driving path at the lead car, and adds a red stop line where the model plans to stop with no lead (for example at a stop sign or red light) in both model renderers (new starpilot/ui/path_markers.py shared by the large and compact renderers; stop line draws red once committed, white while planned, and fades in the last meters). The in-code help text now says lead info appears \"shown below the lead line\". I searched the docs for chevron, lead marker, lead indicator, appearance and related labels and found no page describing this UI, so I made no edit. If any page does describe the old chevron or lead marker, it needs renaming.",
+   "doc_path": "usage/operation.md",
+   "shas": [
+    "3db077ff933fe8f4d4ea4fc2ffe9fb64a820e5c0"
+   ],
+   "options": [
+    {
+     "text": "If the operation guide's appearance or display section names a \"lead chevron\", rename it to the lead line on the driving path; the code shows the marker is a line strip on the path (new starpilot/ui/path_markers.py, used by both model renderers) with the lead's distance/speed shown below the line (lead info card help text: \"shown below the lead line\").",
+     "confidence": "medium"
+    },
+    {
+     "text": "If any page describes the lead marker as shown above the car ahead, update it to \"drawn on the driving path at the car ahead\".",
+     "confidence": "medium"
+    }
+   ],
+   "id": "H8"
+  },
+  {
+   "kind": "needs_human",
+   "text": "The same commit also adds the planner's planned stop line (white until committed, red after, fading in the last meters) and honors the HideLeadMarker appearance toggle for it. I could not read the pages that might cover on-road display elements before the budget stopped, so whether the docs mention on-road drawing at all is unconfirmed.",
+   "doc_path": "usage/operation.md",
+   "shas": [
+    "3db077ff933fe8f4d4ea4fc2ffe9fb64a820e5c0"
+   ],
+   "options": [
+    {
+     "text": "In the planner/stops section, add that the on-road display draws a stop line on the path where the planner plans a stop with no lead car, shown white until the car commits and red after; only if the operation guide covers on-road display elements at all.",
+     "confidence": "low"
+    }
+   ],
+   "id": "H9"
+  },
+  {
+   "kind": "no_impact",
+   "text": "Confirmed no docs change: searched the docs for chevron, lead marker, lead indicator, appearance, ForceStops, Lane Centering and defaults. No page describes the on-road lead chevron or line UI (commit 3db077ff93) or states defaults for Enhanced Stops or Lane Centering (586da8495e), so the pages match the code; needs_human notes above cover the pages I could not fully read.",
+   "doc_path": null,
+   "shas": [
+    "3db077ff933fe8f4d4ea4fc2ffe9fb64a820e5c0",
+    "586da8495e919550ed0ea17cf424975128e83a1f"
+   ]
+  },
+  {
+   "kind": "source",
+   "text": "The Redneck Cruise SET-to-limit paragraph now states the on/off conditions from redneck_cruise.py match_limit_on_set: accelerator hold is optional, the car follows the pedal until release, SET lowers to the adjusted limit only if the pedal is released within half a second of the SET press, and the limit must be 20 mph (30 km/h) or higher and below the speed at the press.",
+   "doc_path": "exclusive/speed-limit-controller.md",
+   "shas": [
+    "4ff8e7a5da62f1f4639e778ed39772f2f3eca24c"
+   ]
+  }
+ ],
+ "skipped": 8,
+ "commits": 32,
+ "findings": [],
+ "lint": [],
+ "stats": {
+  "added": 6,
+  "removed": 2,
+  "files": 1
+ },
+ "unexpanded": [],
+ "truncated": true,
+ "dependency_truncated": false,
+ "kind": "sync",
+ "draft": false,
+ "skip_files": [],
+ "removed_pages": [],
+ "resolved": {}
+}
