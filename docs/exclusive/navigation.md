@@ -55,8 +55,10 @@ and require your Mapbox key. Google map tiles cannot be saved offline.
 **Speed Limit Maps** downloads regional coverage for map-based speed limits. The selected
 coverage applies the next time the Maps service starts. Choose **Maps** as a source in the
 [Speed Limit Controller](./speed-limit-controller.md#speed-limit-sources) to use those readings.
-For Canada, choose **Canada — All Canada** or select coverage under
-**Canada — Provinces and territories**.
+For Canada, choose **Canada — All Canada** or open **Canada — Provinces and territories**
+and choose a province or territory. For Russia, open **Russia: Districts and Moscow** and
+choose a district. Each choice has a **Review…** button that opens an **Add Offline
+Coverage?** dialog with **Start download**.
 
 Planning a new route still needs Internet.
 

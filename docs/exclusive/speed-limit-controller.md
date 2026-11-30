@@ -32,7 +32,8 @@ The speed-limit sign displays the limit and indicates when a new reading needs c
 
 SLC can use the following sources:
 
-* **Dashboard** reads a speed limit supplied by a supported vehicle.
+* **Dashboard** reads a speed limit supplied by a supported vehicle. On the Leapmotor B10, the
+  limit is the one the instrument cluster shows, and it can appear seconds after the sign passes.
 * **Maps** uses installed [Speed Limit Maps](./navigation.md#offline-maps) for the current road.
 * **Vision** uses the road camera to detect speed-limit signs.
 
@@ -64,16 +65,22 @@ Use **Adopt higher limits early** and **Adopt lower limits early** for upcoming 
 
 **Match Speed Limit on Engage** can initialize SET to the adjusted speed limit when you engage. Use **RES** to restore the previous SET speed where supported. An ordinary limit accepted later still caps the target below SET without changing it.
 
-On supported Hyundai setups using **Redneck Cruise**, pressing **SET** to engage can lower
-the new SET speed to the adjusted limit. The adjusted limit must be within the vehicle's
-cruise range and below the new SET speed.
+On supported Hyundai setups using **Redneck Cruise**, press **SET** while holding the
+accelerator to engage. Release the accelerator within about half a second of pressing
+**SET** and the new SET speed is lowered to the adjusted limit. If you hold the accelerator
+longer, the limit is not applied and SET stays at the speed of your press. The adjusted limit
+must be within the cruise range, from the vehicle's minimum SET speed to its highest, and
+below the SET speed from your press.
 
 ## When a reading is unavailable
 
 <span id="choose-fallback-behavior"></span>
 
-A source going quiet leaves SLC waiting for a changed reading. An accepted limit can
-remain in effect, bounded by SET. If there is no accepted limit, ordinary SET behavior applies.
+A source going quiet leaves SLC waiting for a changed reading. On the Leapmotor B10, the
+Dashboard source goes quiet when the car stops forwarding a limit, which happens after a short
+time on roads without signs, and returns when the car's sign camera sees another sign. An
+accepted limit can remain in effect, bounded by SET. If there is no accepted limit, ordinary
+SET behavior applies.
 
 ## Override SLC
 
