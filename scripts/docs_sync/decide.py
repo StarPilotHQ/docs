@@ -28,13 +28,14 @@ class Decision:
   promotion: Promotion | None = None
   sync: SyncRange | None = None
   close_pr: int | None = None
+  stable_only: tuple[str, str] | None = None
   reason: str = ""
   notes: list[str] = field(default_factory=list)
 
 
 def decide(state: dict | None, pr_status: str | None, stable: str, testing: str,
            is_ancestor: Callable[[str, str], bool], merge_base: Callable[[str, str], str],
-           mode: str = "append", max_pr_commits: int = MAX_PR_COMMITS) -> Decision:
+           mode: str = "append", max_pr_commits: int = MAX_PR_COMMITS, base_override: str | None = None) -> Decision:
   if state is None:
     return Decision(None, reason="no docs-sync-state yet; run the split bootstrap first")
   st = copy.deepcopy(state)
@@ -43,6 +44,8 @@ def decide(state: dict | None, pr_status: str | None, stable: str, testing: str,
     st["testing_synced"] = pending["target"]
     st["pending"] = pending = None
   open_pr = pending if pending and pr_status == "open" else None
+  if base_override and not open_pr:
+    st["testing_synced"] = base_override
   decision = Decision(st)
 
   if mode == "fresh" and open_pr:
@@ -54,14 +57,19 @@ def decide(state: dict | None, pr_status: str | None, stable: str, testing: str,
   kind = "sync"
   cap = testing
 
-  if stable != st.get("stable_promoted"):
+  promoted = st.get("stable_promoted")
+  if stable != promoted:
     effective = stable
     diverged = False
     if not is_ancestor(stable, testing):
       effective = merge_base(stable, testing)
       diverged = True
       decision.notes.append(f"stable {stable[:10]} is not an ancestor of testing; using merge-base {effective[:10]}")
-    if synced == effective:
+    if diverged and promoted and is_ancestor(effective, promoted):
+      decision.stable_only = (promoted, stable)
+      decision.notes.append(f"stable moved {promoted[:10]}..{stable[:10]} with commits that are not on testing; no docs promotion")
+      st["stable_promoted"] = stable
+    elif synced == effective:
       decision.promotion = Promotion(stable, diverged=diverged)
       st["stable_promoted"] = stable
     elif is_ancestor(synced, effective):
