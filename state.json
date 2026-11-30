@@ -1,11 +1,5 @@
 {
-  "testing_synced": "5ae118400dc20c19eed04bc151069d7c37398967",
-  "stable_promoted": "5ae118400dc20c19eed04bc151069d7c37398967",
-  "pending": {
-    "pr": 35,
-    "target": "bdf5acef740ae2db897085ad3ea742b58ad0c227",
-    "kind": "sync",
-    "commits": 64,
-    "base": "5ae118400dc20c19eed04bc151069d7c37398967"
-  }
+  "testing_synced": "bdf5acef740ae2db897085ad3ea742b58ad0c227",
+  "stable_promoted": "10463d6ec823c815dc51fae4ede298de1e45a18e",
+  "pending": null
 }
