@@ -25,9 +25,10 @@ See [Companion Apps](./companion-apps/index.md) for downloads, pairing, source r
 Put your phone or computer and comma on the same Wi-Fi or Ethernet network. On the comma,
 open **Settings → Device → Galaxy** or **Pair with Galaxy**.
 
-Scan the **local** QR code or open `http://<comma-ip>:8082/`.
-**Galaxy Access & Install → Local access** also lists the address. Direct local access needs
-no Galaxy password.
+Scan the **local** QR code, open `http://galaxy.local`, or open `http://<comma-ip>:8082/`.
+If another device on the network already uses `galaxy.local`, the comma takes `galaxy-2.local`
+through `galaxy-9.local`. **Galaxy Access & Install → Local access** also lists the address.
+Direct local access needs no Galaxy password.
 
 ### Remote access {#pairing}
 
@@ -52,8 +53,8 @@ Open your remote Galaxy link and choose **Install web app** or your browser’s 
 Screen**. This web app uses the remote link and needs Internet.
 
 For local access without Internet, enable **Galaxy Wi-Fi Hotspot** while parked, set its
-password, then open `http://172.31.254.1:8082/`. The hotspot provides local access; it does
-not share Internet.
+password, then open `http://galaxy.local` or `http://172.31.254.1:8082/`. The hotspot
+provides local access; it does not share Internet.
 
 ## Main
 
