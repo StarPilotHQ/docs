@@ -9,7 +9,8 @@ description: Choose a single driving model, pair steering and speed models, and 
 <span id="current-recommendations"></span>
 <span id="previous-favorites-newest-to-oldest"></span>
 
-Open **Galaxy → Tools → Models** to choose driving models and manage downloads.
+Open **Galaxy → Tools → Models** to choose driving models and manage downloads. Downloads work
+with the vehicle off, or with the comma powered on with no vehicle connected.
 
 The driving model processes camera video and plans steering and acceleration or braking.
 Preferences vary with your car, roads, region and conditions. Use the current catalog and
