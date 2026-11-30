@@ -1,7 +1,7 @@
 {
  "range": [
   "b13976776a6d1028d65e4226bb78a431f0e18d9a",
-  "bdf5acef740ae2db897085ad3ea742b58ad0c227"
+  "988217726fa3dbc28962afc84ec4ebb411e991e3"
  ],
  "notes": [
   {
@@ -230,15 +230,193 @@
    "shas": [
     "4ff8e7a5da62f1f4639e778ed39772f2f3eca24c"
    ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Vehicle-specific lateral damping tuning constants (Palisade HDA II off-ramps, ninth-generation Accord highway, Tucson shallow curves). Searched the docs for Palisade, Tucson, Accord, steering oscillation and tuning; the only match is the generic \"Vehicle tuning improvements\" section in cars/support.md, which names no damping behavior and stays accurate.",
+   "doc_path": null,
+   "shas": [
+    "03d4f4678b7058618ef6c7161c6520151e09d0ae",
+    "e01e382f81a0c01b46bb0df3b6016919cca55641",
+    "6b79f7a227a6ac7ace2e56d047ab4d86295cfe73",
+    "a73d8c0724ea574b8657eea042365af9a12d5e41"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Refactor that removes repeated steering feedback computation in Card (feedback_observation.py); no labels, settings or on-road behavior change. Searched the docs for controller and steering feedback; no page describes this internal work.",
+   "doc_path": null,
+   "shas": [
+    "a11067b1a761d04586d19d46d6363d4c0bf0bed3"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Lead info text size and lead line thickness on the driving screen (Large UI rendering in model_renderer.py). Searched the docs for lead display text, font/text size and UI sizing; no page describes these on-screen visuals, so no existing text contradicts the new sizes.",
+   "doc_path": null,
+   "shas": [
+    "13c6a58ad20fed7abb83af27ec85b194ac859b68",
+    "04df2317fbb5e64c5795b24ab6c6ccc550157cdb"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "The default preferred lateral controller changed for Ford (BluePilot Angle) and torque-steering cars (StarPilot), but searches for \"BluePilot\", \"Curvature\" and \"controller selection\" find no docs page that documents the per-car lateral controller selector, so there is no existing sentence to correct. I could not confirm from the code in this batch where the selector appears on screen or whether this page is its home (I did not read this page); a maintainer should check this page and the Toggles UI before adding text.",
+   "doc_path": "exclusive/lane-centering.md",
+   "shas": [],
+   "options": [
+    {
+     "text": "Add to the lateral controller section: \"The preferred lateral control setting starts as **BluePilot Angle** on Ford.\"",
+     "confidence": "medium"
+    },
+    {
+     "text": "Add: \"Torque-steering cars start with the **StarPilot** lateral controller selected.\"",
+     "confidence": "medium"
+    }
+   ],
+   "id": "H10"
+  },
+  {
+   "kind": "no_impact",
+   "text": "Per-vehicle tuning and Hyundai intent handling. Searched the docs for Tucson, Elantra, Kona, Accord and for LKAS/wheel-button mappings; no page documents per-model steering or longitudinal tuning, LKAS button mappings, Kona cluster standby behavior, or stock-cruise-off lag, so there is no text to correct.",
+   "doc_path": null,
+   "shas": [
+    "4bf630534fa3660bf25e11c0a187d40e7eb2207c",
+    "26e0f927bd60ffcde047835ec7796646c3209fa2",
+    "f60c2147c0ae2f7aed4d9d33604397c03373dd66",
+    "37f9e1a9d52abeb60b2ef344b5467835133a3cd3"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Searched the docs for \"Enhanced Stops\", \"stopped lead\" and \"takeoff\"; only usage/galaxy.md mentions Enhanced Stops stopping at traffic lights. No page describes releasing from a stop behind a lead through turns, so nothing contradicts the planner change.",
+   "doc_path": null,
+   "shas": [
+    "240edccfd6b76b03c3ffeedbb49ad0e3053dedc7"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Galaxy opens at http://galaxy.local on every network the device joins, including its hotspot, and connection slots are held only while a request runs. I did not read usage/galaxy.md this run, so its access instructions are unverified.",
+   "doc_path": "usage/galaxy.md",
+   "shas": [
+    "6d5d6c249f4e169ef4037e5b9e57a162587402ec",
+    "de8f420d95d84e9b6125223a3a6e30ebc1969746"
+   ],
+   "options": [
+    {
+     "text": "In usage/galaxy.md where opening Galaxy is explained, add: \"Open http://galaxy.local in a browser from any device on a network the comma device joins, including its own hotspot.\"",
+     "confidence": "medium"
+    }
+   ],
+   "id": "H11"
+  },
+  {
+   "kind": "needs_human",
+   "text": "A manually selected Honda Accord retries EPS firmware discovery instead of failing. cars/support.md lists Accord 2016-17 and 2018-22; I could not confirm whether its Accord text should mention this selection behavior.",
+   "doc_path": "cars/support.md",
+   "shas": [
+    "27a4566309ab455c7c214c8e05c0e0ba49604370"
+   ],
+   "options": [
+    {
+     "text": "In cars/support.md near the Accord rows, add a setup note: \"If you select the Accord manually, StarPilot retries the EPS firmware query until the car is identified.\"",
+     "confidence": "low"
+    }
+   ],
+   "id": "H12"
+  },
+  {
+   "kind": "needs_human",
+   "text": "The comma's Galaxy menu and the Galaxy Local access card now show the comma's mDNS name: the first comma on a network opens as http://galaxy.local/ (no port when the port 80 redirect is active), later commas become galaxy-2.local through galaxy-9.local, and the card adds the note \"The first comma on a network is galaxy.local; the next ones become galaxy-2.local, galaxy-3.local, and so on.\" (openpilot/starpilot/galaxy/web/js/local-access.js, openpilot/starpilot/galaxy/local_access.py). I could not confirm from this run where usage/galaxy.md describes local connection addresses, so no edit was made.",
+   "doc_path": "usage/galaxy.md",
+   "shas": [
+    "a43597aefe154bd80b2d4ba126a5c91fcaf52a9c"
+   ],
+   "options": [
+    {
+     "text": "Where usage/galaxy.md tells readers which address to open to reach Galaxy on the local network, add: \u201cThe first comma on a network opens as http://galaxy.local/. More commas on the same network become galaxy-2.local through galaxy-9.local, and the comma\u2019s Galaxy menu shows the name to use.\u201d",
+     "confidence": "medium"
+    }
+   ],
+   "id": "H13"
+  },
+  {
+   "kind": "needs_human",
+   "text": "Phone internet sharing is a user-facing capability the docs never covered. The comma-side web switch is gone; the Android app offers the switch in its own connection options, and the comma starts using the phone's data as soon as a phone joined to the Galaxy hotspot begins sharing (openpilot/starpilot/galaxy/companion.py heartbeat turns the stored enabled flag on). The exact on-screen switch label is in the separate Android app repo and was unconfirmed in this run, so no edit was made.",
+   "doc_path": "usage/companion-apps/android.md",
+   "shas": [
+    "8aa143deb08b16d8e55ef8bedaeb63576df38690",
+    "d47bf5e63685fd1df234c0356a7d88a040bf2aa3",
+    "a46a5044508094e6d9ebed37c2bf1135e3939724"
+   ],
+   "options": [
+    {
+     "text": "In usage/companion-apps/android.md under \u201cWhat you can do\u201d, add: \u201c- **Share your phone\u2019s internet.** With the phone joined to the Galaxy hotspot, turn on phone internet sharing in the app\u2019s connection options; the comma starts using it as soon as the phone shares.\u201d",
+     "confidence": "medium"
+    }
+   ],
+   "id": "H14"
+  },
+  {
+   "kind": "no_impact",
+   "text": "Steering-feel tuning only, no UI or label change. Searched the docs for Yukon, Palisade, Tucson and torque; the only hits are the cars/support.md vehicle tables and a Bolt sport-mode note. No page describes steering-correction tuning for these vehicles, so there is no text to update.",
+   "doc_path": null,
+   "shas": [
+    "c194a0c092a09323830d9a1b6f4f5f349969d654",
+    "954edb60af2789c219900b86aef77c85652697c8",
+    "988217726fa3dbc28962afc84ec4ebb411e991e3"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "\"Honor Palisade LKAS wheel action assignments\" touches openpilot/starpilot/aol/intent.py, but the diff was not fully reviewed in this run, so whether it changes behavior described on the Always On Lateral page is unconfirmed. No edit made.",
+   "doc_path": "usage/operation.md",
+   "shas": [
+    "20bef284c68d8091b7fbdffa223a772834faadcb"
+   ],
+   "options": [
+    {
+     "text": "In usage/operation.md\u2019s Always on Lateral section, add: \u201cOn the Palisade, the steering wheel\u2019s own LKAS button assignments are used.\u201d",
+     "confidence": "low"
+    }
+   ],
+   "id": "H15"
+  },
+  {
+   "kind": "source",
+   "text": "usage/galaxy.md Local access and hotspot sections now name http://galaxy.local as the way to open Galaxy on any network, with galaxy-2.local through galaxy-9.local when the name is taken and the numeric addresses kept as fallback. Backed by mdns.py (NAMES galaxy[-N].local, publish on wlan0/eth0/galaxy0) and http_server.py accepting the published name on every network including the hotspot.",
+   "doc_path": "usage/galaxy.md",
+   "shas": [
+    "a43597aefe154bd80b2d4ba126a5c91fcaf52a9c",
+    "6d5d6c249f4e169ef4037e5b9e57a162587402ec"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "usage/galaxy.md Local access now says to scan the **local** QR code or open `http://galaxy.local`, and names galaxy-2.local through galaxy-9.local as the fallback names. I confirmed from code that the comma publishes galaxy[-N].local over mDNS and accepts those names on every network including the hotspot, but I could not confirm from code what the QR code, the **Galaxy Access & Install \u2192 Local access** panel, or any Galaxy screen actually display when the name is taken.",
+   "doc_path": "usage/galaxy.md",
+   "shas": [],
+   "options": [
+    {
+     "text": "usage/galaxy.md Local access: I could not confirm from the code whether the **local** QR code and the **Galaxy Access & Install \u2192 Local access** panel show `http://galaxy.local`. If they still show only `http://<comma-ip>:8082/`, reword the paragraph to \"Scan the **local** QR code or open `http://<comma-ip>:8082/`. You can also open `http://galaxy.local` on any network.\" so the QR description stays exact.",
+     "confidence": "low"
+    },
+    {
+     "text": "usage/galaxy.md Local access: confirm how name collisions read on screen (for example whether Galaxy shows the fallback name like galaxy-2.local). If the -2 through -9 names are not visible anywhere in the UI, shorten to just \"open `http://galaxy.local`, or `http://<comma-ip>:8082/` if the name is taken.\" and drop the range.",
+     "confidence": "low"
+    }
+   ],
+   "id": "H16"
   }
  ],
- "skipped": 8,
- "commits": 32,
+ "skipped": 10,
+ "commits": 64,
  "findings": [],
  "lint": [],
  "stats": {
   "added": 6,
-  "removed": 2,
+  "removed": 5,
   "files": 1
  },
  "unexpanded": [],
