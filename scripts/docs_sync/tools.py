@@ -12,7 +12,8 @@ from paths import PathRules
 FRONT_MATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 IMAGE_REF = re.compile(r"!\[")
 EDITABLE_FRONT_MATTER = {"title", "description"}
-NOTE_KINDS = {"source", "needs_human", "missing_page", "removal", "declined", "no_impact"}
+NOTE_KINDS = {"source", "needs_human", "missing_page", "removal", "declined", "no_impact", "deferred"}
+UNFINISHED = re.compile(r"\b(budget|ran out|did not (?:get to|read|finish|review)|didn't (?:get to|read|finish)|not fully (?:read|reviewed)|out of (?:steps|time)|before (?:the )?(?:cutoff|cap))\b", re.I)
 CONFIDENCE = ("high", "medium", "low")
 MAX_OPTIONS = 4
 
@@ -183,6 +184,7 @@ class Toolbox:
                 "action a person must take on a named page: doc_path required; add options when you can propose fixes), "
                 "missing_page (a page idea you are not confident enough to create: path, title, nav_after, purpose in text), "
                 "no_impact (commits you read that need no docs change: shas required, text is one short reason), "
+                "deferred (commits you did not finish: shas required; the next run picks them up), "
                 "removal (split runs: what was removed and the evidence), declined (a review finding you chose not to apply, "
                 "with the reason).",
                 {"kind": s, "text": s, "doc_path": s, "shas": arr, "title": s, "nav_after": s,
@@ -383,13 +385,15 @@ class Toolbox:
       raise ToolError("missing_page needs doc_path, title and nav_after")
     if kind == "missing_page":
       resolve_doc(self.ctx, doc_path, must_exist=False)
+    if kind == "needs_human" and UNFINISHED.search(text):
+      raise ToolError("that is unfinished work, not a question for a person: record add_note(kind=deferred) with the commit shas so the next run finishes it")
     if kind == "needs_human":
       if not doc_path:
         raise ToolError("needs_human must name the page a person should act on (doc_path); use no_impact for commits that need nothing")
       resolve_doc(self.ctx, doc_path)
     full, refs = self._resolve_shas(shas or [])
-    if kind == "no_impact" and not full:
-      raise ToolError("no_impact needs the shas of the commits in scope it covers")
+    if kind in ("no_impact", "deferred") and not full:
+      raise ToolError(f"{kind} needs the shas of the commits in scope it covers")
     note = {"kind": kind, "text": text.strip(), "doc_path": (doc_path or "").removeprefix("docs/") or None, "shas": full}
     if options:
       if kind != "needs_human":

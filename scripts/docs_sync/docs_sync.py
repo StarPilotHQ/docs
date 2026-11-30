@@ -312,6 +312,8 @@ def cmd_prepare(args) -> None:
 
   sync = decision.sync
   rng = ctxmod.build_range(sp, sync.base, sync.cap, rules, env_int("DOCS_SYNC_MAX_COMMITS", decmod.MAX_COMMITS), work / "deps")
+  retries = dict((new_state or {}).get("deferred") or {})
+  retry_commits = deferred_commits(sp, rules, retries, {c.sha for c in rng.commits})
   prefetch_target(sp, rng.target, rules)
   record = {}
   if sync.append_pr:
@@ -330,7 +332,42 @@ def cmd_prepare(args) -> None:
     "maintainer_edits": edits, "skip_files": record.get("skip_files", []), **range_plan(rng),
     "removed_pages": record.get("removed_pages", []), "max_new_pages": env_int("DOCS_SYNC_MAX_NEW_PAGES", 2),
     "carry_notes": [] if sync.append_pr else (new_state or {}).get("carry_notes", []),
-  })
+    "retries": retries, "retry_shas": [c.sha for c in retry_commits],
+  } | {"commits": [commit_dict(c) for c in retry_commits] + [commit_dict(c) for c in rng.commits]})
+
+
+def deferred_commits(sp: Repo, rules: PathRules, retries: dict, skip: set[str]) -> list[Commit]:
+  out = []
+  for sha in retries:
+    if sha in skip:
+      continue
+    try:
+      found = sp.commits(f"{sha}^", sha)
+    except GitError as err:
+      log.warning("deferred commit %s is unreadable: %s", sha[:10], err)
+      continue
+    for commit in found:
+      files = tuple(rules.relevant_files(commit.files))
+      if files:
+        out.append(Commit(commit.sha, commit.author, commit.email, commit.subject, files))
+  return out
+
+
+def settle_deferred(plan: dict, notes: list[dict]) -> tuple[dict, dict | None]:
+  retries = plan.get("retries") or {}
+  deferred = {sha for n in notes if n["kind"] == "deferred" for sha in n.get("shas", [])}
+  queue, gave_up = {}, []
+  for sha in sorted(deferred):
+    count = retries.get(sha, 0) + 1
+    if count > MAX_RETRIES:
+      gave_up.append(sha)
+    else:
+      queue[sha] = count
+  note = None
+  if gave_up:
+    note = {"kind": "unfinished", "text": f"Not finished after {MAX_RETRIES} retries; check these by hand.",
+            "doc_path": None, "shas": gave_up}
+  return queue, note
 
 
 def cmd_prepare_split(args) -> None:
@@ -626,6 +663,16 @@ def changed_pages(repo: Repo) -> list[str]:
 
 
 CAPPED: list[str] = []
+MAX_RETRIES = 2
+WRAP_UP_BY_ROLE = {
+  "writer": ("You have used most of your budget for this run. Stop investigating. Make the edits you already have evidence "
+             "for. Record every commit you have not finished with add_note(kind=deferred) and its shas; the next run "
+             "picks them up. Unfinished work is never a needs_human note. Then call finish."),
+  "split": ("You have used most of your budget for this pass. Stop investigating, make the edits you have evidence for, "
+            "record anything uncertain with add_note(kind=needs_human), then call finish."),
+  "reviewer": "You have used most of your budget. Report the findings you have confirmed, then call finish.",
+  "reader": "You have used most of your budget. Report the findings you have, then call finish.",
+}
 STEP_DEFAULTS = {"writer": 40, "split": 80, "reviewer": 25, "reader": 12, "fix": 30}
 
 
@@ -651,7 +698,8 @@ def run_role(client: LLMClient, plan: dict, role: str, system_files: tuple[str, 
   result = run_agent(client, prompt_text(*system_files), user, box,
                      max_steps=steps or step_cap(role),
                      token_budget=env_int("DOCS_SYNC_TOKEN_BUDGET", 4_000_000),
-                     transcript=work / "transcripts" / f"{tag}.json")
+                     transcript=work / "transcripts" / f"{tag}.json",
+                     wrap_up=WRAP_UP_BY_ROLE.get(role, WRAP_UP_BY_ROLE["reviewer"]))
   log.info("%s finished in %d steps, %d tokens: %s", tag, result.steps, result.tokens, result.summary[:300])
   if result.capped:
     CAPPED.append(tag)
@@ -719,7 +767,7 @@ def cmd_write(args) -> None:
 
   notes = []
   pages_left = int(plan.get("max_new_pages", 0) or 0)
-  for index, batch in enumerate(writer_batches(plan, env_int("DOCS_SYNC_BATCH", 8))):
+  for index, batch in enumerate(writer_batches(plan, env_int("DOCS_SYNC_BATCH", 4))):
     batch = {**batch, "max_new_pages": pages_left}
     writer = run_role(client, batch, plan["role"], writer_files, writer_prompt(batch), sp, rules, work, f"writer-{index}")
     notes += writer.notes
@@ -797,6 +845,9 @@ def cmd_finalize(args) -> None:
   repo = docs_repo()
   fetch_docs(repo)
   number = plan.get("pr")
+  deferred_queue, unfinished = settle_deferred(plan, result["notes"]) if plan["mode"] == "sync" else ({}, None)
+  if unfinished:
+    result["notes"].append(unfinished)
   record = load_record(repo, number) if number else None
   fresh_pr = plan["mode"] == "sync" and number is None
   run_notes = (plan.get("carry_notes", []) if fresh_pr else []) + result["notes"]
@@ -821,6 +872,7 @@ def cmd_finalize(args) -> None:
     if plan["mode"] == "sync":
       sync = decmod.SyncRange(**plan["sync"])
       state = decmod.after_write(plan["state"], sync, plan["target"], False, len(plan["commits"]), number)
+      state["deferred"] = deferred_queue
       records = {}
       marker = f"docs: sync testing docs with StarPilot testing (no docs changes)\n\nDocs-Sync-Range: {plan['base']}..{plan['target']}"
       if number and pr_status(number) == "open":
@@ -867,6 +919,7 @@ def cmd_finalize(args) -> None:
   if plan["mode"] == "sync":
     sync = decmod.SyncRange(**plan["sync"])
     state = decmod.after_write(plan["state"], sync, plan["target"], True, len(plan["commits"]), number)
+    state["deferred"] = deferred_queue
     if fresh_pr:
       state.pop("carry_notes", None)
   save_state(repo, state, {number: merged}, f"record docs sync run for PR #{number}")
