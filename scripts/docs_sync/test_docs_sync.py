@@ -837,3 +837,51 @@ def test_base_override_survives_merged_pr():
   d = decmod.decide(state(pending={"pr": 35, "target": "d", "commits": 9}), "open", "b", "f", linear_ancestor, mb,
                     base_override="c")
   assert d.sync.base == "d" and d.sync.append_pr == 35
+
+
+@pytest.mark.parametrize("text", ["I ran out of budget before reading the page", "Did not read usage/galaxy.md this run",
+                                  "The diff was not fully reviewed in this run"])
+def test_unfinished_work_is_not_a_question(docs_root, text):
+  box = Toolbox(make_ctx(docs_root), "writer")
+  assert "kind=deferred" in box.call("add_note", {"kind": "needs_human", "text": text, "doc_path": "faq.md"})
+
+
+def test_deferred_needs_shas(docs_root, histories):
+  sp = Repo(histories["sp"])
+  commits, _ = ctxmod.relevant_commits(sp, histories["base"], histories["c4"], RULES)
+  box = Toolbox(RunContext(docs_root=docs_root, starpilot=sp, base=histories["base"], target=histories["c4"], rules=RULES, commits=commits), "writer")
+  assert "needs the shas" in box.call("add_note", {"kind": "deferred", "text": "later"})
+  assert box.call("add_note", {"kind": "deferred", "text": "later", "shas": [histories["c2"][:8]]}) == "noted"
+
+
+def test_settle_deferred_retries_then_gives_up():
+  notes = [{"kind": "deferred", "text": "x", "shas": ["a" * 40, "b" * 40]}]
+  queue, note = docs_sync.settle_deferred({"retries": {"b" * 40: 2}}, notes)
+  assert queue == {"a" * 40: 1} and note["kind"] == "unfinished" and note["shas"] == ["b" * 40]
+  assert docs_sync.settle_deferred({}, [{"kind": "source", "text": "x", "shas": []}]) == ({}, None)
+
+
+def test_deferred_commits_rebuilds_relevant_commits(histories):
+  sp = Repo(histories["sp"])
+  found = docs_sync.deferred_commits(sp, RULES, {histories["c2"]: 1, "f" * 40: 1}, set())
+  assert [c.sha for c in found] == [histories["c2"]]
+  assert docs_sync.deferred_commits(sp, RULES, {histories["c2"]: 1}, {histories["c2"]}) == []
+
+
+def test_needs_a_human_shows_actionable_items_and_collapses_questions():
+  notes = [{"kind": "needs_human", "text": f"fixable {i}", "doc_path": "faq.md", "shas": [],
+            "options": [{"text": "edit", "confidence": "high"}]} for i in range(10)]
+  notes += [{"kind": "needs_human", "text": "open question", "doc_path": "faq.md", "shas": []},
+            {"kind": "unfinished", "text": "Not finished", "doc_path": None, "shas": ["c" * 40]}]
+  record = prbody.merge_record(None, {"base": "a" * 40, "target": "b" * 40, "notes": notes})
+  body = prbody.render(record, "T", 1)
+  visible = body.split("## Needs a human", 1)[1].split("<details><summary>Open questions", 1)[0]
+  assert visible.count("- [ ] **H") == 8
+  assert "Open questions (3)" in body and "Commits the bot could not finish (1)" in body
+
+
+def test_queued_commits_are_listed_until_handled():
+  notes = [{"kind": "deferred", "text": "later", "shas": ["c" * 40, "d" * 40]},
+           {"kind": "source", "text": "done", "doc_path": "faq.md", "shas": ["d" * 40]}]
+  body = prbody.render(prbody.merge_record(None, {"base": "a" * 40, "target": "b" * 40, "notes": notes}), "T", 1)
+  assert "Queued for the next run: [`cccccccc`]" in body and "Queued for the next run: [`cccccccc`](https://github.com/StarPilotHQ/StarPilot/commit/" + "c" * 40 + ")\n" in body + "\n"

@@ -1,6 +1,7 @@
 STARPILOT_WEB = "https://github.com/StarPilotHQ/StarPilot"
 SITE_URL = "https://wiki.firestar.link/"
 MAX_BODY = 60_000
+MAX_VISIBLE_ITEMS = 8
 
 COMMANDS = [
   ("/docs-bot revise <instructions>", "rework this PR with your instructions"),
@@ -54,6 +55,21 @@ def merge_record(record: dict | None, run: dict) -> dict:
   return record
 
 
+def human_item(note: dict) -> list[str]:
+  where = f"`{note['doc_path']}`: " if note.get("doc_path") else ""
+  lines = [f"- [ ] **{note['id']}** {where}{note['text']} {links_for(note)}".rstrip()]
+  options = note.get("options") or []
+  summary = f"{len(options)} suggested fix{'es' if len(options) != 1 else ''}" if options else "Answer it"
+  lines += [f"  <details><summary>{summary}</summary>", ""]
+  for number, option in enumerate(options, 1):
+    lines.append(f"  {number}. **{option['confidence']}**: {option['text']}<br>`/docs-bot apply {note['id']} {number}`")
+  if options:
+    lines.append("")
+  lines += [f"  {'Or answer it yourself' if options else 'Tell the bot what is right'}: `/docs-bot answer {note['id']} <your answer>`",
+            "  </details>"]
+  return lines
+
+
 def links_for(note: dict) -> str:
   return " ".join([sha_link(s) for s in note.get("shas", [])] + [f"`{r}`" for r in note.get("refs", [])])
 
@@ -99,25 +115,23 @@ def render(record: dict, title_line: str, pr: int | None = None) -> str:
       out.append(f"  Remove it: `/docs-bot remove-page {note['doc_path']}`")
 
   human = [n for n in notes if n["kind"] == "needs_human"]
-  if human:
+  open_items = [n for n in human if n["id"] not in resolved]
+  actionable = [n for n in open_items if n.get("options")][:MAX_VISIBLE_ITEMS]
+  questions = [n for n in open_items if n not in actionable]
+  done = [n for n in human if n["id"] in resolved]
+  if actionable:
     out += ["", "## Needs a human"]
-    for note in human:
-      done = resolved.get(note["id"])
-      box = "x" if done else " "
-      where = f"`{note['doc_path']}`: " if note.get("doc_path") else ""
-      out.append(f"- [{box}] **{note['id']}** {where}{note['text']} {links_for(note)}".rstrip())
-      if done:
-        out.append(f"  Resolved: {done}")
-        continue
-      options = note.get("options") or []
-      summary = f"{len(options)} suggested fix{'es' if len(options) != 1 else ''}" if options else "Answer it"
-      out += [f"  <details><summary>{summary}</summary>", ""]
-      for number, option in enumerate(options, 1):
-        out.append(f"  {number}. **{option['confidence']}**: {option['text']}<br>`/docs-bot apply {note['id']} {number}`")
-      if options:
-        out.append("")
-      out += [f"  {'Or answer it yourself' if options else 'Tell the bot what is right'}: `/docs-bot answer {note['id']} <your answer>`",
-              "  </details>"]
+    for note in actionable:
+      out += human_item(note)
+  if questions:
+    out += ["", f"<details><summary>Open questions ({len(questions)})</summary>", ""]
+    for note in questions:
+      out += human_item(note)
+    out += ["", "</details>"]
+  if done:
+    out += ["", f"<details><summary>Resolved ({len(done)})</summary>", ""]
+    out += [f"- [x] **{n['id']}** `{n.get('doc_path') or ''}`: {n['text']}<br>Resolved: {resolved[n['id']]}" for n in done]
+    out += ["", "</details>"]
 
   pages = [n for n in notes if n["kind"] == "missing_page"]
   if pages:
@@ -135,6 +149,18 @@ def render(record: dict, title_line: str, pr: int | None = None) -> str:
       out.append(f"- `{loc}` [{f['category']}] {f['text']}")
     for line in record.get("lint") or []:
       out.append(f"- lint: {line}")
+
+  queued = sorted({sha for n in notes if n["kind"] == "deferred" for sha in n.get("shas", [])} -
+                  {sha for n in notes if n["kind"] in ("source", "no_impact", "unfinished") for sha in n.get("shas", [])})
+  if queued:
+    out += ["", f"Queued for the next run: {' '.join(sha_link(s) for s in queued)}"]
+
+  unfinished = [n for n in notes if n["kind"] == "unfinished"]
+  if unfinished:
+    count = sum(len(n.get("shas", [])) for n in unfinished)
+    out += ["", f"<details><summary>Commits the bot could not finish ({count})</summary>", ""]
+    out += [f"- {links_for(n)} {n['text']}" for n in unfinished]
+    out += ["", "</details>"]
 
   no_impact = [n for n in notes if n["kind"] == "no_impact"]
   if no_impact:

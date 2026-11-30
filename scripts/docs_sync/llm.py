@@ -108,7 +108,7 @@ def compact(messages: list[dict], keep: int = KEEP_TOOL_RESULTS) -> list[dict]:
 
 
 def run_agent(client: LLMClient, system: str, user: str, toolbox, max_steps: int = 80,
-              token_budget: int = 4_000_000, transcript: Path | None = None) -> AgentResult:
+              token_budget: int = 4_000_000, transcript: Path | None = None, wrap_up: str = WRAP_UP) -> AgentResult:
   messages: list[dict] = [{"role": "system", "content": system}, {"role": "user", "content": user}]
   specs = toolbox.specs()
   tokens = 0
@@ -150,7 +150,7 @@ def run_agent(client: LLMClient, system: str, user: str, toolbox, max_steps: int
         messages.append({"role": "user", "content": FINISH_NOW})
         finish_forced = nudged = True
       elif not nudged and (step >= int(max_steps * 0.6) or tokens > token_budget * 0.6):
-        messages.append({"role": "user", "content": WRAP_UP})
+        messages.append({"role": "user", "content": wrap_up})
         nudged = True
     log.warning("no finish after %d steps; keeping the work so far", max_steps)
     return AgentResult(f"stopped at the {max_steps}-step cap", max_steps, tokens, messages, capped=True)
