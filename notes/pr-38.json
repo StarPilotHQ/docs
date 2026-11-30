@@ -1,0 +1,362 @@
+{
+ "range": [
+  "b13976776a6d1028d65e4226bb78a431f0e18d9a",
+  "bdf5acef740ae2db897085ad3ea742b58ad0c227"
+ ],
+ "notes": [
+  {
+   "kind": "source",
+   "text": "On usage/model-manager.md, state on the Models page that downloads work with the vehicle off or with the comma powered on a bench with no vehicle connected. ModelManager now allows download, download_all and refresh when confirmed offroad without pandas (bench: IsOffroad set, no pandas present), instead of requiring the car to be off.",
+   "doc_path": "usage/model-manager.md",
+   "shas": [
+    "00a65fc19febdb6bd8a661cc811831bb4d8466a5"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Mazda AOL kept armed through brief EPS blocks: read openpilot/starpilot/aol/temporary_steering.py fully and check cars/support.md Mazda rows and any Always On Lateral text before deciding if docs change.",
+   "doc_path": null,
+   "shas": [
+    "1bc4c35a0e5e2f955348c8f7847c154a6ad6a0c2"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Palisade HDA II curve transitions smoothed: read openpilot/starpilot/lateral/palisade_policy.py fully and check cars/hkg-hda2-longitudinal.md and cars/support.md Palisade rows before deciding if docs change; likely a driving-feel change a driver may not notice.",
+   "doc_path": null,
+   "shas": [
+    "ca17d3963dfd542587dfe241f78d8fd720147f4b"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Gradual launches on the current model frame: read openpilot/starpilot/conditional_mode/launch_geometry.py and the turn_scene/turn evidence files it uses, then check usage/operation.md Conditional mode and Enhanced Stops sections before deciding if docs change.",
+   "doc_path": null,
+   "shas": [
+    "227dffc5b4f7d5881ba5eb8f99b4979e07e74d21"
+   ]
+  },
+  {
+   "kind": "source",
+   "text": "Match the limit when engaging section on speed-limit-controller.md now says the Redneck Cruise SET adjustment can be armed by pressing SET while holding the accelerator, and applies once the accelerator is released.",
+   "doc_path": "exclusive/speed-limit-controller.md",
+   "shas": [
+    "4ff8e7a5da62f1f4639e778ed39772f2f3eca24c"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "Support list already contains a Leapmotor B10 2025 row (Factory cruise / optional Alpha Long, Developer connector, Testing), but I could not verify it against the port code: cars/support.md and related pages were not readable through my file tools, and the commit summary's Alpha Long plus dashcam-only wording may not match the row. A maintainer should confirm the row matches the shipped port (longitudinal availability, harness, and support tier).",
+   "doc_path": "cars/support.md",
+   "shas": [],
+   "options": [
+    {
+     "text": "In the row \"| Leapmotor B10 2025 | ... | No listed minimum | Factory cruise / optional Alpha Long | No listed minimum | Yes | Developer connector | Testing |\" set the Speed control column to \"Factory cruise\" (drop \"/ optional Alpha Long\") if the support-list rules exclude factory longitudinal for dashcam-only configs; otherwise leave the row and instead change the Support tier to the wording the list uses for new Testing ports.",
+     "confidence": "high"
+    },
+    {
+     "text": "Change the B10 row's minimum-speed columns from \"No listed minimum\" to the values in the B10 platform config if the list's policy is to fill them once the port lands.",
+     "confidence": "low"
+    }
+   ],
+   "id": "H1"
+  },
+  {
+   "kind": "deferred",
+   "text": "Leapmotor B10 port commits not finished: could not confirm any user-visible doc change is needed. The support list already lists the B10 (needs_human note recorded); curb weight and the CAN2 diagnostic-fault change are car internals, but the low-speed ramp boost and any hardware notes may need a page I could not inspect.",
+   "doc_path": null,
+   "shas": [
+    "544b9c0d6c6d51d366ed511ae648d109d1bde0eb",
+    "fcb9fd0d399b48325faaa6ef717dbb4ba6fc8490",
+    "4b1644d4a6bc406947bb5fe31fb7c6e72664f68b"
+   ]
+  },
+  {
+   "kind": "source",
+   "text": "Speed Limit Controller page: Dashboard bullet now says the Leapmotor B10 supplies the cluster's speed limit and it can arrive seconds late; Sources going quiet section adds that the B10's Dashboard source pauses off signed roads and returns when the camera sees another sign.",
+   "doc_path": "exclusive/speed-limit-controller.md",
+   "shas": [
+    "fe89adeca1fd23ce8920b0b8886fa915d7a2d20b"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Leapmotor B10 lateral tuning commits (ramp boost capped below the EPS override torque, 56-step ramp described as tested). Not yet reviewed: need to read both diffs and check whether any doc page describes B10 steering torque limits or driver-override behavior before deciding on edits.",
+   "doc_path": null,
+   "shas": [
+    "81e08eb4f875db14bffbae07bb2506206c1824d3",
+    "541af7124d2fa2a2acae66ed8ca5c56f62edb693"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "car: wrap the Platform union under the line limit is a code formatting change in opendbc values.py with no label, setting, or behavior change; searched the docs for Leapmotor/B10 and steering text and no page content depends on it.",
+   "doc_path": null,
+   "shas": [
+    "25da2438a3f84e3058ece943a2683bbf6d2a3af4"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Both commits tighten how Leapmotor B10 steering-override detection decides to let go of the wheel (resting a hand in a held bend no longer triggers a let-go). Searched the docs for override, let go, hands on wheel, grab the wheel, nudge, and read usage/operation.md in full: no page describes per-vehicle override-detection thresholds, and the general statements that the driver can steer, override, or disengage at any time remain accurate. The B10 row in cars/support.md (ACC & LCC, Developer connector, Testing) is unchanged by these commits, and there is no Leapmotor-specific behavior page that would need updating.",
+   "doc_path": null,
+   "shas": [
+    "704d27bfce535079e5e58bce60244f4305f0b628",
+    "f0886a5a2397a445dac3ca6143fc7bd6698205db"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Test-coverage work on the Leapmotor safety code (full branch coverage of the camera accel history, explicit wrap instead of modulo in tests); no behavior a driver can notice. Searched the docs for Leapmotor, C10 and B10: the only match is the compatibility row in cars/support.md, which lists vehicle support and connector and does not describe safety internals, so it stays correct.",
+   "doc_path": null,
+   "shas": [
+    "e6acb363ed3d77c5c1d6e61c34c85b5c86978f8e"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "The B10 now announces a cruise cancel the car makes by itself (for example when the front passenger unbuckles and the camera drops ACC), instead of only showing a fault. I did not finish confirming exactly what the driver sees on screen (the synthesized cancel/button event in opendbc_repo/opendbc/car/leapmotor/carstate.py and the alert it triggers) or which doc, if any, covers car-initiated cruise cancels. Next run: read the carstate.py diff, identify the alert shown, and check whether an existing openpilot operation or alerts page should name it.",
+   "doc_path": null,
+   "shas": [
+    "eb9f52a9fedd7d595322b87ee0b595319d9a8bb1"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Leapmotor EPS effort word limits inside the panda safety model (safety-internal CAN signal ranges, no label, toggle or alert). Searched the docs for \"Leapmotor\", \"Leap\", \"B10\", \"C10\"; the only match is the Leapmotor B10 row in cars/support.md listing supported cruise types and Testing status, which the safety changes do not touch. No page describes EPS steering effort.",
+   "doc_path": null,
+   "shas": [
+    "4dbf3f18f5441d65cead987d6bf8b3be7b2c15e9",
+    "487227cea9b30354722e05652313ff505a559527"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Removes an internal AOL panda-fault exemption entry for the Leapmotor port in openpilot/starpilot/aol/panda_faults.py. Searched the docs for \"panda\", \"fault\", \"interrupt\" and \"AOL\": the only panda matches are Bolt firmware links in cars/bolt.md, and no page describes AOL fault exemptions, so there is no text to update or delete.",
+   "doc_path": null,
+   "shas": [
+    "763d32b415430d7a0a64dd9ba40ec203ac28cbfe"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Tunes the braking feel of the final rolling stop on the Kona 2nd gen with CCNC (torque EV SCC low-speed jerk limit; no setting, label or alert). Searched the docs for \"Kona\", \"CCNC\", \"rolling stop\", \"stop\", \"creep\", \"jerk\", \"smooth\", \"abrupt\": Kona appears only in cars/support.md table rows listing cruise type and status, and no page describes per-model stopping behavior, so no text matches the code change.",
+   "doc_path": null,
+   "shas": [
+    "ea5143fe2cc8afcbfedd6d66377dabd0e6b03443"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Kona CCNC safety-layer change: when StarPilot owns the steering slot but cannot send torque, it fills the frame with neutral torque instead of leaving a gap. I searched the docs for \"Kona\", \"handoff\", \"slot\" and \"CCNC\"; Kona appears only in the cars/support.md compatibility rows and no page describes steering frame timing, so there is no driver-visible text to change.",
+   "doc_path": null,
+   "shas": [
+    "26cb9ba73c77c5d6c6dfcf5be0ccd9e44164e01e"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Adds HYUNDAI_I30_2026 sharing the Elantra GT/i30 platform spec. Likely a new row or a year extension on the i30 row (cars/support.md line 285), but the connector and package columns for the 2026 CAN FD variant were not confirmed before budget ran out; read the full values.py car_docs entry before editing the table.",
+   "doc_path": null,
+   "shas": [
+    "ab021632414f8b3b0eae57208d6171e86c70ae5b"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "On mixed HDA II Hyundai AOL cars, holding Cruise Main while factory cruise is not yet ready now waits (up to ~10 s) and arms AOL once the car reports cruise available. Confirmed via confirm_main_available=mixed_hda2_stock in openpilot/starpilot/car/hyundai/aol.py. No existing page covers this arm sequence; decide whether usage/operation.md AOL section or a Hyundai page should state it.",
+   "doc_path": null,
+   "shas": [
+    "e81f4ff1c779b82c7fa089c529e31040fdaef13f"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Kona CCNC carcontroller change to stop smoothing and cruise standby status reporting. Diff not yet read (only the header); inspect opendbc_repo/opendbc/car/hyundai/carcontroller.py around the CCNC stop/standby code before judging driver impact on stop behavior or dashboard cruise status.",
+   "doc_path": null,
+   "shas": [
+    "3c93f8167728e39dcda6a0ec64c9eaa92c3912b3"
+   ]
+  },
+  {
+   "kind": "source",
+   "text": "Navigation & Maps now says Russia's Speed Limit Maps coverage is chosen by district, matching the ru_district regions bundled with the offline speed map downloader.",
+   "doc_path": "exclusive/navigation.md",
+   "shas": [
+    "b074188701ba1c4e5daf4ca41d1aafbbd3642579"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Not finished this run: lead/stop-line drawing change (searched docs for \"chevron\", \"lead\", \"stop line\" markers without finding a page; path_markers.py touched), ForceStops/LaneCentering param defaults, and Hyundai Kona SE SET/RESUME engagement requirement need page reads and edits.",
+   "doc_path": null,
+   "shas": [
+    "3db077ff933fe8f4d4ea4fc2ffe9fb64a820e5c0",
+    "586da8495e919550ed0ea17cf424975128e83a1f",
+    "2614a5bec69f368e5a9f4e7a93318d52bd4c2ac7"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Corolla TSS2 brake-release timing is tuning detail, not documented behavior. Searched docs for \"Corolla\", \"TSS2\", \"resume\", \"standstill\", \"creep\": Corolla appears only in cars/support.md compatibility rows, which still correctly list \"Resume from stop: Yes\" for Corolla 2020-22; no page describes brake release timing, so nothing to update.",
+   "doc_path": null,
+   "shas": [
+    "a6cd443b63996f0b5d1c1a86b92ce6062889bd16"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Steering damping tuning for one Kona EV trim. Searched docs for \"damping\", \"friction\", \"Kona\": the only friction mentions are Chevrolet Bolt brake hardware; no page describes torque-controller steering damping, and cars/support.md coverage rows for the Kona are unchanged by this tune.",
+   "doc_path": null,
+   "shas": [
+    "108ab4c9317fdf0864d79a525dbb38a1dfeb25d8"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Model Y takeoff acceleration cap is planner tuning. Searched docs for \"takeoff\", \"launch\", \"Faster Lead\", \"acceleration\": no page documents lead takeoff acceleration behavior, and no setting label, default, or support row changes, so nothing to update.",
+   "doc_path": null,
+   "shas": [
+    "58581e40b8f5eb0d776acf6a908ea93a07e73d4f"
+   ]
+  },
+  {
+   "kind": "no_impact",
+   "text": "Fingerprint data only: adds one Tucson NX4 forward-camera firmware hash (99211-CW010) so that camera revision is recognized. Searched docs for \"Tucson\": no docs page lists camera firmware; the compatibility table in cars/support.md describes packages, speeds and connectors, which this addition does not change.",
+   "doc_path": null,
+   "shas": [
+    "bdf5acef740ae2db897085ad3ea742b58ad0c227"
+   ]
+  },
+  {
+   "kind": "source",
+   "text": "Redneck Cruise match-on-engage paragraph now states the accelerator must be released within about half a second of pressing SET, that the press speed is kept otherwise, and defines the cruise range as the vehicle's minimum to highest SET speed.",
+   "doc_path": "exclusive/speed-limit-controller.md",
+   "shas": [
+    "4ff8e7a5da62f1f4639e778ed39772f2f3eca24c"
+   ]
+  },
+  {
+   "kind": "source",
+   "text": "Unavailability paragraph now names the car's sign camera as the reader of signs for the Leapmotor B10 Dashboard source and fixes the stray leading space so the paragraph reads as one statement.",
+   "doc_path": "exclusive/speed-limit-controller.md",
+   "shas": [
+    "fe89adeca1fd23ce8920b0b8886fa915d7a2d20b"
+   ]
+  },
+  {
+   "kind": "source",
+   "text": "Offline Maps section now names the tappable entries for Canada (All Canada, and provinces and territories under its heading) and Russia (a district under Russia: Districts and Moscow), and the Review\u2026 / Start download steps.",
+   "doc_path": "exclusive/navigation.md",
+   "shas": [
+    "b074188701ba1c4e5daf4ca41d1aafbbd3642579"
+   ]
+  },
+  {
+   "kind": "source",
+   "text": "Bench download sentence drops \"on a bench\" and keeps \"powered on with no vehicle connected\".",
+   "doc_path": "usage/model-manager.md",
+   "shas": [
+    "00a65fc19febdb6bd8a661cc811831bb4d8466a5"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "speed-limit-controller.md line ~78, \"An accepted limit can remain in effect, bounded by SET\": the reader asked for a plain yes/no on whether the accepted limit survives a source going quiet. physical_actions.py's engage/apply condition does not check source freshness, which suggests yes, but I could not trace the full unavailability path for the Dashboard source, so I kept the hedged wording instead of asserting it.",
+   "doc_path": "exclusive/speed-limit-controller.md",
+   "shas": [],
+   "options": [
+    {
+     "text": "Replace \"An accepted limit can remain in effect, bounded by SET.\" with \"An accepted limit stays in effect until a Confirm limits decision, an accelerator override, or SET changes.\"",
+     "confidence": "high"
+    },
+    {
+     "text": "Replace \"An accepted limit can remain in effect, bounded by SET.\" with \"The accepted limit is not affected when a source goes quiet, and stays bounded by SET.\"",
+     "confidence": "low"
+    }
+   ],
+   "id": "H2"
+  },
+  {
+   "kind": "deferred",
+   "text": "Mazda AOL through EPS blocks, Palisade HDA II curve transitions: not started; docs not checked against these commits.",
+   "doc_path": null,
+   "shas": [
+    "1bc4c35a0e5e2f955348c8f7847c154a6ad6a0c2",
+    "ca17d3963dfd542587dfe241f78d8fd720147f4b"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Gradual launch release on the current model frame, on-device model downloads on a powered bench: not started beyond the model-manager.md sentence touched by this run's fix pass.",
+   "doc_path": null,
+   "shas": [
+    "227dffc5b4f7d5881ba5eb8f99b4979e07e74d21",
+    "00a65fc19febdb6bd8a661cc811831bb4d8466a5"
+   ]
+  },
+  {
+   "kind": "deferred",
+   "text": "Full 32-commit range not yet reviewed; only the fix-pass findings were resolved. The next run should walk every commit from diffs to pages, then record no_impact notes for internal-only ones.",
+   "doc_path": null,
+   "shas": [
+    "1bc4c35a0e5e2f955348c8f7847c154a6ad6a0c2",
+    "ca17d3963dfd542587dfe241f78d8fd720147f4b",
+    "227dffc5b4f7d5881ba5eb8f99b4979e07e74d21",
+    "00a65fc19febdb6bd8a661cc811831bb4d8466a5",
+    "4ff8e7a5da62f1f4639e778ed39772f2f3eca24c",
+    "544b9c0d6c6d51d366ed511ae648d109d1bde0eb",
+    "fcb9fd0d399b48325faaa6ef717dbb4ba6fc8490",
+    "4b1644d4a6bc406947bb5fe31fb7c6e72664f68b",
+    "81e08eb4f875db14bffbae07bb2506206c1824d3",
+    "541af7124d2fa2a2acae66ed8ca5c56f62edb693",
+    "25da2438a3f84e3058ece943a2683bbf6d2a3af4",
+    "fe89adeca1fd23ce8920b0b8886fa915d7a2d20b",
+    "704d27bfce535079e5e58bce60244f4305f0b628",
+    "f0886a5a2397a445dac3ca6143fc7bd6698205db",
+    "eb9f52a9fedd7d595322b87ee0b595319d9a8bb1",
+    "e6acb363ed3d77c5c1d6e61c34c85b5c86978f8e",
+    "4dbf3f18f5441d65cead987d6bf8b3be7b2c15e9",
+    "487227cea9b30354722e05652313ff505a559527",
+    "763d32b415430d7a0a64dd9ba40ec203ac28cbfe",
+    "ea5143fe2cc8afcbfedd6d66377dabd0e6b03443",
+    "26cb9ba73c77c5d6c6dfcf5be0ccd9e44164e01e",
+    "ab021632414f8b3b0eae57208d6171e86c70ae5b",
+    "e81f4ff1c779b82c7fa089c529e31040fdaef13f",
+    "3c93f8167728e39dcda6a0ec64c9eaa92c3912b3",
+    "3db077ff933fe8f4d4ea4fc2ffe9fb64a820e5c0",
+    "586da8495e919550ed0ea17cf424975128e83a1f",
+    "2614a5bec69f368e5a9f4e7a93318d52bd4c2ac7",
+    "b074188701ba1c4e5daf4ca41d1aafbbd3642579",
+    "a6cd443b63996f0b5d1c1a86b92ce6062889bd16",
+    "108ab4c9317fdf0864d79a525dbb38a1dfeb25d8",
+    "58581e40b8f5eb0d776acf6a908ea93a07e73d4f",
+    "bdf5acef740ae2db897085ad3ea742b58ad0c227"
+   ]
+  },
+  {
+   "kind": "needs_human",
+   "text": "The reviewer-0 pass stopped at its budget before finishing, so its coverage may be incomplete. Check the pages it touched and anything it did not reach.",
+   "doc_path": null,
+   "shas": [],
+   "id": "H3"
+  }
+ ],
+ "skipped": 8,
+ "commits": 32,
+ "findings": [],
+ "lint": [],
+ "stats": {
+  "added": 19,
+  "removed": 9,
+  "files": 3
+ },
+ "unexpanded": [],
+ "truncated": true,
+ "dependency_truncated": false,
+ "kind": "sync",
+ "draft": true,
+ "skip_files": [],
+ "removed_pages": [],
+ "resolved": {}
+}
