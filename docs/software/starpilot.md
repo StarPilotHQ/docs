@@ -7,8 +7,8 @@ description: Install StarPilot on comma 3, 3X, or 4 with the current installer v
 
 The StarPilot install links are:
 
-* Stable: `starpilothq/stable`
-* Testing: `starpilothq/testing`
+* Stable: `install.firestar.link`
+* Testing: `install.firestar.link/testing`
 
 If StarPilot is already installed, see [Changing branches](#changing-branches).
 
@@ -25,7 +25,7 @@ If openpilot or another fork is already installed:
 
 1. Choose **Custom Software** on the setup screen.
 1. Connect to Wi-Fi when prompted.
-1. Enter `starpilothq/stable` for Stable or `starpilothq/testing` for Testing.
+1. Enter `install.firestar.link` for Stable or `install.firestar.link/testing` for Testing.
 1. Start the installation and let it finish. The comma may restart more than once.
 
 Do not unplug the comma while it is installing or updating AGNOS.
@@ -34,7 +34,7 @@ Do not unplug the comma while it is installing or updating AGNOS.
 
 1. Connect to Wi-Fi on the setup screen.
 1. Choose to install custom software.
-1. Enter `starpilothq/stable` for Stable or `starpilothq/testing` for Testing.
+1. Enter `install.firestar.link` for Stable or `install.firestar.link/testing` for Testing.
 1. Start the installation and wait for the comma to restart.
 
 You can power the comma inside your home with a suitable USB-C power adapter if the Wi-Fi
