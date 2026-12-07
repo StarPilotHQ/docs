@@ -9,7 +9,7 @@ const ramps = {
 for (const key in ramps) ramps[key] = ramps[key].map(hex => hex.match(/../g).map(n => parseInt(n,16)));
 const scenes = [
   ['Disengaged','engaged','off','Dark blue','Neither StarPilot steering nor StarPilot speed assistance is active.'],
-  ['Always On Lateral','engaged','aol','Green → cyan','Always On Lateral is steering. StarPilot speed control and factory cruise are both inactive.'],
+  ['Always On Lateral','off','aol','Dark blue → cyan','Always On Lateral is steering. StarPilot speed control and factory cruise are both inactive.'],
   ['Engaged','aol','engaged','Cyan → green','Steering and speed assistance are active together. You also see green when StarPilot steers with factory cruise.'],
   ['Model Wants to Slow','engaged','orange','Flame orange','The model wants to slow down. In this example it is slowing for a lead vehicle. When cruise resumes, the border returns to green.'],
   ['Override','engaged','override','Solid grey','A manual override of steering or speed takes effect immediately. An initial handoff into engaged or Always On Lateral can skip grey.'],
