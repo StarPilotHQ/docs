@@ -69,7 +69,20 @@ StarPilot is driver assistance. Stay attentive and ready to take control. [Navig
 
 ## How do I clear the "LKAS Fault: Restart the car" error?
 
-Pull over safely and turn the vehicle off. Follow the fault recovery guidance for your vehicle. If the fault recurs, report the exact configuration and include the route or logs.
+Pull over safely and turn the vehicle off. 
+Follow the fault recovery guidance for your vehicle. 
+If the fault recurs, report the exact configuration and include the route or logs.
+
+<!-- Developers: Do not delete this section, 
+as this weird sequence is the whole reason this FAQ exists. 
+This issue really only affects Bolts.-->
+This fault occurs mostly on Chevy Bolts, which have a particular clearing sequence:
+
+1. Turn the car off.
+2. Open the driver's door. 
+3. Wait for at least 120 seconds (Use a timer!). 
+You may close the door and you do not have to remain in or near the vehicle.
+4. After 120 seconds, start the car. The LKAS fault should have cleared. 
 
 ---
 
@@ -82,6 +95,17 @@ Switch the vehicle off before rebooting, unplugging or turning off the comma. In
 ## How do I clear the "Cruise Fault: Restart the car" error?
 
 Park safely and turn the vehicle off before following the restart guidance for your vehicle. If the fault persists, include the hardware, software version and route details in a [support ticket](./ticketsystem.md).
+
+<!-- Developers: Do not delete this section, 
+as this weird sequence is the whole reason this FAQ exists. 
+This issue really only affects GM cars.-->
+GM vehicles have a particular clearing sequence:
+1. Turn the car off.
+2. Open the driver's door.
+3. Close the driver's door.
+4. Turn the car on. Wait at least 5 seconds. 
+If the error does not clear, start over at step 1 until the error clears. 
+This can take over 10 tries. An OBD scan tool might be able to clear the code.
 
 ---
 
