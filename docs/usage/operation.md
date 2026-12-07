@@ -20,15 +20,15 @@ You must stay attentive and ready to steer or brake. Driver monitoring helps che
 1. Pay attention at all times. You are responsible for your vehicle’s operation.
 1. You can steer, accelerate, brake, or disengage openpilot at any time.
 1. Use your vehicle’s engagement controls; steering and speed can engage separately.
-1. Button and pedal behavior depends on the vehicle and AOL settings. Manual steering or accelerator input may override assistance without disengaging it.
+1. Button and pedal behavior depends on the vehicle and Always On Lateral settings. Manual steering or accelerator input may override assistance without disengaging it.
 1. To adjust openpilot max speed, use the CC +/- buttons. Depending on the car, your dash may not reflect the max speed, so instead use the openpilot UI’s max speed shown.
 
 ## Always On Lateral
 
-With Always On Lateral (AOL), steering assistance can remain active when cruise speed control
-is disengaged. AOL can be armed (ready to assist), active or paused. Pedal and Cancel/OFF behavior
+With Always On Lateral, steering assistance can remain active when cruise speed control
+is disengaged. Always On Lateral can be armed (ready to assist), active or paused. Pedal and Cancel/OFF behavior
 depends on the vehicle and settings. You can still override steering manually. Use the controls
-for your vehicle to enable or disable AOL.
+for your vehicle to enable or disable Always On Lateral.
 
 To permanently disable, [see settings](./settings.md#always-on-lateral).
 
@@ -56,18 +56,18 @@ Lane-change assistance depends on the minimum-speed setting and vehicle capabili
 
 ### Border Colors
 
-| Color | Meaning |
-|---|---|
-| Dark blue | No active StarPilot steering or speed assistance |
-| Dark teal | AOL armed and waiting to assist |
-| Teal | Steering assistance without active speed control |
-| Pink | StarPilot speed control only |
-| Green | Steering and speed assistance together, steering with factory cruise, or cruising with E2E as the primary planner |
-| Yellow | Manually selected Chill mode |
-| Orange | Slowing with E2E as the primary planner, or a stop-related state |
-| Red | Traffic Mode |
-| Purple | Switchback Mode |
-| Grey | Manual steering or speed override |
+[Try the interactive border guide](borders/index.html) to see each color, sweep and pulse on a simulated drive.
+
+| Driving state | Border | What it means |
+|---|---|---|
+| Disengaged | Dark blue | StarPilot steering and speed assistance are both inactive. |
+| Always On Lateral | Cyan | StarPilot steers while the driver controls speed. |
+| Engaged | Green | Steering and speed assistance are active together, including steering with factory cruise. |
+| Model Wants to Slow | Orange | The model wants to slow for a lead vehicle, a stop or another driving condition. |
+| Override | Grey | The driver is overriding steering or speed. |
+| Speed control only | Pink | StarPilot controls speed while the driver steers. |
+| Traffic mode | Berry red | Traffic mode is active with speed control. |
+| Switchback Mode | Violet | Switchback Mode is active while StarPilot is steering. |
 
 Mode and override colors can take precedence over the steering/speed colors. Alerts and
 optional turn-signal or blindspot edge indicators can also change the displayed border.
