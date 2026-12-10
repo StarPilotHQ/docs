@@ -15,7 +15,8 @@
 #distance{position:absolute;left:3.37963%;top:75.92593%;width:6.94444%;height:18.51852%;padding:0;border:0;background:none}
 .small #distance{left:88.806%;top:66.67%;width:11.194%;height:33.33%}
 #distance::before{content:"";position:absolute;inset:-6px}
-#distance:hover,#distance:focus-visible{background:#67849430}
+#distance:disabled{opacity:1;cursor:default}
+#distance:enabled:hover,#distance:focus-visible{background:#67849430}
 #distance img{position:absolute;top:var(--y);left:50%;width:var(--w);height:auto;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
 #distance .distance-car{--y:26.0526%;--w:42.9825%;opacity:.35;transition:opacity 240ms ease}
 #distance .distance-car-green{--y:26.0526%;--w:61.4035%;transition:opacity 240ms ease}
@@ -41,7 +42,7 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
 .scenario-buttons{display:grid;gap:6px;flex:0 1 255px}
 .scenario-buttons button{text-align:left}
 .scenario-buttons button[aria-pressed=true]{background:#37546b}.demo-switch{margin:16px 0 0}</style><main><header><a class="tag" style="color:inherit" href="../../usage/operation/#border-colors">← Border colors</a><div class="switch" aria-label="Display layout"><button id="big" aria-pressed="true">Big UI</button><button id="small" aria-pressed="false">Small UI</button></div></header>
-<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-off.webp" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum"><small>MAX</small><b id="hud-max">—</b></div><div id="compact-max"></div><img id="torque" alt="" hidden></div><canvas class="edge"></canvas></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><button id="distance" type="button" aria-label="Driving personality: Standard. Tap to change." title="Change driving personality" hidden><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></button></div>
+<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-drive-off.webp?v=11" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum"><small>MAX</small><b id="hud-max">—</b></div><div id="compact-max"></div><img id="torque" alt="" hidden></div><canvas class="edge"></canvas></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><button id="distance" type="button" aria-label="Driving personality: Standard. Tap to change." title="Change driving personality" hidden><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></button></div>
 <div class="switch demo-switch" aria-label="Guide mode"><button id="examples-tab" aria-pressed="true">Border examples</button><button id="drive-tab" aria-pressed="false">Drive controls</button><button id="scenarios-tab" aria-pressed="false">Road scenarios</button></div>
 <div id="examples"><div class="controls"><label for="scene">Border example</label><select id="scene"></select></div><section aria-live="polite"><h2 id="name"></h2><p class="info" id="meaning"></p></section><footer><button id="replay">↻ Replay</button><button id="finish" hidden></button></footer></div>
 <section id="drive-demo" class="controls" aria-labelledby="drive-state" hidden>
@@ -72,4 +73,4 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
     <button data-scenario="stoplight" aria-pressed="false">Approaching stoplight</button>
     <button data-scenario="curve" aria-pressed="false">Sharp curve</button>
   </div>
-</section></main><script src="viewer.js?v=15"></script></html>
+</section></main><script src="viewer.js?v=16"></script></html>

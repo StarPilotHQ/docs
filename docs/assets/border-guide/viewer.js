@@ -71,11 +71,7 @@ const distance = $('#distance'), distanceBars = [...distance.querySelectorAll('.
 const gapGlows = [...distance.querySelectorAll('.gap-glow')], lead = $('#lead-detected');
 let gapFlash;
 
-function showLead() {
-  distance.classList.toggle('lead',lead.checked);
-  distance.classList.toggle('tracking',lead.checked && cruise);
-}
-lead.onchange = showLead;
+lead.onchange = draw;
 
 function showGap() {
   const label = gapLabels[followingGap];
@@ -127,7 +123,6 @@ function updateDrive(raisingMax = false) {
   $('#minus').disabled = !cruise || maxSpeed === 25;
   $('#plus').disabled = !cruise || maxSpeed === 85;
   $('#max-readout').textContent = maxSaved ? maxSpeed+' mph' : '—';
-  showLead();
   draw();
 }
 
@@ -140,6 +135,7 @@ function changeMax(direction) {
 }
 
 function guideMode(mode) {
+  const fromDrive = driving;
   driving = mode === 'drive'; previewing = mode === 'scenarios';
   $('#drive-tab').setAttribute('aria-pressed',driving);
   $('#scenarios-tab').setAttribute('aria-pressed',previewing);
@@ -147,13 +143,15 @@ function guideMode(mode) {
   $('#examples').hidden = driving || previewing;
   $('#drive-demo').hidden = !driving;
   $('#road-scenarios').hidden = !previewing;
-  $('.drive-hud').hidden = !driving && !previewing;
-  distance.hidden = !driving;
+  distance.disabled = !driving;
   if (driving) {
     driveFrom = driveTo; start = performance.now(); released = null; updateDrive();
   } else if (previewing) {
     released = null; runScenario(scenario);
-  } else restart();
+  } else {
+    if (fromDrive) select.selectedIndex = scenes.findIndex(([, , dst]) => dst === driveTo);
+    restart(fromDrive);
+  }
 }
 
 $('#drive-tab').onclick = () => guideMode('drive');
@@ -240,43 +238,61 @@ function draw(){
   if (signal) still='signal';
   if (blind) still='blind';
   if (alert) still='alert';
-  const frameName = slowing ? 'scenario-'+scenario : (driving || previewing ? 'drive-' : '')+still;
-  const srcPath='frames/'+(compact?'small':'big')+'-'+frameName+'.webp?v='+(driving || previewing ? 11 : 5);
+  const commonFrame = ['off','aol','engaged','long','boost'].includes(still);
+  const shareDriveFrame = driving || previewing || commonFrame;
+  const frameName = slowing ? 'scenario-'+scenario : (shareDriveFrame ? 'drive-' : '')+still;
+  const srcPath = 'frames/'+(compact?'small':'big')+'-'+frameName+'.webp?v='+(shareDriveFrame ? 11 : 6);
   const target = previewing ? scenarios[scenario][1] : 0;
   const sampleDuration = (55-target)*.43;
-  if (driving || previewing) {
-    const current = Math.round(previewing ? (sampleDuration ? 55+(target-55)*smooth(t/sampleDuration) : 55) : shownSpeed(now));
-    const selectedMax = previewing ? 55 : maxSpeed;
-    $('#hud-max').textContent = previewing || maxSaved ? selectedMax : '—';
+  const exampleCruise = !['off','aol','alert'].includes(still);
+  const tracked = previewing ? slowing && scenario==='lead' : lead.checked || label==='Model Wants to Slow';
+  const cruiseVisible = driving ? cruise : previewing || exampleCruise;
+  $('.drive-hud').hidden = alert;
+  distance.hidden = alert;
+  distance.classList.toggle('lead',tracked);
+  distance.classList.toggle('tracking',tracked && cruiseVisible);
+  if (!alert) {
+    const current = Math.round(
+      previewing ? (sampleDuration ? 55+(target-55)*smooth(t/sampleDuration) : 55) :
+        driving || settledExample ? shownSpeed(now) : exampleCruise ? 55 : 46
+    );
+    const selectedMax = previewing ? 55 : driving || settledExample ? maxSpeed : 55;
+    const hasMax = previewing || ((driving || settledExample) ? maxSaved : exampleCruise);
+    $('#hud-max').textContent = hasMax ? selectedMax : '—';
     const cell = selectedMax-25;
     $('#compact-max').style.backgroundPosition = (cell%8)*100/7+'% '+Math.floor(cell/8)*100/7+'%';
-    const torqueVisible = previewing ? current>0 : steering;
+    const torqueVisible = current>0 && (previewing || (driving ? steering : !['off','long'].includes(still)));
     torque.hidden = !torqueVisible;
     if (torqueVisible) {
       const path = 'frames/'+(compact?'small':'big')+'-torque.'+(reduce.matches?'png':'webp')+'?v=2';
       if (torque.getAttribute('src') !== path) torque.src = path;
     }
     $('#hud-speed').textContent = current;
-    $(previewing?'#scenario-speed':'#current-readout').textContent = current;
+    if (previewing) $('#scenario-speed').textContent = current;
+    if (driving) $('#current-readout').textContent = current;
     $('#boost-readout').hidden = !driveBoost;
-    $('#compact-max').classList.toggle('visible',previewing ? t < 1.85 : cruise && now < maxUntil);
+    const revealMax = driving || settledExample ? cruise && now<maxUntil :
+      previewing ? t<1.85 : exampleCruise && t<2.5;
+    $('#compact-max').classList.toggle('visible',revealMax);
   }
   if ($('#hud').getAttribute('src')!==srcPath) $('#hud').src=srcPath;
   if (compact && $('#rail').getAttribute('src')!==srcPath) $('#rail').src=srcPath;
   $('.screen').classList.toggle('critical',alert);
   edge.style.visibility=alert?'hidden':'visible';
   const pending=curve && released!==null && !returning;
-  const speedChanging = driving && (now < speedStart+speedDuration || (compact && cruise && now < maxUntil));
+  const speedChanging = (driving || settledExample) && (now < speedStart+speedDuration || (compact && cruise && now < maxUntil));
   const scenarioChanging = previewing && t < Math.max(sampleDuration,2);
-  if (driveBoost || speedChanging || scenarioChanging || (!reduce.matches && (age<(returning?1.28:3.2)||signal||exampleBoost)) || pending)
+  if (driveBoost || speedChanging || scenarioChanging || (compact && !driving && !previewing && t<2.5 && exampleCruise) || (!reduce.matches && (age<(returning?1.28:3.2)||signal||exampleBoost)) || pending)
     frame=requestAnimationFrame(draw);
 }
-function restart(){
+let settledExample = false;
+function restart(settled = false){
+  settledExample = settled === true;
   const [label,,,title,info]=scenes[select.selectedIndex];
   $('#name').textContent=title;$('#meaning').textContent=info;
   $('#finish').hidden=!['Boost','Curve slowdown'].includes(label);
   $('#finish').textContent=label==='Boost'?'End Boost':'End slowdown';$('#finish').disabled=false;
-  released=null;start=performance.now();draw();
+  released=null;start=performance.now()-(settledExample?3200:0);draw();
 }
 $('#finish').onclick=()=>{ released=(performance.now()-start)/1000;$('#finish').disabled=true;draw(); };
 $('#replay').onclick=select.onchange=restart;
@@ -286,7 +302,7 @@ function layout(isSmall){
 }
 $('#big').onclick=()=>layout(false);$('#small').onclick=()=>layout(true);
 reduce.addEventListener('change',draw);
-restart();
+guideMode('examples');
 const query = new URLSearchParams(location.search);
 if (query.get('layout') === 'small') layout(true);
 if (query.get('demo') === 'drive') guideMode('drive');
