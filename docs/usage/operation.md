@@ -56,7 +56,7 @@ Lane-change assistance depends on the minimum-speed setting and vehicle capabili
 
 ### Border Colors
 
-[Try the interactive border guide](borders/index.html) to see each color, sweep and pulse. Try [Drive controls](borders/index.html?demo=drive) to practice engagement and speed adjustments on Big UI and Small UI.
+[Try the interactive border guide](borders/index.html) to see each color, sweep and pulse. Try [Live Demo](borders/index.html?demo=drive) to practice engagement and speed adjustments on Big UI and Small UI.
 
 | Driving state | Border | What it means |
 |---|---|---|

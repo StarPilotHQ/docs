@@ -237,7 +237,7 @@ function draw(){
   const frameName = !compact && slowdown ? 'scenario-'+(steering?'':'long-')+scenario :
     (shareDriveFrame?'drive-':'')+still;
   const srcPath = 'frames/'+(compact?'small':'big')+'-'+frameName+'.webp?v='+(shareDriveFrame?12:7);
-  const railPath = compact && driving && (scenario==='stoplight' || (scenario==='curve' && (steering || driveCurve))) ?
+  const railPath = compact && driving && (scenario==='stoplight' || scenario==='curve') ?
     'frames/small-scenario-'+scenario+'.webp?v=12' : srcPath;
   const showSlowerLead = driving ? scenario==='lead' : label==='Model Wants to Slow';
   $('#lead-cue').hidden = alert || !showSlowerLead;
