@@ -40,6 +40,62 @@ function tone(id,fraction) {
   return mix(stops[Math.floor(x)],stops[Math.ceil(x)],x%1);
 }
 let geometry = [], width, height, stroke, frame, start, released, compact=false;
+let driving = false, steering = false, cruise = false, maxSpeed = 55;
+let driveFrom = 'off', driveTo = 'off', speedFrom = 46, speedTo = 46, speedStart = 0, maxUntil = 0;
+const driveLabels = {off:'Disengaged',aol:'Always On Lateral',engaged:'Engaged',long:'Speed control only'};
+const shownSpeed = now => speedFrom + (speedTo-speedFrom)*smooth((now-speedStart)/850);
+
+function updateDrive() {
+  const now = performance.now();
+  const next = cruise ? (steering ? 'engaged' : 'long') : (steering ? 'aol' : 'off');
+  if (next !== driveTo) {
+    driveFrom = driveTo; driveTo = next; start = now;
+  }
+  const target = cruise ? Math.min(maxSpeed,49) : 46;
+  if (target !== speedTo) {
+    speedFrom = shownSpeed(now); speedTo = target; speedStart = now;
+  }
+  $('#drive-state').textContent = driveLabels[next];
+  $('#lkas').setAttribute('aria-pressed',steering);
+  $('#engage').disabled = cruise && steering;
+  $('#cancel').disabled = !cruise;
+  $('#disengage').disabled = !cruise && !steering;
+  $('#minus').disabled = !cruise || maxSpeed === 25;
+  $('#plus').disabled = !cruise || maxSpeed === 85;
+  $('#max-readout').textContent = cruise ? maxSpeed+' mph' : '—';
+  $('#hud-max').textContent = maxSpeed;
+  draw();
+}
+
+function changeMax(direction) {
+  if (!cruise) return;
+  const step = $('#five-mph').checked ? 5 : 1;
+  maxSpeed = Math.max(25,Math.min(85,maxSpeed+step*direction));
+  maxUntil = performance.now()+2500;
+  updateDrive();
+}
+
+function driveMode(enabled) {
+  driving = enabled;
+  $('#drive-tab').setAttribute('aria-pressed',enabled);
+  $('#examples-tab').setAttribute('aria-pressed',!enabled);
+  $('#examples').hidden = enabled; $('#drive-demo').hidden = !enabled;
+  $('.drive-hud').hidden = !enabled;
+  if (enabled) {
+    driveFrom = driveTo; start = performance.now(); released = null; updateDrive();
+  } else restart();
+}
+
+$('#drive-tab').onclick = () => driveMode(true);
+$('#examples-tab').onclick = () => driveMode(false);
+$('#engage').onclick = () => {
+  steering = cruise = true; maxUntil = performance.now()+2500; updateDrive();
+};
+$('#lkas').onclick = () => { steering = !steering; updateDrive(); };
+$('#cancel').onclick = () => { cruise = false; updateDrive(); };
+$('#disengage').onclick = () => { steering = cruise = false; updateDrive(); };
+$('#minus').onclick = () => changeMax(-1);
+$('#plus').onclick = () => changeMax(1);
 function size() {
   width = edge.clientWidth; height = edge.clientHeight;
   const dpr = Math.min(devicePixelRatio,4);
@@ -75,7 +131,9 @@ function sweepColor(src,dst,p,d,t,single) {
 function draw(){
   cancelAnimationFrame(frame);
   if(!geometry.length) return;
-  const [label,src,dst]=scenes[select.selectedIndex], t=(performance.now()-start)/1000;
+  const now = performance.now();
+  const [label,src,dst] = driving ? ['',driveFrom,driveTo] : scenes[select.selectedIndex];
+  const t = (now-start)/1000;
   const boost=label==='Boost', curve=label==='Curve slowdown', signal=label==='Turn signal', blind=label.startsWith('Blind'), alert=label==='Critical alert';
   const returning=curve && released!==null && t>=Math.max(3.075,released+2);
   const age=returning?t-Math.max(3.075,released+2):t;
@@ -104,13 +162,22 @@ function draw(){
   if (signal) still='signal';
   if (blind) still='blind';
   if (alert) still='alert';
-  const srcPath='frames/'+(compact?'small':'big')+'-'+still+'.webp?v=4';
+  const srcPath='frames/'+(compact?'small':'big')+'-'+(driving?'drive-':'')+still+'.webp?v=4';
+  if (driving) {
+    const current = Math.round(shownSpeed(now));
+    $('#hud-speed').textContent = current;
+    $('#current-readout').textContent = current;
+    $('.maximum').hidden = !cruise || (compact && now >= maxUntil);
+    $('#big-max-label').hidden = compact;
+    $('#small-max-label').hidden = !compact;
+  }
   if ($('#hud').getAttribute('src')!==srcPath) $('#hud').src=srcPath;
   if (compact && $('#rail').getAttribute('src')!==srcPath) $('#rail').src=srcPath;
   $('.screen').classList.toggle('critical',alert);
   edge.style.visibility=alert?'hidden':'visible';
   const pending=curve && released!==null && !returning;
-  if ((!reduce.matches && (age<(returning?1.28:3.2)||signal||(boost&&(released===null||t<Math.ceil(released))))) || pending)
+  const speedChanging = driving && (now < speedStart+850 || (compact && cruise && now < maxUntil));
+  if (speedChanging || (!reduce.matches && (age<(returning?1.28:3.2)||signal||(boost&&(released===null||t<Math.ceil(released))))) || pending)
     frame=requestAnimationFrame(draw);
 }
 function restart(){
@@ -129,5 +196,7 @@ function layout(isSmall){
 $('#big').onclick=()=>layout(false);$('#small').onclick=()=>layout(true);
 reduce.addEventListener('change',draw);
 restart();
-if (new URLSearchParams(location.search).get('layout') === 'small') layout(true);
+const query = new URLSearchParams(location.search);
+if (query.get('layout') === 'small') layout(true);
+if (query.get('demo') === 'drive') driveMode(true);
 new ResizeObserver(size).observe(edge);

@@ -56,7 +56,7 @@ Lane-change assistance depends on the minimum-speed setting and vehicle capabili
 
 ### Border Colors
 
-[Try the interactive border guide](borders/index.html) to see each color, sweep and pulse on a simulated drive.
+[Try the interactive border guide](borders/index.html) to see each color, sweep and pulse. Try [Drive controls](borders/index.html?demo=drive) to practice engagement and speed adjustments on Big UI and Small UI.
 
 | Driving state | Border | What it means |
 |---|---|---|
@@ -77,9 +77,14 @@ for slowing alongside the orange border.
 
 ### Max Speed
 
-Your cruise SET speed is shown in the driving UI; its position depends on the layout. SET is
-the driver’s cruise ceiling. Speed-limit control, curve-speed control or the active planner
-can request a lower speed.
+**MAX** is the cruise ceiling you adjust with the cruise +/− buttons. On Small UI, MAX is
+normally shown briefly after engaging cruise or changing the value. Depending on the
+vehicle, the dashboard’s SET value can differ from what StarPilot shows.
+
+**VISION** means the camera read the posted limit. The small number below it is the
+configured offset. With speed-limit control active, an accepted 45 mph limit plus a
+4 mph offset can cap the target at 49 mph even with MAX at 55 mph. A lead vehicle,
+a curve or the planner can also request a lower speed.
 
 ## Speed Limit Controller 
 
