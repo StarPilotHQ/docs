@@ -41,29 +41,22 @@ function tone(id,fraction) {
   return mix(stops[Math.floor(x)],stops[Math.ceil(x)],x%1);
 }
 let geometry = [], width, height, stroke, frame, start, released, compact=false;
-let driving = false, previewing = false, steering = false, cruise = false, maxSpeed = 55, maxSaved = false;
+let driving = false, steering = false, cruise = false, maxSpeed = 55, maxSaved = false;
 let driveFrom = 'off', driveTo = 'off', speedFrom = 46, speedTo = 46, speedStart = 0, maxUntil = 0;
-const driveLabels = {off:'Disengaged',aol:'Always On Lateral',engaged:'Engaged',long:'Speed control only'};
+const driveLabels = {off:'Disengaged',aol:'Always On Lateral',engaged:'Engaged',long:'Speed control only',orange:'Model Wants to Slow'};
 const scenarios = {
-  clear: ['Clear road',55,'The car cruises at the selected MAX.'],
-  lead: ['Slower lead detected',37,'The model wants to slow and match the lead vehicle. MAX stays at 55 mph.'],
-  stoplight: ['Approaching stoplight',0,'The model sees a red light in this example and slows to a stop. MAX stays at 55 mph.'],
-  curve: ['Sharp curve',35,'Curve speed control slows the car and the orange border gives five warm pulses. MAX stays at 55 mph.'],
+  clear: {limit:Infinity,color:'green'},
+  lead: {limit:37,color:'amber'},
+  stoplight: {limit:0,color:'red'},
+  curve: {limit:35,color:'amber'},
 };
 const scenarioButtons = [...document.querySelectorAll('[data-scenario]')];
-let scenario = 'clear', scenarioStart = 0;
-
-function runScenario(key) {
-  scenario = key; scenarioStart = performance.now();
-  const [name,target,info] = scenarios[key];
-  $('#scenario-name').textContent = name;
-  $('#scenario-target').textContent = target+' mph';
-  $('#scenario-info').textContent = info;
-  scenarioButtons.forEach(button => button.setAttribute('aria-pressed',button.dataset.scenario === key));
-  draw();
-}
-
-scenarioButtons.forEach(button => button.onclick = () => runScenario(button.dataset.scenario));
+let scenario = 'clear', curveStart = null;
+scenarioButtons.forEach(button => button.onclick = () => {
+  scenario = button.dataset.scenario;
+  scenarioButtons.forEach(choice => choice.setAttribute('aria-pressed',choice === button));
+  updateDrive();
+});
 
 let speedDuration = 850, boostStart = 0, boostUntil = 0, followingGap = 1;
 const gapLabels = ['Aggressive','Standard','Relaxed'];
@@ -95,11 +88,14 @@ const shownSpeed = now => speedFrom + (speedTo-speedFrom)*smooth((now-speedStart
 
 function updateDrive(raisingMax = false) {
   const now = performance.now();
-  const next = cruise ? (steering ? 'engaged' : 'long') : (steering ? 'aol' : 'off');
+  const {limit} = scenarios[scenario];
+  const slowing = cruise && limit < maxSpeed;
+  const next = slowing ? 'orange' : cruise ? (steering ? 'engaged' : 'long') : (steering ? 'aol' : 'off');
+  curveStart = slowing && scenario === 'curve' ? (curveStart ?? now) : null;
   if (next !== driveTo) {
     driveFrom = driveTo; driveTo = next; start = now;
   }
-  const target = cruise ? maxSpeed : 46;
+  const target = cruise ? Math.min(maxSpeed,limit) : shownSpeed(now);
   if (next !== 'engaged') boostUntil = 0;
   if (target !== speedTo) {
     speedFrom = shownSpeed(now);
@@ -123,6 +119,9 @@ function updateDrive(raisingMax = false) {
   $('#minus').disabled = !cruise || maxSpeed === 25;
   $('#plus').disabled = !cruise || maxSpeed === 85;
   $('#max-readout').textContent = maxSaved ? maxSpeed+' mph' : '—';
+  $('#scenario-info').textContent = !cruise ? 'Cruise is off. You control the speed.' :
+    !slowing ? 'Cruising toward MAX.' :
+    target === 0 ? 'Slowing to a stop. MAX is saved.' : 'Slowing toward '+target+' mph. MAX is saved.';
   draw();
 }
 
@@ -136,18 +135,14 @@ function changeMax(direction) {
 
 function guideMode(mode) {
   const fromDrive = driving;
-  driving = mode === 'drive'; previewing = mode === 'scenarios';
+  driving = mode === 'drive';
   $('#drive-tab').setAttribute('aria-pressed',driving);
-  $('#scenarios-tab').setAttribute('aria-pressed',previewing);
-  $('#examples-tab').setAttribute('aria-pressed',!driving && !previewing);
-  $('#examples').hidden = driving || previewing;
+  $('#examples-tab').setAttribute('aria-pressed',!driving);
+  $('#examples').hidden = driving;
   $('#drive-demo').hidden = !driving;
-  $('#road-scenarios').hidden = !previewing;
   distance.disabled = !driving;
   if (driving) {
     driveFrom = driveTo; start = performance.now(); released = null; updateDrive();
-  } else if (previewing) {
-    released = null; runScenario(scenario);
   } else {
     if (fromDrive) select.selectedIndex = scenes.findIndex(([, , dst]) => dst === driveTo);
     restart(fromDrive);
@@ -156,7 +151,6 @@ function guideMode(mode) {
 
 $('#drive-tab').onclick = () => guideMode('drive');
 $('#examples-tab').onclick = () => guideMode('examples');
-$('#scenarios-tab').onclick = () => guideMode('scenarios');
 $('#engage').onclick = $('#resume').onclick = () => {
   steering = cruise = maxSaved = true;
   maxUntil = performance.now()+2500;
@@ -202,27 +196,27 @@ function draw(){
   cancelAnimationFrame(frame);
   if(!geometry.length) return;
   const now = performance.now();
-  const t = previewing ? (now-scenarioStart)/1000-.65 : (now-start)/1000;
-  const slowing = previewing && scenario !== 'clear' && t >= 0;
-  const [label,src,dst] = driving ? ['',driveFrom,driveTo] :
-    previewing ? [slowing && scenario==='curve'?'Curve slowdown':'','engaged',slowing?'orange':'engaged'] :
-      scenes[select.selectedIndex];
-  const boost=label==='Boost', curve=label==='Curve slowdown', signal=label==='Turn signal', blind=label.startsWith('Blind'), alert=label==='Critical alert';
-  const returning=curve && released!==null && t>=Math.max(3.075,released+2);
+  const t = (now-start)/1000;
+  const [label,src,dst] = driving ? ['',driveFrom,driveTo] : scenes[select.selectedIndex];
+  const boost=label==='Boost', exampleCurve=label==='Curve slowdown', signal=label==='Turn signal', blind=label.startsWith('Blind'), alert=label==='Critical alert';
+  const driveCurve = driving && curveStart !== null;
+  const curve = exampleCurve || driveCurve;
+  const returning=exampleCurve && released!==null && t>=Math.max(3.075,released+2);
   const age=returning?t-Math.max(3.075,released+2):t;
-  const phase=t%(2/3);
+  const curveAge=driveCurve ? (now-curveStart)/1000 : t;
+  const phase=curveAge%(2/3);
   const driveBoost = driving && now < boostUntil;
   const exampleBoost = boost && (released===null || t<Math.ceil(released));
   const boostAge = driveBoost ? (now-boostStart)/1000 : t;
   let pulse=(driveBoost || exampleBoost) ? Math.sin(Math.PI*boostAge)**2 :
-    curve && released===null && t<19/6 && phase<.5 ? Math.sin(2*Math.PI*phase)**2:0;
-  if(reduce.matches) pulse=driveBoost || ((boost||curve) && released===null) ? .55 : 0;
+    curve && released===null && curveAge<19/6 && phase<.5 ? Math.sin(2*Math.PI*phase)**2:0;
+  if(reduce.matches) pulse=driveBoost || exampleBoost || (curve && released===null && curveAge<19/6) ? .55 : 0;
   ctx.clearRect(0,0,width,height);
   ctx.lineCap='round'; ctx.lineWidth=stroke;
   for(let i=0;i<512;i++){
     const a=geometry[i], b=geometry[i+1], d=1-(.74*a.x/width+.26*a.y/height);
     const half=i<256 && (blind || (signal && (reduce.matches || t%1<.5)));
-    const rgb=half?(blind?[201,34,49]:[255,214,0]):sweepColor(returning?'orange':src,returning?'engaged':dst,i/512,d,age,returning);
+    const rgb=half?(blind?[201,34,49]:[255,214,0]):sweepColor(returning?'orange':src,returning?'engaged':dst,i/512,d,age,returning || (driving && src==='orange' && dst==='engaged'));
     ctx.strokeStyle='rgb('+rgb.map(Math.round).join(',')+')';
     ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();
   }
@@ -232,57 +226,57 @@ function draw(){
     g.addColorStop(0,curve?'#ffec99':'#e0ffa6');g.addColorStop(.5,curve?'#ff792f':'#65ff7c');g.addColorStop(1,curve?'#c23535':'#00a073');ctx.strokeStyle=g;
     ctx.beginPath();ctx.roundRect(stroke,stroke,width-2*stroke,height-2*stroke,height*(compact ? 36.5333/240 : .086)-stroke);ctx.stroke();ctx.restore();
   }
-  let still = dst;
+  let still = driving && cruise ? (steering?'engaged':'long') : dst;
   if (driveBoost || exampleBoost) still='boost';
-  if (curve) still=released===null?'curve':'engaged';
+  if (exampleCurve) still=released===null?'curve':'engaged';
   if (signal) still='signal';
   if (blind) still='blind';
   if (alert) still='alert';
-  const commonFrame = ['off','aol','engaged','long','boost'].includes(still);
-  const shareDriveFrame = driving || previewing || commonFrame;
-  const frameName = slowing ? 'scenario-'+scenario : (shareDriveFrame ? 'drive-' : '')+still;
-  const srcPath = 'frames/'+(compact?'small':'big')+'-'+frameName+'.webp?v='+(shareDriveFrame ? 11 : 6);
-  const target = previewing ? scenarios[scenario][1] : 0;
-  const sampleDuration = (55-target)*.43;
+  const slowdown = driving && driveTo==='orange';
+  const shareDriveFrame = driving || ['off','aol','engaged','long','boost'].includes(still);
+  const frameName = !compact && slowdown ? 'scenario-'+(steering?'':'long-')+scenario :
+    (shareDriveFrame?'drive-':'')+still;
+  const srcPath = 'frames/'+(compact?'small':'big')+'-'+frameName+'.webp?v='+(shareDriveFrame?11:6);
+  const railPath = compact && driving && (scenario==='stoplight' || driveCurve) ?
+    'frames/small-scenario-'+scenario+'.webp?v=11' : srcPath;
+  const showSlowerLead = driving ? scenario==='lead' : label==='Model Wants to Slow';
+  $('#lead-cue').hidden = alert || !showSlowerLead;
+  const confidence = $('#confidence');
+  confidence.hidden = alert;
+  confidence.dataset.color = driving ? scenarios[scenario].color : showSlowerLead || exampleCurve ? 'amber' : 'green';
+  const tracked = lead.checked || showSlowerLead;
   const exampleCruise = !['off','aol','alert'].includes(still);
-  const tracked = previewing ? slowing && scenario==='lead' : lead.checked || label==='Model Wants to Slow';
-  const cruiseVisible = driving ? cruise : previewing || exampleCruise;
+  const cruiseVisible = driving ? cruise : exampleCruise;
   $('.drive-hud').hidden = alert;
   distance.hidden = alert;
   distance.classList.toggle('lead',tracked);
   distance.classList.toggle('tracking',tracked && cruiseVisible);
   if (!alert) {
-    const current = Math.round(
-      previewing ? (sampleDuration ? 55+(target-55)*smooth(t/sampleDuration) : 55) :
-        driving || settledExample ? shownSpeed(now) : exampleCruise ? 55 : 46
-    );
-    const selectedMax = previewing ? 55 : driving || settledExample ? maxSpeed : 55;
-    const hasMax = previewing || ((driving || settledExample) ? maxSaved : exampleCruise);
+    const current = Math.round(driving || settledExample ? shownSpeed(now) : exampleCruise ? 55 : 46);
+    const selectedMax = driving || settledExample ? maxSpeed : 55;
+    const hasMax = driving || settledExample ? maxSaved : exampleCruise;
     $('#hud-max').textContent = hasMax ? selectedMax : '—';
     const cell = selectedMax-25;
     $('#compact-max').style.backgroundPosition = (cell%8)*100/7+'% '+Math.floor(cell/8)*100/7+'%';
-    const torqueVisible = current>0 && (previewing || (driving ? steering : !['off','long'].includes(still)));
+    const torqueVisible = current>0 && (driving ? steering : !['off','long'].includes(still));
     torque.hidden = !torqueVisible;
     if (torqueVisible) {
       const path = 'frames/'+(compact?'small':'big')+'-torque.'+(reduce.matches?'png':'webp')+'?v=2';
       if (torque.getAttribute('src') !== path) torque.src = path;
     }
     $('#hud-speed').textContent = current;
-    if (previewing) $('#scenario-speed').textContent = current;
     if (driving) $('#current-readout').textContent = current;
     $('#boost-readout').hidden = !driveBoost;
-    const revealMax = driving || settledExample ? cruise && now<maxUntil :
-      previewing ? t<1.85 : exampleCruise && t<2.5;
+    const revealMax = driving || settledExample ? cruise && now<maxUntil : exampleCruise && t<2.5;
     $('#compact-max').classList.toggle('visible',revealMax);
   }
   if ($('#hud').getAttribute('src')!==srcPath) $('#hud').src=srcPath;
-  if (compact && $('#rail').getAttribute('src')!==srcPath) $('#rail').src=srcPath;
+  if (compact && $('#rail').getAttribute('src')!==railPath) $('#rail').src=railPath;
   $('.screen').classList.toggle('critical',alert);
   edge.style.visibility=alert?'hidden':'visible';
   const pending=curve && released!==null && !returning;
   const speedChanging = (driving || settledExample) && (now < speedStart+speedDuration || (compact && cruise && now < maxUntil));
-  const scenarioChanging = previewing && t < Math.max(sampleDuration,2);
-  if (driveBoost || speedChanging || scenarioChanging || (compact && !driving && !previewing && t<2.5 && exampleCruise) || (!reduce.matches && (age<(returning?1.28:3.2)||signal||exampleBoost)) || pending)
+  if (driveBoost || speedChanging || (driveCurve && curveAge<19/6) || (compact && !driving && t<2.5 && exampleCruise) || (!reduce.matches && (age<(returning?1.28:3.2)||signal||exampleBoost)) || pending)
     frame=requestAnimationFrame(draw);
 }
 let settledExample = false;
@@ -305,6 +299,5 @@ reduce.addEventListener('change',draw);
 guideMode('examples');
 const query = new URLSearchParams(location.search);
 if (query.get('layout') === 'small') layout(true);
-if (query.get('demo') === 'drive') guideMode('drive');
-if (query.get('demo') === 'scenarios') guideMode('scenarios');
+if (['drive','scenarios'].includes(query.get('demo'))) guideMode('drive');
 new ResizeObserver(size).observe(edge);
