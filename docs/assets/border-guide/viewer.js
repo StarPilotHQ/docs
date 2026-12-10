@@ -41,9 +41,30 @@ function tone(id,fraction) {
   return mix(stops[Math.floor(x)],stops[Math.ceil(x)],x%1);
 }
 let geometry = [], width, height, stroke, frame, start, released, compact=false;
-let driving = false, steering = false, cruise = false, maxSpeed = 55, maxSaved = false;
+let driving = false, previewing = false, steering = false, cruise = false, maxSpeed = 55, maxSaved = false;
 let driveFrom = 'off', driveTo = 'off', speedFrom = 46, speedTo = 46, speedStart = 0, maxUntil = 0;
 const driveLabels = {off:'Disengaged',aol:'Always On Lateral',engaged:'Engaged',long:'Speed control only'};
+const scenarios = {
+  clear: ['Clear road',55,'The car cruises at the selected MAX.'],
+  lead: ['Slower lead detected',37,'The model wants to slow and match the lead vehicle. MAX stays at 55 mph.'],
+  stoplight: ['Approaching stoplight',0,'The model sees a red light in this example and slows to a stop. MAX stays at 55 mph.'],
+  curve: ['Sharp curve',35,'Curve speed control slows the car and the orange border gives five warm pulses. MAX stays at 55 mph.'],
+};
+const scenarioButtons = [...document.querySelectorAll('[data-scenario]')];
+let scenario = 'clear', scenarioStart = 0;
+
+function runScenario(key) {
+  scenario = key; scenarioStart = performance.now();
+  const [name,target,info] = scenarios[key];
+  $('#scenario-name').textContent = name;
+  $('#scenario-target').textContent = target+' mph';
+  $('#scenario-info').textContent = info;
+  scenarioButtons.forEach(button => button.setAttribute('aria-pressed',button.dataset.scenario === key));
+  draw();
+}
+
+scenarioButtons.forEach(button => button.onclick = () => runScenario(button.dataset.scenario));
+
 let speedDuration = 850, boostStart = 0, boostUntil = 0, followingGap = 1;
 const gapLabels = ['Aggressive','Standard','Relaxed'];
 const distance = $('#distance'), distanceBars = [...distance.querySelectorAll('.gap-bar')];
@@ -106,10 +127,7 @@ function updateDrive(raisingMax = false) {
   $('#minus').disabled = !cruise || maxSpeed === 25;
   $('#plus').disabled = !cruise || maxSpeed === 85;
   $('#max-readout').textContent = maxSaved ? maxSpeed+' mph' : '—';
-  $('#hud-max').textContent = maxSaved ? maxSpeed : '—';
   showLead();
-  const cell = maxSpeed-25;
-  $('#compact-max').style.backgroundPosition = (cell%8)*100/7+'% '+Math.floor(cell/8)*100/7+'%';
   draw();
 }
 
@@ -121,20 +139,26 @@ function changeMax(direction) {
   updateDrive(direction>0);
 }
 
-function driveMode(enabled) {
-  driving = enabled;
-  $('#drive-tab').setAttribute('aria-pressed',enabled);
-  $('#examples-tab').setAttribute('aria-pressed',!enabled);
-  $('#examples').hidden = enabled; $('#drive-demo').hidden = !enabled;
-  $('.drive-hud').hidden = !enabled;
-  distance.hidden = !enabled;
-  if (enabled) {
+function guideMode(mode) {
+  driving = mode === 'drive'; previewing = mode === 'scenarios';
+  $('#drive-tab').setAttribute('aria-pressed',driving);
+  $('#scenarios-tab').setAttribute('aria-pressed',previewing);
+  $('#examples-tab').setAttribute('aria-pressed',!driving && !previewing);
+  $('#examples').hidden = driving || previewing;
+  $('#drive-demo').hidden = !driving;
+  $('#road-scenarios').hidden = !previewing;
+  $('.drive-hud').hidden = !driving && !previewing;
+  distance.hidden = !driving;
+  if (driving) {
     driveFrom = driveTo; start = performance.now(); released = null; updateDrive();
+  } else if (previewing) {
+    released = null; runScenario(scenario);
   } else restart();
 }
 
-$('#drive-tab').onclick = () => driveMode(true);
-$('#examples-tab').onclick = () => driveMode(false);
+$('#drive-tab').onclick = () => guideMode('drive');
+$('#examples-tab').onclick = () => guideMode('examples');
+$('#scenarios-tab').onclick = () => guideMode('scenarios');
 $('#engage').onclick = $('#resume').onclick = () => {
   steering = cruise = maxSaved = true;
   maxUntil = performance.now()+2500;
@@ -180,8 +204,11 @@ function draw(){
   cancelAnimationFrame(frame);
   if(!geometry.length) return;
   const now = performance.now();
-  const [label,src,dst] = driving ? ['',driveFrom,driveTo] : scenes[select.selectedIndex];
-  const t = (now-start)/1000;
+  const t = previewing ? (now-scenarioStart)/1000-.65 : (now-start)/1000;
+  const slowing = previewing && scenario !== 'clear' && t >= 0;
+  const [label,src,dst] = driving ? ['',driveFrom,driveTo] :
+    previewing ? [slowing && scenario==='curve'?'Curve slowdown':'','engaged',slowing?'orange':'engaged'] :
+      scenes[select.selectedIndex];
   const boost=label==='Boost', curve=label==='Curve slowdown', signal=label==='Turn signal', blind=label.startsWith('Blind'), alert=label==='Critical alert';
   const returning=curve && released!==null && t>=Math.max(3.075,released+2);
   const age=returning?t-Math.max(3.075,released+2):t;
@@ -213,18 +240,26 @@ function draw(){
   if (signal) still='signal';
   if (blind) still='blind';
   if (alert) still='alert';
-  const srcPath='frames/'+(compact?'small':'big')+'-'+(driving?'drive-':'')+still+'.webp?v='+(driving?11:4);
-  if (driving) {
-    torque.hidden = !steering;
-    if (steering) {
+  const frameName = slowing ? 'scenario-'+scenario : (driving || previewing ? 'drive-' : '')+still;
+  const srcPath='frames/'+(compact?'small':'big')+'-'+frameName+'.webp?v='+(driving || previewing ? 11 : 5);
+  const target = previewing ? scenarios[scenario][1] : 0;
+  const sampleDuration = (55-target)*.43;
+  if (driving || previewing) {
+    const current = Math.round(previewing ? (sampleDuration ? 55+(target-55)*smooth(t/sampleDuration) : 55) : shownSpeed(now));
+    const selectedMax = previewing ? 55 : maxSpeed;
+    $('#hud-max').textContent = previewing || maxSaved ? selectedMax : '—';
+    const cell = selectedMax-25;
+    $('#compact-max').style.backgroundPosition = (cell%8)*100/7+'% '+Math.floor(cell/8)*100/7+'%';
+    const torqueVisible = previewing ? current>0 : steering;
+    torque.hidden = !torqueVisible;
+    if (torqueVisible) {
       const path = 'frames/'+(compact?'small':'big')+'-torque.'+(reduce.matches?'png':'webp')+'?v=2';
       if (torque.getAttribute('src') !== path) torque.src = path;
     }
-    const current = Math.round(shownSpeed(now));
     $('#hud-speed').textContent = current;
-    $('#current-readout').textContent = current;
+    $(previewing?'#scenario-speed':'#current-readout').textContent = current;
     $('#boost-readout').hidden = !driveBoost;
-    $('#compact-max').classList.toggle('visible',cruise && now < maxUntil);
+    $('#compact-max').classList.toggle('visible',previewing ? t < 1.85 : cruise && now < maxUntil);
   }
   if ($('#hud').getAttribute('src')!==srcPath) $('#hud').src=srcPath;
   if (compact && $('#rail').getAttribute('src')!==srcPath) $('#rail').src=srcPath;
@@ -232,7 +267,8 @@ function draw(){
   edge.style.visibility=alert?'hidden':'visible';
   const pending=curve && released!==null && !returning;
   const speedChanging = driving && (now < speedStart+speedDuration || (compact && cruise && now < maxUntil));
-  if (driveBoost || speedChanging || (!reduce.matches && (age<(returning?1.28:3.2)||signal||exampleBoost)) || pending)
+  const scenarioChanging = previewing && t < Math.max(sampleDuration,2);
+  if (driveBoost || speedChanging || scenarioChanging || (!reduce.matches && (age<(returning?1.28:3.2)||signal||exampleBoost)) || pending)
     frame=requestAnimationFrame(draw);
 }
 function restart(){
@@ -253,5 +289,6 @@ reduce.addEventListener('change',draw);
 restart();
 const query = new URLSearchParams(location.search);
 if (query.get('layout') === 'small') layout(true);
-if (query.get('demo') === 'drive') driveMode(true);
+if (query.get('demo') === 'drive') guideMode('drive');
+if (query.get('demo') === 'scenarios') guideMode('scenarios');
 new ResizeObserver(size).observe(edge);
