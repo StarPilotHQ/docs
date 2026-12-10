@@ -56,18 +56,18 @@ Lane-change assistance depends on the minimum-speed setting and vehicle capabili
 
 ### Border Colors
 
-| Color | Meaning |
-|---|---|
-| Dark blue | No active StarPilot steering or speed assistance |
-| Dark teal | AOL armed and waiting to assist |
-| Teal | Steering assistance without active speed control |
-| Pink | StarPilot speed control only |
-| Green | Steering and speed assistance together, or steering with factory cruise |
-| Yellow | Manually selected Chill mode |
-| Orange | A stop-related state |
-| Red | Traffic Mode |
-| Purple | Switchback Mode |
-| Grey | Manual steering or speed override |
+[Try the interactive border guide](borders/index.html) to see each color, sweep and pulse. Try [Drive controls](borders/index.html?demo=drive) to practice engagement and speed adjustments on Big UI and Small UI.
+
+| Driving state | Border | What it means |
+|---|---|---|
+| Disengaged | Dark blue | StarPilot steering and speed assistance are both inactive. |
+| Always On Lateral | Cyan | StarPilot steers while the driver controls speed. |
+| Engaged | Green | Steering and speed assistance are active together, including steering with factory cruise. |
+| Model Wants to Slow | Orange | The model wants to slow for a lead vehicle, a stop or another driving condition. |
+| Override | Grey | The driver is overriding steering or speed. |
+| Speed control only | Pink | StarPilot controls speed while the driver steers. |
+| Traffic mode | Berry red | Traffic mode is active with speed control. |
+| Switchback Mode | Violet | Switchback Mode is active while StarPilot is steering. |
 
 Mode and override colors can take precedence over the steering/speed colors. Alerts and
 optional turn-signal or blindspot edge indicators can also change the displayed border.

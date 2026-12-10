@@ -15,6 +15,7 @@ nav:
           - Installing StarPilot: software/starpilot.md
       - Usage:
           - Operation: usage/operation.md
+          - Border guide: usage/borders/index.html
           - Settings: usage/settings.md
           - Galaxy & Features: usage/galaxy.md
           - Companion Apps:
