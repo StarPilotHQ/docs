@@ -41,7 +41,7 @@ function tone(id,fraction) {
   return mix(stops[Math.floor(x)],stops[Math.ceil(x)],x%1);
 }
 let geometry = [], width, height, stroke, frame, start, released, compact=false;
-let driving = false, steering = false, cruise = false, maxSpeed = 55;
+let driving = false, steering = false, cruise = false, maxSpeed = 55, maxSaved = false;
 let driveFrom = 'off', driveTo = 'off', speedFrom = 46, speedTo = 46, speedStart = 0, maxUntil = 0;
 const driveLabels = {off:'Disengaged',aol:'Always On Lateral',engaged:'Engaged',long:'Speed control only'};
 let speedDuration = 850, boostStart = 0, boostUntil = 0, followingGap = 1;
@@ -101,11 +101,12 @@ function updateDrive(raisingMax = false) {
   $('#drive-state').textContent = driveLabels[next];
   $('#lkas').setAttribute('aria-pressed',steering);
   $('#engage').disabled = cruise && steering;
+  $('#resume').disabled = cruise || !maxSaved;
   $('#cancel').disabled = $('#disengage').disabled = !cruise;
   $('#minus').disabled = !cruise || maxSpeed === 25;
   $('#plus').disabled = !cruise || maxSpeed === 85;
-  $('#max-readout').textContent = cruise ? maxSpeed+' mph' : '—';
-  $('#hud-max').textContent = maxSpeed;
+  $('#max-readout').textContent = maxSaved ? maxSpeed+' mph' : '—';
+  $('#hud-max').textContent = maxSaved ? maxSpeed : '—';
   showLead();
   const cell = maxSpeed-25;
   $('#compact-max').style.backgroundPosition = (cell%8)*100/7+'% '+Math.floor(cell/8)*100/7+'%';
@@ -134,8 +135,10 @@ function driveMode(enabled) {
 
 $('#drive-tab').onclick = () => driveMode(true);
 $('#examples-tab').onclick = () => driveMode(false);
-$('#engage').onclick = () => {
-  steering = cruise = true; maxUntil = performance.now()+2500; updateDrive();
+$('#engage').onclick = $('#resume').onclick = () => {
+  steering = cruise = maxSaved = true;
+  maxUntil = performance.now()+2500;
+  updateDrive();
 };
 $('#lkas').onclick = () => { steering = !steering; updateDrive(); };
 $('#cancel').onclick = $('#disengage').onclick = () => { cruise = false; updateDrive(); };
@@ -214,14 +217,13 @@ function draw(){
   if (driving) {
     torque.hidden = !steering;
     if (steering) {
-      const path = 'frames/'+(compact?'small':'big')+'-torque.'+(reduce.matches?'png':'webp');
+      const path = 'frames/'+(compact?'small':'big')+'-torque.'+(reduce.matches?'png':'webp')+'?v=2';
       if (torque.getAttribute('src') !== path) torque.src = path;
     }
     const current = Math.round(shownSpeed(now));
     $('#hud-speed').textContent = current;
     $('#current-readout').textContent = current;
     $('#boost-readout').hidden = !driveBoost;
-    $('.maximum').hidden = !cruise;
     $('#compact-max').classList.toggle('visible',cruise && now < maxUntil);
   }
   if ($('#hud').getAttribute('src')!==srcPath) $('#hud').src=srcPath;
