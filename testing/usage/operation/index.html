@@ -2485,7 +2485,7 @@ uncertain lanes still require a nudge.</p>
 </div>
 <h2 id="ui-basics">UI Basics<a class="headerlink" href="#ui-basics" title="Permanent link">&para;</a></h2>
 <h3 id="border-colors">Border Colors<a class="headerlink" href="#border-colors" title="Permanent link">&para;</a></h3>
-<p><a href="../borders/">Try the interactive border guide</a> to see each color, sweep and pulse on a simulated drive.</p>
+<p><a href="../borders/">Try the interactive border guide</a> to see each color, sweep and pulse. Try <a href="../borders/?demo=drive">Drive controls</a> to practice engagement and speed adjustments on Big UI and Small UI.</p>
 <table>
 <thead>
 <tr>
@@ -2542,9 +2542,13 @@ optional turn-signal or blindspot edge indicators can also change the displayed 
 <p>When <a href="#end-to-end">End to End (E2E)</a> is the primary planner, the display shows the reason
 for slowing alongside the orange border.</p>
 <h3 id="max-speed">Max Speed<a class="headerlink" href="#max-speed" title="Permanent link">&para;</a></h3>
-<p>Your cruise SET speed is shown in the driving UI; its position depends on the layout. SET is
-the driver’s cruise ceiling. Speed-limit control, curve-speed control or the active planner
-can request a lower speed.</p>
+<p><strong>MAX</strong> is the cruise ceiling you adjust with the cruise +/− buttons. On Small UI, MAX is
+normally shown briefly after engaging cruise or changing the value. Depending on the
+vehicle, the dashboard’s SET value can differ from what StarPilot shows.</p>
+<p><strong>VISION</strong> means the camera read the posted limit. The small number below it is the
+configured offset. With speed-limit control active, an accepted 45 mph limit plus a
+4 mph offset can cap the target at 49 mph even with MAX at 55 mph. A lead vehicle,
+a curve or the planner can also request a lower speed.</p>
 <h2 id="speed-limit-controller">Speed Limit Controller<a class="headerlink" href="#speed-limit-controller" title="Permanent link">&para;</a></h2>
 <p>The Speed Limit Controller (SLC) can use map data, dashboard speed limits or camera-detected
 signs, depending on your configuration.</p>
@@ -2648,7 +2652,7 @@ yourself. See <a href="../settings/#lateral-tuning">Lateral Tuning</a> for both 
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 7, 2026 02:26:47 UTC">December 7, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 10, 2026 03:52:09 UTC">December 10, 2026</span>
   </span>
 
     
