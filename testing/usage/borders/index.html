@@ -3,25 +3,35 @@
 *{box-sizing:border-box}body{margin:0;background:#0c1722;color:#f3f7fa;font:16px/1.45 system-ui,sans-serif;color-scheme:dark}main{margin:auto;padding:clamp(14px,3.4vw,32px)}header,footer,.switch{display:flex;align-items:center;gap:7px}header,footer{justify-content:space-between;flex-wrap:wrap}header{margin-bottom:18px}.tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b3ccdd;font-weight:700}.switch{background:#071019;padding:3px;border-radius:9px}button,select{font:inherit;color:inherit;border:1px solid #526a7b;background:#152737;border-radius:7px;padding:7px 12px;cursor:pointer}.switch button{font-size:13px;border-color:transparent;background:none}.switch button[aria-pressed=true],.drive-buttons button[aria-pressed=true]{background:#37546b}button:hover,select:hover{border-color:#b7d6ed}button:focus-visible,select:focus-visible{outline:3px solid #73e4ed;outline-offset:2px}.screen{position:relative;width:100%;aspect-ratio:2;background:black;--road-width:100%;--round:4.3% / 8.6%}.screen.small{aspect-ratio:536/240;--road-width:88.80597%;--round:7.675% / 15.222%}.road,.rail{position:absolute;inset:0 auto 0 0;width:var(--road-width);overflow:hidden;border-radius:var(--round)}.road img{display:block;width:100%;height:100%;object-fit:fill}.small .road img{width:112.605%}.rail{display:none}.small .rail{display:block;left:var(--road-width);right:0;width:auto;border-radius:0}.rail img{position:absolute;right:0;height:100%;width:auto}.edge{position:absolute;inset:0;width:100%;height:100%}.controls{margin-top:18px}label{display:block;font-size:13px;font-weight:600;color:#a8c3d4;margin-bottom:5px}select{width:100%;font-weight:600}h2{font-size:clamp(20px,3.2vw,27px);margin:18px 0 3px;line-height:1.2}.info{margin:4px 0 16px;color:#cad9e2;max-width:70ch}footer{justify-content:flex-start}footer button{font-size:14px}button[hidden],[hidden]{display:none!important}
 .screen.critical .road{border-radius:0}
 .road{container-type:inline-size}.drive-hud{position:absolute;inset:0;color:white;font-variant-numeric:tabular-nums;pointer-events:none}
-.current,.maximum,#compact-max{display:none}.small .current,.small .maximum{display:none}
+.current,.maximum{position:absolute;line-height:1}
+.current{left:4%;top:7%;font-size:8.5cqw;font-weight:750}
+.current small,.maximum small{display:block;font-size:1.55cqw;font-weight:750}
+.maximum{left:16.6%;top:9.6%;border-left:.28cqw solid #aab5bd;padding-left:1.4cqw;font-size:4.05cqw;font-weight:750}
+#compact-max,.small .current,.small .maximum{display:none}
 .small #compact-max{display:block;position:absolute;left:2.521%;top:3.75%;width:31.092%;aspect-ratio:148/151;background:url("compact-max.webp") no-repeat;background-size:800% 800%;opacity:0;transition:opacity 350ms ease-out}
 .small #compact-max.visible{opacity:1;transition-duration:130ms}
 #distance{position:absolute;left:3.17%;top:75.9%;width:7.38%;height:18.6%;min-width:44px;min-height:44px;padding:0;border:0;background:none}
 .small #distance{left:88.806%;top:66.67%;width:11.194%;height:33.33%}
 #distance:hover,#distance:focus-visible{background:#67849430}
-#distance img{position:absolute;left:50%;transform:translate(-50%,-50%);opacity:.36;pointer-events:none}
-#distance img:first-child{top:23%;width:45%;opacity:.78}
-#distance img:nth-child(2){top:47%;width:40%}
-#distance img:nth-child(3){top:63%;width:50%}
-#distance img:nth-child(4){top:81%;width:60%}
-#distance img.selected{opacity:.9}
-@media(prefers-reduced-motion:reduce){.small #compact-max{transition:none}}
+#distance img{position:absolute;top:var(--y);left:50%;width:var(--w);height:auto;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+#distance .distance-car{--y:23%;--w:45%;opacity:.35;transition:opacity 240ms ease}
+#distance .distance-car-green{--y:23%;--w:64.3%;transition:opacity 240ms ease}
+#distance.lead .distance-car{opacity:.9}
+#distance.tracking .distance-car{opacity:0}
+#distance.tracking .distance-car-green{opacity:1}
+#distance .gap-bar{opacity:.35;transition:opacity 360ms ease}
+#distance .gap-bar.selected{opacity:.9}
+#distance .gap-level:nth-of-type(1){--y:47%;--w:40%;--glow-width:75%}
+#distance .gap-level:nth-of-type(2){--y:63%;--w:50%;--glow-width:85%}
+#distance .gap-level:nth-of-type(3){--y:81%;--w:60%;--glow-width:95%}
+#distance .gap-glow{width:var(--glow-width)}
+@media(prefers-reduced-motion:reduce){.small #compact-max,#distance img{transition:none}}
 .drive-buttons,.speed-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .drive-buttons{margin-bottom:10px}.speed-controls label{display:flex;align-items:center;gap:6px;margin:0 0 0 4px;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px}
 .drive-readouts{color:#d9e7ef;font-variant-numeric:tabular-nums;margin-bottom:6px}
 #drive-demo .info{font-size:14px}.demo-switch{margin:16px 0 0}</style><main><header><a class="tag" style="color:inherit" href="../../usage/operation/#border-colors">← Border colors</a><div class="switch" aria-label="Display layout"><button id="big" aria-pressed="true">Big UI</button><button id="small" aria-pressed="false">Small UI</button></div></header>
-<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-off.webp" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum" hidden><small>MAX</small><b id="hud-max">55</b></div><div id="compact-max"></div></div><canvas class="edge"></canvas></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><button id="distance" type="button" aria-label="Following distance: medium. Tap to change." title="Change following distance" hidden><img src="distance/car.png" alt=""><img src="distance/distance_1.png" alt=""><img src="distance/distance_2.png" alt=""><img src="distance/distance_3.png" alt=""></button></div>
+<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-off.webp" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum" hidden><small>MAX</small><b id="hud-max">55</b></div><div id="compact-max"></div></div><canvas class="edge"></canvas></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><button id="distance" type="button" aria-label="Following distance: medium. Tap to change." title="Change following distance" hidden><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></button></div>
 <div class="switch demo-switch" aria-label="Guide mode"><button id="examples-tab" aria-pressed="true">Border examples</button><button id="drive-tab" aria-pressed="false">Drive controls</button></div>
 <div id="examples"><div class="controls"><label for="scene">Border example</label><select id="scene"></select></div><section aria-live="polite"><h2 id="name"></h2><p class="info" id="meaning"></p></section><footer><button id="replay">↻ Replay</button><button id="finish" hidden></button></footer></div>
 <section id="drive-demo" class="controls" aria-labelledby="drive-state" hidden>
@@ -31,9 +41,10 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
   <div class="speed-controls" role="group" aria-label="Adjust cruise maximum">
     <button id="minus" aria-label="Lower maximum speed">−</button><button id="plus" aria-label="Raise maximum speed">+</button>
     <label><input id="five-mph" type="checkbox"> 5 mph increments</label>
+    <label><input id="lead-detected" type="checkbox"> Lead detected</label>
   </div>
   <h2 id="drive-state" aria-live="polite">Disengaged</h2>
   <p class="drive-readouts">Current <strong id="current-readout">46</strong> mph · MAX <strong id="max-readout">—</strong> · VISION <strong>45 +4 mph</strong><strong id="boost-readout" hidden> · Boost active</strong> · Gap <strong id="gap-readout">Medium</strong></p>
-  <p class="info">With LKAS on, Always On Lateral keeps steering after Cancel or Disengage. Press LKAS again to turn it off. Tap the car-and-bars icon to change the following gap.</p>
+  <p class="info">With LKAS on, Always On Lateral keeps steering after Cancel or Disengage. Press LKAS again to turn it off. Tap the car-and-bars icon to change the following gap. Check Lead detected to see how the car icon responds with cruise on and off.</p>
   <p class="info">VISION 45 +4 caps this example at 49 mph. Raise MAX to 62 mph to try simulated Boost and reach MAX. On Small UI, MAX fades after a few seconds.</p>
-</section></main><script src="viewer.js?v=9"></script></html>
+</section></main><script src="viewer.js?v=10"></script></html>

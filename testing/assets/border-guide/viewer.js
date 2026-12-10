@@ -46,7 +46,15 @@ const driveLabels = {off:'Disengaged',aol:'Always On Lateral',engaged:'Engaged',
 const BOOST_MAX = 62;
 let speedDuration = 850, boostStart = 0, boostUntil = 0, followingGap = 1;
 const gapLabels = ['Near','Medium','Far'];
-const distance = $('#distance'), distanceBars = [...distance.querySelectorAll('img')].slice(1);
+const distance = $('#distance'), distanceBars = [...distance.querySelectorAll('.gap-bar')];
+const gapGlows = [...distance.querySelectorAll('.gap-glow')], lead = $('#lead-detected');
+let gapFlash;
+
+function showLead() {
+  distance.classList.toggle('lead',lead.checked);
+  distance.classList.toggle('tracking',lead.checked && cruise);
+}
+lead.onchange = showLead;
 
 function showGap() {
   const label = gapLabels[followingGap];
@@ -55,11 +63,20 @@ function showGap() {
   distanceBars.forEach((bar,index) => bar.classList.toggle('selected',index<=followingGap));
 }
 
-distance.onclick = () => { followingGap = (followingGap+1)%gapLabels.length; showGap(); };
+distance.onclick = () => {
+  followingGap = (followingGap+1)%gapLabels.length;
+  showGap();
+  gapFlash?.cancel();
+  if (!reduce.matches) {
+    gapFlash = gapGlows[followingGap].animate([
+      {opacity:0}, {opacity:1,offset:.12}, {opacity:1,offset:.86}, {opacity:0}
+    ],2500);
+  }
+};
 showGap();
 const shownSpeed = now => speedFrom + (speedTo-speedFrom)*smooth((now-speedStart)/speedDuration);
 
-function updateDrive() {
+function updateDrive(raisingMax = false) {
   const now = performance.now();
   const next = cruise ? (steering ? 'engaged' : 'long') : (steering ? 'aol' : 'off');
   if (next !== driveTo) {
@@ -70,7 +87,7 @@ function updateDrive() {
   if (next !== 'engaged') boostUntil = 0;
   if (target !== speedTo) {
     speedFrom = shownSpeed(now);
-    const boosting = next === 'engaged' && boostExample && target > speedFrom;
+    const boosting = (raisingMax || boostExample) && next === 'engaged' && target > speedFrom;
     speedTo = target; speedStart = now; speedDuration = boosting ? 2200 : 850;
     if (boosting) {
       if (now >= boostUntil) boostStart = now;
@@ -87,6 +104,7 @@ function updateDrive() {
   $('#plus').disabled = !cruise || maxSpeed === 85;
   $('#max-readout').textContent = cruise ? maxSpeed+' mph' : '—';
   $('#hud-max').textContent = maxSpeed;
+  showLead();
   const cell = maxSpeed-25;
   $('#compact-max').style.backgroundPosition = (cell%8)*100/7+'% '+Math.floor(cell/8)*100/7+'%';
   draw();
@@ -97,7 +115,7 @@ function changeMax(direction) {
   const step = $('#five-mph').checked ? 5 : 1;
   maxSpeed = Math.max(25,Math.min(85,maxSpeed+step*direction));
   maxUntil = performance.now()+2500;
-  updateDrive();
+  updateDrive(direction>0);
 }
 
 function driveMode(enabled) {
