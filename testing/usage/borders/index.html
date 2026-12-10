@@ -10,41 +10,66 @@
 #compact-max,.small .current,.small .maximum{display:none}
 .small #compact-max{display:block;position:absolute;left:2.521%;top:3.75%;width:31.092%;aspect-ratio:148/151;background:url("compact-max.webp") no-repeat;background-size:800% 800%;opacity:0;transition:opacity 350ms ease-out}
 .small #compact-max.visible{opacity:1;transition-duration:130ms}
-#distance{position:absolute;left:3.17%;top:75.9%;width:7.38%;height:18.6%;min-width:44px;min-height:44px;padding:0;border:0;background:none}
+.road #torque{position:absolute;left:28.102%;top:83.611%;width:43.75%;height:auto}
+.small .road #torque{left:25.28%;top:83.889%;width:52.801%}
+#distance{position:absolute;left:3.37963%;top:75.92593%;width:6.94444%;height:18.51852%;padding:0;border:0;background:none}
 .small #distance{left:88.806%;top:66.67%;width:11.194%;height:33.33%}
+#distance::before{content:"";position:absolute;inset:-6px}
 #distance:hover,#distance:focus-visible{background:#67849430}
 #distance img{position:absolute;top:var(--y);left:50%;width:var(--w);height:auto;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
-#distance .distance-car{--y:23%;--w:45%;opacity:.35;transition:opacity 240ms ease}
-#distance .distance-car-green{--y:23%;--w:64.3%;transition:opacity 240ms ease}
-#distance.lead .distance-car{opacity:.9}
+#distance .distance-car{--y:26.0526%;--w:42.9825%;opacity:.35;transition:opacity 240ms ease}
+#distance .distance-car-green{--y:26.0526%;--w:61.4035%;transition:opacity 240ms ease}
+#distance.lead .distance-car{opacity:1}
 #distance.tracking .distance-car{opacity:0}
 #distance.tracking .distance-car-green{opacity:1}
 #distance .gap-bar{opacity:.35;transition:opacity 360ms ease}
 #distance .gap-bar.selected{opacity:.9}
-#distance .gap-level:nth-of-type(1){--y:47%;--w:40%;--glow-width:75%}
-#distance .gap-level:nth-of-type(2){--y:63%;--w:50%;--glow-width:85%}
-#distance .gap-level:nth-of-type(3){--y:81%;--w:60%;--glow-width:95%}
+#distance .gap-level:nth-of-type(1){--y:46.3158%;--w:39.2982%;--glow-width:73.6842%}
+#distance .gap-level:nth-of-type(2){--y:59.2105%;--w:49.1228%;--glow-width:83.5088%}
+#distance .gap-level:nth-of-type(3){--y:73.9474%;--w:58.9474%;--glow-width:93.3333%}
 #distance .gap-glow{width:var(--glow-width)}
 @media(prefers-reduced-motion:reduce){.small #compact-max,#distance img{transition:none}}
 .drive-buttons,.speed-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.drive-tools{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center}
+.personality-tip{margin:0;flex:1 1 240px;max-width:38ch;color:#cad9e2;font-size:14px}
+.personality-tip strong{color:#f3f7fa}
 .drive-buttons{margin-bottom:10px}.speed-controls label{display:flex;align-items:center;gap:6px;margin:0 0 0 4px;cursor:pointer}
 button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px}
 .drive-readouts{color:#d9e7ef;font-variant-numeric:tabular-nums;margin-bottom:6px}
-#drive-demo .info{font-size:14px}.demo-switch{margin:16px 0 0}</style><main><header><a class="tag" style="color:inherit" href="../../usage/operation/#border-colors">← Border colors</a><div class="switch" aria-label="Display layout"><button id="big" aria-pressed="true">Big UI</button><button id="small" aria-pressed="false">Small UI</button></div></header>
-<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-off.webp" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum" hidden><small>MAX</small><b id="hud-max">55</b></div><div id="compact-max"></div></div><canvas class="edge"></canvas></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><button id="distance" type="button" aria-label="Following distance: medium. Tap to change." title="Change following distance" hidden><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></button></div>
-<div class="switch demo-switch" aria-label="Guide mode"><button id="examples-tab" aria-pressed="true">Border examples</button><button id="drive-tab" aria-pressed="false">Drive controls</button></div>
+#drive-demo .info,#road-scenarios .info{font-size:14px}
+.scenario-controls{display:flex;gap:16px 30px;align-items:start;justify-content:space-between;flex-wrap:wrap}
+.scenario-buttons{display:grid;gap:6px;flex:0 1 255px}
+.scenario-buttons button{text-align:left}
+.scenario-buttons button[aria-pressed=true]{background:#37546b}.demo-switch{margin:16px 0 0}</style><main><header><a class="tag" style="color:inherit" href="../../usage/operation/#border-colors">← Border colors</a><div class="switch" aria-label="Display layout"><button id="big" aria-pressed="true">Big UI</button><button id="small" aria-pressed="false">Small UI</button></div></header>
+<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-off.webp" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum"><small>MAX</small><b id="hud-max">—</b></div><div id="compact-max"></div><img id="torque" alt="" hidden></div><canvas class="edge"></canvas></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><button id="distance" type="button" aria-label="Driving personality: Standard. Tap to change." title="Change driving personality" hidden><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></button></div>
+<div class="switch demo-switch" aria-label="Guide mode"><button id="examples-tab" aria-pressed="true">Border examples</button><button id="drive-tab" aria-pressed="false">Drive controls</button><button id="scenarios-tab" aria-pressed="false">Road scenarios</button></div>
 <div id="examples"><div class="controls"><label for="scene">Border example</label><select id="scene"></select></div><section aria-live="polite"><h2 id="name"></h2><p class="info" id="meaning"></p></section><footer><button id="replay">↻ Replay</button><button id="finish" hidden></button></footer></div>
 <section id="drive-demo" class="controls" aria-labelledby="drive-state" hidden>
-  <div class="drive-buttons" role="group" aria-label="Simulated steering wheel controls">
-    <button id="engage">Engage</button><button id="lkas" aria-pressed="false">LKAS</button><button id="cancel">Cancel cruise</button><button id="disengage">Disengage</button>
+  <div class="drive-tools"><div><div class="drive-buttons" role="group" aria-label="Simulated steering wheel controls">
+    <button id="engage">Engage</button><button id="resume">Resume</button><button id="lkas" aria-pressed="false">LKAS</button><button id="cancel">Cancel cruise</button><button id="disengage">Disengage</button>
   </div>
   <div class="speed-controls" role="group" aria-label="Adjust cruise maximum">
     <button id="minus" aria-label="Lower maximum speed">−</button><button id="plus" aria-label="Raise maximum speed">+</button>
     <label><input id="five-mph" type="checkbox"> 5 mph increments</label>
     <label><input id="lead-detected" type="checkbox"> Lead detected</label>
+  </div></div>
+    <p class="personality-tip"><strong><output id="gap-readout" aria-live="polite">Standard</output> driving personality</strong><br>Tap the car-and-bars icon to change profiles. Profiles adjust following distance and how aggressively StarPilot drives.</p>
   </div>
   <h2 id="drive-state" aria-live="polite">Disengaged</h2>
-  <p class="drive-readouts">Current <strong id="current-readout">46</strong> mph · MAX <strong id="max-readout">—</strong> · VISION <strong>45 +4 mph</strong><strong id="boost-readout" hidden> · Boost active</strong> · Gap <strong id="gap-readout">Medium</strong></p>
-  <p class="info">With LKAS on, Always On Lateral keeps steering after Cancel or Disengage. Press LKAS again to turn it off. Tap the car-and-bars icon to change the following gap. Check Lead detected to see how the car icon responds with cruise on and off.</p>
-  <p class="info">VISION 45 +4 caps this example at 49 mph. Raise MAX to 62 mph to try simulated Boost and reach MAX. On Small UI, MAX fades after a few seconds.</p>
-</section></main><script src="viewer.js?v=10"></script></html>
+  <p class="drive-readouts">Current <strong id="current-readout">46</strong> mph · MAX <strong id="max-readout">—</strong> · VISION <strong>45 +4 mph</strong><strong id="boost-readout" hidden> · Boost active</strong></p>
+  <p class="info">With LKAS on, Always On Lateral keeps steering after Cancel or Disengage. Press LKAS again to turn it off. Resume reuses the saved MAX. Check Lead detected to see how the car icon responds with cruise on and off.</p>
+  <p class="info">In this demo, VISION is display-only. Cruise gradually matches MAX. Raise MAX while engaged to see the Boost animation. Big UI keeps the saved MAX visible after canceling. On Small UI, MAX fades after a few seconds and reappears when you resume.</p>
+</section>
+<section id="road-scenarios" class="controls scenario-controls" aria-labelledby="scenario-name" hidden>
+  <div>
+    <h2 id="scenario-name" aria-live="polite">Clear road</h2>
+    <p class="drive-readouts">Current <strong id="scenario-speed">55</strong> mph · MAX <strong>55 mph</strong> · Target <strong id="scenario-target">55 mph</strong></p>
+    <p class="info" id="scenario-info">The car cruises at the selected MAX.</p>
+  </div>
+  <div class="scenario-buttons" role="group" aria-label="Simulated road scenario">
+    <button data-scenario="clear" aria-pressed="true">Clear road</button>
+    <button data-scenario="lead" aria-pressed="false">Slower lead detected</button>
+    <button data-scenario="stoplight" aria-pressed="false">Approaching stoplight</button>
+    <button data-scenario="curve" aria-pressed="false">Sharp curve</button>
+  </div>
+</section></main><script src="viewer.js?v=15"></script></html>
