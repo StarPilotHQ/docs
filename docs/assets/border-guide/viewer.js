@@ -33,6 +33,7 @@ for (const [index, [label]] of scenes.entries()) {
   group.append(new Option(label, label));
 }
 const edge = $('.edge'), ctx = edge.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const torque = $('#torque');
 const smooth = value => { const x = Math.max(0,Math.min(1,value)); return x*x*(3-2*x); };
 const mix = (a,b,t) => a.map((v,i) => v+(b[i]-v)*t);
 function tone(id,fraction) {
@@ -43,9 +44,8 @@ let geometry = [], width, height, stroke, frame, start, released, compact=false;
 let driving = false, steering = false, cruise = false, maxSpeed = 55;
 let driveFrom = 'off', driveTo = 'off', speedFrom = 46, speedTo = 46, speedStart = 0, maxUntil = 0;
 const driveLabels = {off:'Disengaged',aol:'Always On Lateral',engaged:'Engaged',long:'Speed control only'};
-const BOOST_MAX = 62;
 let speedDuration = 850, boostStart = 0, boostUntil = 0, followingGap = 1;
-const gapLabels = ['Near','Medium','Far'];
+const gapLabels = ['Aggressive','Standard','Relaxed'];
 const distance = $('#distance'), distanceBars = [...distance.querySelectorAll('.gap-bar')];
 const gapGlows = [...distance.querySelectorAll('.gap-glow')], lead = $('#lead-detected');
 let gapFlash;
@@ -58,7 +58,7 @@ lead.onchange = showLead;
 
 function showGap() {
   const label = gapLabels[followingGap];
-  distance.setAttribute('aria-label','Following distance: '+label.toLowerCase()+'. Tap to change.');
+  distance.setAttribute('aria-label','Driving personality: '+label+'. Tap to change.');
   $('#gap-readout').textContent = label;
   distanceBars.forEach((bar,index) => bar.classList.toggle('selected',index<=followingGap));
 }
@@ -82,13 +82,15 @@ function updateDrive(raisingMax = false) {
   if (next !== driveTo) {
     driveFrom = driveTo; driveTo = next; start = now;
   }
-  const boostExample = maxSpeed >= BOOST_MAX;
-  const target = !cruise ? 46 : boostExample ? maxSpeed : Math.min(maxSpeed,49);
+  const target = cruise ? maxSpeed : 46;
   if (next !== 'engaged') boostUntil = 0;
   if (target !== speedTo) {
     speedFrom = shownSpeed(now);
-    const boosting = (raisingMax || boostExample) && next === 'engaged' && target > speedFrom;
-    speedTo = target; speedStart = now; speedDuration = boosting ? 2200 : 850;
+    const speedingUp = target > speedFrom;
+    const boosting = raisingMax && next === 'engaged' && speedingUp;
+    speedTo = target; speedStart = now;
+    // Keep larger changes from jumping to the new speed as quickly as small adjustments.
+    speedDuration = Math.max(600,Math.abs(target-speedFrom)*(speedingUp ? 650 : 500));
     if (boosting) {
       if (now >= boostUntil) boostStart = now;
       boostUntil = boostStart+1000*Math.ceil((now+speedDuration-boostStart)/1000);
@@ -208,8 +210,13 @@ function draw(){
   if (signal) still='signal';
   if (blind) still='blind';
   if (alert) still='alert';
-  const srcPath='frames/'+(compact?'small':'big')+'-'+(driving?'drive-':'')+still+'.webp?v='+(driving?9:4);
+  const srcPath='frames/'+(compact?'small':'big')+'-'+(driving?'drive-':'')+still+'.webp?v='+(driving?11:4);
   if (driving) {
+    torque.hidden = !steering;
+    if (steering) {
+      const path = 'frames/'+(compact?'small':'big')+'-torque.'+(reduce.matches?'png':'webp');
+      if (torque.getAttribute('src') !== path) torque.src = path;
+    }
     const current = Math.round(shownSpeed(now));
     $('#hud-speed').textContent = current;
     $('#current-readout').textContent = current;
