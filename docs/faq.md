@@ -100,6 +100,7 @@ Park safely and turn the vehicle off before following the restart guidance for y
 as this weird sequence is the whole reason this FAQ exists. 
 This issue really only affects GM cars.-->
 GM vehicles have a particular clearing sequence:
+
 1. Turn the car off.
 2. Open the driver's door.
 3. Close the driver's door.
