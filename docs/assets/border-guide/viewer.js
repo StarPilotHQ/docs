@@ -234,13 +234,20 @@ function draw(){
   if (alert) still='alert';
   const slowdown = driving && driveTo==='orange';
   const shareDriveFrame = driving || ['off','aol','engaged','long','boost'].includes(still);
-  const frameName = !compact && slowdown ? 'scenario-'+(steering?'':'long-')+scenario :
+  const frameName = slowdown ? 'scenario-'+(steering?'':'long-')+scenario :
     (shareDriveFrame?'drive-':'')+still;
-  const srcPath = 'frames/'+(compact?'small':'big')+'-'+frameName+'.webp?v='+(shareDriveFrame?12:7);
-  const railPath = compact && driving && (scenario==='stoplight' || scenario==='curve') ?
-    'frames/small-scenario-'+scenario+'.webp?v=12' : srcPath;
+  // Small UI keeps the road and the floating status icons on separate layers.
+  const road = alert ? 'alert' : 'drive-'+(['off','aol','long'].includes(still) ? still : 'engaged');
+  const srcPath = compact ? 'frames/small-'+road+'.webp?v=20' :
+    'frames/big-'+frameName+'.webp?v='+(shareDriveFrame?12:7);
   const showSlowerLead = driving ? scenario==='lead' : label==='Model Wants to Slow';
-  $('#lead-cue').hidden = alert || !showSlowerLead;
+  if (compact && !alert) {
+    const cue = showSlowerLead ? 'lead' : driving && scenario==='stoplight' ? 'stop' :
+      still==='curve' || (driving && scenario==='curve') ? 'curve' : still==='boost' ? 'boost' : 'gibbous';
+    const railPath = 'frames/small-cue-'+cue+'.webp';
+    $('.rail').classList.toggle('lead',showSlowerLead);
+    if ($('#rail').getAttribute('src')!==railPath) $('#rail').src=railPath;
+  }
   const confidence = $('#confidence');
   confidence.hidden = alert;
   confidence.dataset.color = driving ? scenarios[scenario].color : showSlowerLead || exampleCurve ? 'amber' : 'green';
@@ -271,7 +278,6 @@ function draw(){
     $('#compact-max').classList.toggle('visible',revealMax);
   }
   if ($('#hud').getAttribute('src')!==srcPath) $('#hud').src=srcPath;
-  if (compact && $('#rail').getAttribute('src')!==railPath) $('#rail').src=railPath;
   $('.screen').classList.toggle('critical',alert);
   edge.style.visibility=alert?'hidden':'visible';
   const pending=curve && released!==null && !returning;
