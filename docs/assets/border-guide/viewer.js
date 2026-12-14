@@ -73,9 +73,46 @@ function showGap() {
   distanceBars.forEach((bar,index) => bar.classList.toggle('selected',index<=followingGap));
 }
 
-distance.onclick = () => {
+// Keep this independent of the border canvas. No extra draws while waiting to tuck.
+const railGroup = $('.rail-group'), pair = $('.compact-pair');
+let railX=64, pairX=64, railOpen=false, held=false, lastEvent='', closeTimer, slideFrame;
+function slide(show, immediate=false) {
+  if (show===railOpen && !immediate) return;
+  cancelAnimationFrame(slideFrame);
+  railOpen=show;
+  const startX=railX, startPair=pairX, began=performance.now();
+  function paint(now) {
+    const ms=immediate || reduce.matches ? 500 : now-began, ease=smooth(ms/250);
+    pairX=startPair+((show?0:64)-startPair)*ease;
+    railX=!show ? startX+(64-startX)*ease : startX<64 ? startX*(1-ease) :
+      ms<=250 ? 64-70*ease : -6*(1-smooth((ms-250)/180));
+    railGroup.style.transform='translateX('+100*railX/536+'%)';
+    pair.style.transform='translateX('+100*(22+pairX*.875)/536+'%)';
+    railGroup.inert=railX>=54;
+    if(ms<(show?430:250)) slideFrame=requestAnimationFrame(paint);
+  }
+  paint(began);
+}
+function updateRail(event, hold, alert) {
+  if (alert) {
+    clearTimeout(closeTimer);
+    slide(false,true);
+    lastEvent=''; held=false;
+    return;
+  }
+  if (event===lastEvent && hold===held) return;
+  const wake=lastEvent || hold || (driving && cruise) || (!driving && !settledExample && select.selectedIndex!==0);
+  lastEvent=event; held=hold;
+  if (!wake) return;
+  clearTimeout(closeTimer);
+  slide(true);
+  if (!hold) closeTimer=setTimeout(()=>slide(false),5000);
+}
+
+$('#gap-control').onclick = distance.onclick = () => {
   followingGap = (followingGap+1)%gapLabels.length;
   showGap();
+  if (compact) draw();
   gapFlash?.cancel();
   if (!reduce.matches) {
     gapFlash = gapGlows[followingGap].animate([
@@ -136,6 +173,7 @@ function changeMax(direction) {
 function guideMode(mode) {
   const fromDrive = driving;
   driving = mode === 'drive';
+  if (driving !== fromDrive) lastEvent='';
   $('#drive-tab').setAttribute('aria-pressed',driving);
   $('#examples-tab').setAttribute('aria-pressed',!driving);
   $('#examples').hidden = driving;
@@ -238,7 +276,7 @@ function draw(){
     (shareDriveFrame?'drive-':'')+still;
   // Small UI keeps the road and the floating status icons on separate layers.
   const road = alert ? 'alert' : 'drive-'+(['off','aol','long'].includes(still) ? still : 'engaged');
-  const srcPath = compact ? 'frames/small-'+road+'.webp?v=20' :
+  const srcPath = compact ? 'frames/small-'+road+'.webp?v=22' :
     'frames/big-'+frameName+'.webp?v='+(shareDriveFrame?12:7);
   const showSlowerLead = driving ? scenario==='lead' : label==='Model Wants to Slow';
   if (compact && !alert) {
@@ -247,6 +285,11 @@ function draw(){
     const railPath = 'frames/small-cue-'+cue+'.webp';
     $('.rail').classList.toggle('lead',showSlowerLead);
     if ($('#rail').getAttribute('src')!==railPath) $('#rail').src=railPath;
+  }
+  if (compact) {
+    const event=driving ? [driveTo,cruise?maxSpeed:'',followingGap].join('/') : label+'/'+start;
+    const hold=driving ? scenario!=='clear' || driveBoost : showSlowerLead || exampleBoost || (exampleCurve && released===null);
+    updateRail(event,hold,alert);
   }
   const confidence = $('#confidence');
   confidence.hidden = alert;
@@ -297,11 +340,18 @@ function restart(settled = false){
 $('#finish').onclick=()=>{ released=(performance.now()-start)/1000;$('#finish').disabled=true;draw(); };
 $('#replay').onclick=select.onchange=restart;
 function layout(isSmall){
+  if (compact!==isSmall) {
+    clearTimeout(closeTimer); cancelAnimationFrame(slideFrame);
+    lastEvent=''; held=false;
+    if(isSmall) slide(false,true);
+    else { railGroup.style.transform=''; railGroup.inert=false; }
+  }
+  document.body.classList.toggle('small-mode',isSmall);
   compact=isSmall;$('.screen').classList.toggle('small',compact);
   $('#small').setAttribute('aria-pressed',compact);$('#big').setAttribute('aria-pressed',!compact);size();
 }
 $('#big').onclick=()=>layout(false);$('#small').onclick=()=>layout(true);
-reduce.addEventListener('change',draw);
+reduce.addEventListener('change',()=>{ if(compact) slide(railOpen,true); draw(); });
 guideMode('examples');
 const query = new URLSearchParams(location.search);
 if (query.get('layout') === 'small') layout(true);
