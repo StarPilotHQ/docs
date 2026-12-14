@@ -58,7 +58,9 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
 .small .compact-pair,.small .capsule{display:block;position:absolute;inset:0;pointer-events:none}
 .small .compact-pair{transform:translateX(14.55224%)}
 .small .compact-pair .sign{position:absolute;top:0;left:56.34328%;width:28.35821%;height:auto}
-.small .compact-pair .gpu{position:absolute;right:18.28358%;top:83.75%;transform:translateY(-50%);width:7.61194%;height:auto}
+.small .compact-pair .gpu{position:absolute;right:18.28358%;top:83.75%;transform:translateY(-50%);width:11.19403%;height:auto;opacity:0;transition:opacity 460ms cubic-bezier(.21,.94,.38,1)}
+.small .compact-pair .gpu.visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.small .compact-pair .gpu{transition:none}}
 .small .capsule{left:88.43284%;top:6.25%;width:8.58209%;height:87.5%;border-radius:46% / 10.08%;background:rgba(6,10,18,.73)}
 .capsule::before,.capsule::after{content:"";position:absolute;left:21.74%;width:56.52%;height:.4762%;background:#f4f8ff49}
 .capsule::before{top:31.905%}.capsule::after{top:65.714%}
@@ -102,4 +104,4 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
   <p class="info">With LKAS on, Always On Lateral keeps steering after Cancel or Disengage. Press LKAS again to turn it off. Resume reuses the saved MAX. Check Lead detected to see how the car icon responds with cruise on and off.</p>
   <p class="info">In this demo, VISION is display-only. On a clear road, cruise gradually matches MAX. Raise MAX while engaged to see the Boost animation. Big UI keeps the saved MAX visible after canceling. On Small UI, MAX fades after a few seconds and reappears when you resume.</p>
 </section>
-</main><script src="viewer.js?v=22"></script></html>
+</main><script src="viewer.js?v=23"></script></html>
