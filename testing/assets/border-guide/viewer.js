@@ -65,6 +65,8 @@ const gapGlows = [...distance.querySelectorAll('.gap-glow')], lead = $('#lead-de
 let gapFlash;
 
 lead.onchange = draw;
+const gpuConnected = $('#gpu-connected');
+gpuConnected.onchange = draw;
 
 function showGap() {
   const label = gapLabels[followingGap];
@@ -322,7 +324,7 @@ function draw(){
     $('#compact-max').classList.toggle('visible',revealMax);
   }
   const showGpu = driving || settledExample ? cruise && now<gpuUntil : src==='aol' && dst==='engaged' && t<2.5;
-  $('.compact-pair .gpu').classList.toggle('visible',compact && !alert && showGpu);
+  $('.compact-pair .gpu').classList.toggle('visible',compact && gpuConnected.checked && !alert && showGpu);
   if ($('#hud').getAttribute('src')!==srcPath) $('#hud').src=srcPath;
   $('.screen').classList.toggle('critical',alert);
   edge.style.visibility=alert?'hidden':'visible';
