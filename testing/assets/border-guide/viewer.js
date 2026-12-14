@@ -279,7 +279,7 @@ function draw(){
     (shareDriveFrame?'drive-':'')+still;
   // Small UI keeps the road and the floating status icons on separate layers.
   const road = alert ? 'alert' : 'drive-'+(['off','aol','long'].includes(still) ? still : 'engaged');
-  const srcPath = compact ? 'frames/small-'+road+'.webp?v=22' :
+  const srcPath = compact ? 'frames/small-'+road+'.webp?v=25' :
     'frames/big-'+frameName+'.webp?v='+(shareDriveFrame?12:7);
   const showSlowerLead = driving ? scenario==='lead' : label==='Model Wants to Slow';
   if (compact && !alert) {
