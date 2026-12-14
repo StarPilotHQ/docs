@@ -42,7 +42,7 @@ function tone(id,fraction) {
 }
 let geometry = [], width, height, stroke, frame, start, released, compact=false;
 let driving = false, steering = false, cruise = false, maxSpeed = 55, maxSaved = false;
-let driveFrom = 'off', driveTo = 'off', speedFrom = 46, speedTo = 46, speedStart = 0, maxUntil = 0;
+let driveFrom = 'off', driveTo = 'off', speedFrom = 46, speedTo = 46, speedStart = 0, maxUntil = 0, gpuUntil = 0;
 const driveLabels = {off:'Disengaged',aol:'Always On Lateral',engaged:'Engaged',long:'Speed control only',orange:'Model Wants to Slow'};
 const scenarios = {
   clear: {limit:Infinity,color:'green'},
@@ -190,6 +190,7 @@ function guideMode(mode) {
 $('#drive-tab').onclick = () => guideMode('drive');
 $('#examples-tab').onclick = () => guideMode('examples');
 $('#engage').onclick = $('#resume').onclick = () => {
+  if (!cruise) gpuUntil = performance.now()+2500;
   steering = cruise = maxSaved = true;
   maxUntil = performance.now()+2500;
   updateDrive();
@@ -320,6 +321,8 @@ function draw(){
     const revealMax = driving || settledExample ? cruise && now<maxUntil : exampleCruise && t<2.5;
     $('#compact-max').classList.toggle('visible',revealMax);
   }
+  const showGpu = driving || settledExample ? cruise && now<gpuUntil : src==='aol' && dst==='engaged' && t<2.5;
+  $('.compact-pair .gpu').classList.toggle('visible',compact && !alert && showGpu);
   if ($('#hud').getAttribute('src')!==srcPath) $('#hud').src=srcPath;
   $('.screen').classList.toggle('critical',alert);
   edge.style.visibility=alert?'hidden':'visible';
