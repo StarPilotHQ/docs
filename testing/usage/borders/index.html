@@ -54,8 +54,24 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
 .small #confidence[data-color=red]{background:linear-gradient(#ff0015,#ff0059)}
 
 
-.scenario-buttons button[aria-pressed=true]{background:#37546b}.demo-switch{margin:16px 0 0}</style><main><header><a class="tag" style="color:inherit" href="../../usage/operation/#border-colors">← Border colors</a><div class="switch" aria-label="Display layout"><button id="big" aria-pressed="true">Big UI</button><button id="small" aria-pressed="false">Small UI · Testing</button></div></header>
-<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-drive-off.webp?v=12" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum"><small>MAX</small><b id="hud-max">—</b></div><div id="compact-max"></div><img id="torque" alt="" hidden></div><canvas class="edge"></canvas></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><div id="confidence" aria-hidden="true"></div><button id="distance" type="button" aria-label="Driving personality: Standard. Tap to change." title="Change driving personality" hidden><span class="distance-art"><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></span></button></div>
+.scenario-buttons button[aria-pressed=true]{background:#37546b}.demo-switch{margin:16px 0 0}.compact-pair,.capsule,#gap-control{display:none}
+.small .compact-pair,.small .capsule{display:block;position:absolute;inset:0;pointer-events:none}
+.small .compact-pair{transform:translateX(14.55224%)}
+.small .compact-pair .sign{position:absolute;top:0;left:56.34328%;width:28.35821%;height:auto}
+.small .compact-pair .gpu{position:absolute;right:18.28358%;top:83.75%;transform:translateY(-50%);width:7.61194%;height:auto}
+.small .capsule{left:88.43284%;top:6.25%;width:8.58209%;height:87.5%;border-radius:46% / 10.08%;background:rgba(6,10,18,.73)}
+.capsule::before,.capsule::after{content:"";position:absolute;left:21.74%;width:56.52%;height:.4762%;background:#f4f8ff49}
+.capsule::before{top:31.905%}.capsule::after{top:65.714%}
+.small .rail-group{position:absolute;inset:0;transform:translateX(11.9403%);pointer-events:none}
+.small .rail-group #distance{left:87.12687%;top:62.91667%;pointer-events:auto}
+.small .rail-group .distance-art{transform:scale(.89)}
+.small .rail-group #distance::before{inset:0}
+.small{overflow:hidden;border-radius:var(--round)}
+.small.critical{border-radius:0}
+.small.critical .compact-pair,.small.critical .rail-group{display:none}
+.small-mode #gap-control{display:inline-block}
+</style><main><header><a class="tag" style="color:inherit" href="../../usage/operation/#border-colors">← Border colors</a><div class="switch" aria-label="Display layout"><button id="big" aria-pressed="true">Big UI</button><button id="small" aria-pressed="false">Small UI · Testing</button></div></header>
+<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-drive-off.webp?v=12" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum"><small>MAX</small><b id="hud-max">—</b></div><div id="compact-max"></div><img id="torque" alt="" hidden></div><div class="compact-pair" aria-hidden="true"><img class="sign" src="frames/small-sign.webp" alt=""><img class="gpu" src="frames/small-gpu.png" alt=""></div><canvas class="edge"></canvas></div><div class="rail-group"><div class="capsule"></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><div id="confidence" aria-hidden="true"></div><button id="distance" type="button" aria-label="Driving personality: Standard. Tap to change." title="Change driving personality" hidden><span class="distance-art"><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></span></button></div></div>
 <div class="switch demo-switch" aria-label="Guide mode"><button id="examples-tab" aria-pressed="true">Border examples</button><button id="drive-tab" aria-pressed="false">Live Demo</button></div>
 <div id="examples"><div class="controls"><label for="scene">Border example</label><select id="scene"></select></div><section aria-live="polite"><h2 id="name"></h2><p class="info" id="meaning"></p></section><footer><button id="replay">↻ Replay</button><button id="finish" hidden></button></footer></div>
 <section id="drive-demo" class="controls" aria-labelledby="drive-state" hidden>
@@ -65,6 +81,7 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
   <div class="speed-controls" role="group" aria-label="Adjust cruise maximum">
     <button id="minus" aria-label="Lower maximum speed">−</button><button id="plus" aria-label="Raise maximum speed">+</button>
     <label><input id="five-mph" type="checkbox" checked> 5 mph increments</label>
+    <button id="gap-control">Change personality</button>
     <label><input id="lead-detected" type="checkbox"> Lead detected</label>
   </div>
     <p class="personality-tip"><strong><output id="gap-readout" aria-live="polite">Standard</output> driving personality</strong><br>Tap the car-and-bars icon to change profiles. Profiles adjust following distance and how aggressively StarPilot drives.</p>
@@ -85,4 +102,4 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
   <p class="info">With LKAS on, Always On Lateral keeps steering after Cancel or Disengage. Press LKAS again to turn it off. Resume reuses the saved MAX. Check Lead detected to see how the car icon responds with cruise on and off.</p>
   <p class="info">In this demo, VISION is display-only. On a clear road, cruise gradually matches MAX. Raise MAX while engaged to see the Boost animation. Big UI keeps the saved MAX visible after canceling. On Small UI, MAX fades after a few seconds and reappears when you resume.</p>
 </section>
-</main><script src="viewer.js?v=20"></script></html>
+</main><script src="viewer.js?v=22"></script></html>
