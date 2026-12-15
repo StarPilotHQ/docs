@@ -86,8 +86,8 @@ engagement speed. Factory cruise uses the car's own minimum speed.
 
 ### Driving Mode and Automatic conditions
 
-**Driving Mode** offers **Automatic**, **Chill** and **Experimental**. Automatic switches
-between Chill and Experimental using your saved conditions.
+**Driving Mode** offers **Automatic**, **Chill** and **End to End**. Automatic switches
+between Chill and End to End using your saved conditions.
 
 Open **Automatic conditions** to configure conditions involving speed, curves, lead vehicles,
 turn signals and stop lights. **Model stop time** currently defaults to **7.7 seconds**. Start
@@ -117,11 +117,10 @@ widget or **Cycle Driving Personality** in Quick Select.
 For optional Bluetooth or USB controller setup, see the
 [Bluetooth guide](../exclusive/bluetooth-controls.md).
 
-#### Experimental acceleration
+#### End to End acceleration
 
-**Experimental Speed Nudge** is on by default. It gently recovers toward set speed when
-Experimental mode hesitates on a clear road. Leads, stops, curve limits and driver
-overrides retain priority.
+**Standard** and **Aggressive** get the model acceleration boost automatically. To opt into
+a speed nudge with **Relaxed**, enable **Speed Nudge in Relaxed**.
 
 ### Extra stopped-lead distance
 

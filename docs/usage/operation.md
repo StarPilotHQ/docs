@@ -20,15 +20,15 @@ You must stay attentive and ready to steer or brake. Driver monitoring helps che
 1. Pay attention at all times. You are responsible for your vehicle’s operation.
 1. You can steer, accelerate, brake, or disengage openpilot at any time.
 1. Use your vehicle’s engagement controls; steering and speed can engage separately.
-1. Button and pedal behavior depends on the vehicle and AOL settings. Manual steering or accelerator input may override assistance without disengaging it.
+1. Button and pedal behavior depends on the vehicle and Always On Lateral settings. Manual steering or accelerator input may override assistance without disengaging it.
 1. To adjust openpilot max speed, use the CC +/- buttons. Depending on the car, your dash may not reflect the max speed, so instead use the openpilot UI’s max speed shown.
 
 ## Always On Lateral
 
-With Always On Lateral (AOL), steering assistance can remain active when cruise speed control
-is disengaged. AOL can be armed (ready to assist), active or paused. Pedal and Cancel/OFF behavior
+With Always On Lateral, steering assistance can remain active when cruise speed control
+is disengaged. Always On Lateral can be armed (ready to assist), active or paused. Pedal and Cancel/OFF behavior
 depends on the vehicle and settings. You can still override steering manually. Use the controls
-for your vehicle to enable or disable AOL.
+for your vehicle to enable or disable Always On Lateral.
 
 To permanently disable, [see settings](./settings.md#always-on-lateral).
 
@@ -72,11 +72,19 @@ Lane-change assistance depends on the minimum-speed setting and vehicle capabili
 Mode and override colors can take precedence over the steering/speed colors. Alerts and
 optional turn-signal or blindspot edge indicators can also change the displayed border.
 
+When [End to End (E2E)](#end-to-end) is the primary planner, the display shows the reason
+for slowing alongside the orange border.
+
 ### Max Speed
 
-Your cruise SET speed is shown in the driving UI; its position depends on the layout. SET is
-the driver’s cruise ceiling. Speed-limit control, curve-speed control or the active planner
-can request a lower speed.
+**MAX** is the cruise ceiling you adjust with the cruise +/− buttons. On Small UI, MAX is
+normally shown briefly after engaging cruise or changing the value. Depending on the
+vehicle, the dashboard’s SET value can differ from what StarPilot shows.
+
+**VISION** means the camera read the posted limit. The small number below it is the
+configured offset. With speed-limit control active, an accepted 45 mph limit plus a
+4 mph offset can cap the target at 49 mph even with MAX at 55 mph. A lead vehicle,
+a curve or the planner can also request a lower speed.
 
 ## Speed Limit Controller 
 
@@ -153,21 +161,25 @@ hold the vehicle with the brake. This option applies on the next drive.
 
 <span id="experimental-mode"></span>
 
-## Experimental Mode
+## End to End
 
-**Driving Mode** offers **Automatic**, **Chill** and **Experimental**.
+**Driving Mode** offers **Automatic**, **Chill** and **End to End**.
 
-**Experimental** lets the driving model influence acceleration and braking on supported
-configurations. The active planner and vehicle limits still apply.
+**End to End** (**E2E** on compact displays) lets the driving model influence
+acceleration and braking on supported configurations. The active planner and vehicle limits
+still apply.
 
 Behavior varies with the driving model and conditions. It may brake or accelerate
 unexpectedly; stay attentive and ready to take control.
+
+See [End to End acceleration](./settings.md#end-to-end-acceleration) for how the driving
+personalities use the model acceleration boost.
 
 <span id="conditional-experimental-mode"></span>
 
 ## Automatic Driving Mode
 
-**Automatic** switches between **Chill** and **Experimental** using your saved conditions.
+**Automatic** switches between **Chill** and **End to End** using your saved conditions.
 Configure these under **Automatic conditions**.
 
 <span id="cem-widgets-and-meaning"></span>
