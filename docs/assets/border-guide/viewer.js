@@ -78,6 +78,16 @@ function showGap() {
 // Keep this independent of the border canvas. No extra draws while waiting to tuck.
 const railGroup = $('.rail-group'), pair = $('.compact-pair');
 let railX=64, pairX=64, railOpen=false, held=false, lastEvent='', closeTimer, slideFrame;
+const dock = $('.dock'), cueArt = $('.cue'), dividers = document.querySelectorAll('.horizon .divider');
+function paintHorizon(x) {
+  const p=1-x/64, w=p<=1?p:1+(p-1)*.45;
+  dock.style.height=(168+310*w)/10.8+'%';
+  dock.style.opacity=Math.min(1,w*3);
+  [cueArt,$('#confidence')].forEach((el,i)=>{
+    el.style.top=(920-155*Math.min(i+1,2*w)-(i?40:50))/10.8+'%';
+    el.style.opacity=dividers[i].style.opacity=smooth((2*w-i-.68)/.32);
+  });
+}
 function slide(show, immediate=false) {
   if (show===railOpen && !immediate) return;
   cancelAnimationFrame(slideFrame);
@@ -88,6 +98,12 @@ function slide(show, immediate=false) {
     pairX=startPair+((show?0:64)-startPair)*ease;
     railX=!show ? startX+(64-startX)*ease : startX<64 ? startX*(1-ease) :
       ms<=250 ? 64-70*ease : -6*(1-smooth((ms-250)/180));
+    if (!compact) {
+      if(show && startX===64) railX=ms<=340?64-70*smooth(ms/340):-6*(1-smooth((ms-340)/140));
+      paintHorizon(railX);
+      if(ms<(show?480:250)) slideFrame=requestAnimationFrame(paint);
+      return;
+    }
     railGroup.style.transform='translateX('+100*railX/536+'%)';
     pair.style.transform='translateX('+100*(22+pairX*.875)/536+'%)';
     railGroup.inert=railX>=54;
@@ -114,7 +130,7 @@ function updateRail(event, hold, alert) {
 $('#gap-control').onclick = distance.onclick = () => {
   followingGap = (followingGap+1)%gapLabels.length;
   showGap();
-  if (compact) draw();
+  draw();
   gapFlash?.cancel();
   if (!reduce.matches) {
     gapFlash = gapGlows[followingGap].animate([
@@ -280,16 +296,19 @@ function draw(){
   // Small UI keeps the road and the floating status icons on separate layers.
   const road = alert ? 'alert' : 'drive-'+(['off','aol','long'].includes(still) ? still : 'engaged');
   const srcPath = compact ? 'frames/small-'+road+'.webp?v=25' :
-    'frames/big-'+frameName+'.webp?v='+(shareDriveFrame?12:7);
+    'frames/big-'+frameName+'.webp?v=27';
   const showSlowerLead = driving ? scenario==='lead' : label==='Model Wants to Slow';
-  if (compact && !alert) {
+  if (!alert) {
     const cue = showSlowerLead ? 'lead' : driving && scenario==='stoplight' ? 'stop' :
       still==='curve' || (driving && scenario==='curve') ? 'curve' : still==='boost' ? 'boost' : 'gibbous';
-    const railPath = 'frames/small-cue-'+cue+'.webp';
-    $('.rail').classList.toggle('lead',showSlowerLead);
-    if ($('#rail').getAttribute('src')!==railPath) $('#rail').src=railPath;
+    if (!compact) cueArt.style.backgroundPositionX = 100*['lead','gibbous','curve','stop','boost'].indexOf(cue)/7+'%';
+    else {
+      const railPath = 'frames/small-cue-'+cue+'.webp';
+      $('.rail').classList.toggle('lead',showSlowerLead);
+      if ($('#rail').getAttribute('src')!==railPath) $('#rail').src=railPath;
+    }
   }
-  if (compact) {
+  {
     const event=driving ? [driveTo,cruise?maxSpeed:'',followingGap].join('/') : label+'/'+start;
     const hold=driving ? scenario!=='clear' || driveBoost : showSlowerLead || exampleBoost || (exampleCurve && released===null);
     updateRail(event,hold,alert);
@@ -297,6 +316,7 @@ function draw(){
   const confidence = $('#confidence');
   confidence.hidden = alert;
   confidence.dataset.color = driving ? scenarios[scenario].color : showSlowerLead || exampleCurve ? 'amber' : 'green';
+  if(!compact && ['off','override'].includes(still)) confidence.dataset.color=still==='off'?'idle':'override';
   const tracked = lead.checked || showSlowerLead;
   const exampleCruise = !['off','aol','alert'].includes(still);
   const cruiseVisible = driving ? cruise : exampleCruise;
@@ -348,15 +368,17 @@ function layout(isSmall){
   if (compact!==isSmall) {
     clearTimeout(closeTimer); cancelAnimationFrame(slideFrame);
     lastEvent=''; held=false;
+    compact=isSmall;
+    $('#confidence').removeAttribute('style');
     if(isSmall) slide(false,true);
-    else { railGroup.style.transform=''; railGroup.inert=false; }
+    else { railGroup.style.transform=''; railGroup.inert=false; slide(false,true); }
   }
   document.body.classList.toggle('small-mode',isSmall);
   compact=isSmall;$('.screen').classList.toggle('small',compact);
   $('#small').setAttribute('aria-pressed',compact);$('#big').setAttribute('aria-pressed',!compact);size();
 }
 $('#big').onclick=()=>layout(false);$('#small').onclick=()=>layout(true);
-reduce.addEventListener('change',()=>{ if(compact) slide(railOpen,true); draw(); });
+reduce.addEventListener('change',()=>{ slide(railOpen,true); draw(); });
 guideMode('examples');
 const query = new URLSearchParams(location.search);
 if (query.get('layout') === 'small') layout(true);
