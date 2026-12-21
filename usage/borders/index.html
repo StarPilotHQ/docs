@@ -17,6 +17,7 @@
 #distance{position:absolute;left:3.37963%;top:75.92593%;width:6.94444%;height:18.51852%;padding:0;border:0;background:none}
 .small #distance{left:88.806%;top:66.67%;width:11.194%;height:33.33%}
 .distance-art{display:contents}
+.screen:not(.small) .distance-art{position:absolute;display:block;inset:0;transform:scale(.82);pointer-events:none}
 .small .distance-art{position:absolute;display:block;inset:0;transform:translate(-15%,-11.25%) scale(.89);pointer-events:none}
 #distance::before{content:"";position:absolute;inset:-6px}
 #distance:disabled{opacity:1;cursor:default}
@@ -76,8 +77,22 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
 .demo-options .demo-switch{margin:0}
 .gpu-option{display:none}
 .small-mode .gpu-option{display:flex;align-items:center;gap:6px;margin:0;min-height:42px;cursor:pointer}
+
+.horizon{display:none}
+.screen:not(.small):not(.critical) .horizon{display:block;position:absolute;inset:0;pointer-events:none}
+.horizon>*{position:absolute}
+.horizon .monitor{width:5.33333%;aspect-ratio:1;left:13.81481%;top:79.85185%;background:center/contain url(person.png)}
+.monitor::before{content:"";position:absolute;inset:0;background:center/contain url(arc.png)}
+.horizon .dock{left:2.96296%;bottom:7.03704%;width:7.77778%;border-radius:100vw;background:#050a11dd;box-shadow:0 0 0 max(.5px,.07vw) #9fb8d066;opacity:0}
+.horizon .cue{left:4.53704%;width:4.62963%;aspect-ratio:1;background:center/800% 100% url(dock.svg);opacity:0}
+.horizon .divider{width:3.05556%;left:5.324%;height:max(1px,.18519%);background:#acbccb8a;opacity:0}
+.screen:not(.small):not(.critical) #confidence{display:block;left:5%;width:3.7037%;aspect-ratio:1;border-radius:50%;opacity:0;background:linear-gradient(#00ffcc,#00ff26)}
+.screen:not(.small) #confidence[data-color=amber]{background:linear-gradient(#ffc800,#ff7300)}
+.screen:not(.small) #confidence[data-color=red]{background:linear-gradient(#ff0015,#ff0059)}
+.screen:not(.small) #confidence[data-color=idle]{background:linear-gradient(#323232,#0d0d0d)}
+.screen:not(.small) #confidence[data-color=override]{background:linear-gradient(white,#525252)}
 </style><main><header><a class="tag" style="color:inherit" href="../../usage/operation/#border-colors">← Border colors</a><div class="switch" aria-label="Display layout"><button id="big" aria-pressed="true">Big UI</button><button id="small" aria-pressed="false">Small UI</button></div></header>
-<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-drive-off.webp?v=12" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum"><small>MAX</small><b id="hud-max">—</b></div><div id="compact-max"></div><img id="torque" alt="" hidden></div><div class="compact-pair" aria-hidden="true"><img class="sign" src="frames/small-sign.webp" alt=""><img class="gpu" src="frames/small-gpu.png" alt=""></div><canvas class="edge"></canvas></div><div class="rail-group"><div class="capsule"></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><div id="confidence" aria-hidden="true"></div><button id="distance" type="button" aria-label="Driving personality: Standard. Tap to change." title="Change driving personality" hidden><span class="distance-art"><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></span></button></div></div>
+<div class="screen"><div class="road" aria-hidden="true"><img id="hud" src="frames/big-drive-off.webp?v=27" alt=""><div class="drive-hud" hidden><div class="current"><b id="hud-speed">46</b><small>MPH</small></div><div class="maximum"><small>MAX</small><b id="hud-max">—</b></div><div id="compact-max"></div><img id="torque" alt="" hidden></div><div class="compact-pair" aria-hidden="true"><img class="sign" src="frames/small-sign.webp" alt=""><img class="gpu" src="frames/small-gpu.png" alt=""></div><canvas class="edge"></canvas></div><div class="horizon" aria-hidden="true"><div class="monitor"></div><div class="dock"></div><div class="divider" style="top:78.00926%"></div><div class="cue"></div><div class="divider" style="top:63.65741%"></div></div><div class="rail-group"><div class="capsule"></div><div class="rail" aria-hidden="true"><img id="rail" alt=""></div><div id="confidence" aria-hidden="true"></div><button id="distance" type="button" aria-label="Driving personality: Standard. Tap to change." title="Change driving personality" hidden><span class="distance-art"><img class="distance-car" src="distance/car.png" alt=""><img class="distance-car-green" src="distance/car_green.png" alt=""><span class="gap-level"><img class="gap-bar" src="distance/distance_1.png" alt=""><img class="gap-glow" src="distance/distance_1_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_2.png" alt=""><img class="gap-glow" src="distance/distance_2_green.png" alt=""></span><span class="gap-level"><img class="gap-bar" src="distance/distance_3.png" alt=""><img class="gap-glow" src="distance/distance_3_green.png" alt=""></span></span></button></div></div>
 <div class="demo-options"><div class="switch demo-switch" aria-label="Guide mode"><button id="examples-tab" aria-pressed="true">Border examples</button><button id="drive-tab" aria-pressed="false">Live Demo</button></div><label class="gpu-option"><input type="checkbox" id="gpu-connected" autocomplete="off"> Chestnut/Jetlink</label></div>
 <div id="examples"><div class="controls"><label for="scene">Border example</label><select id="scene"></select></div><section aria-live="polite"><h2 id="name"></h2><p class="info" id="meaning"></p></section><footer><button id="replay">↻ Replay</button><button id="finish" hidden></button></footer></div>
 <section id="drive-demo" class="controls" aria-labelledby="drive-state" hidden>
@@ -108,4 +123,4 @@ button:disabled{opacity:.45;cursor:default}.speed-controls button{min-width:44px
   <p class="info">With LKAS on, Always On Lateral keeps steering after Cancel or Disengage. Press LKAS again to turn it off. Resume reuses the saved MAX. Check Lead detected to see how the car icon responds with cruise on and off.</p>
   <p class="info">In this demo, VISION is display-only. On a clear road, cruise gradually matches MAX. Raise MAX while engaged to see the Boost animation. Big UI keeps the saved MAX visible after canceling. On Small UI, MAX fades after a few seconds and reappears when you resume.</p>
 </section>
-</main><script src="viewer.js?v=25"></script></html>
+</main><script src="viewer.js?v=27"></script></html>
