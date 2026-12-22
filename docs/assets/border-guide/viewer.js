@@ -316,7 +316,7 @@ function draw(){
   const confidence = $('#confidence');
   confidence.hidden = alert;
   confidence.dataset.color = driving ? scenarios[scenario].color : showSlowerLead || exampleCurve ? 'amber' : 'green';
-  if(!compact && ['off','override'].includes(still)) confidence.dataset.color=still==='off'?'idle':'override';
+  if(!driving && !compact && ['off','override'].includes(still)) confidence.dataset.color=still==='off'?'idle':'override';
   const tracked = lead.checked || showSlowerLead;
   const exampleCruise = !['off','aol','alert'].includes(still);
   const cruiseVisible = driving ? cruise : exampleCruise;
