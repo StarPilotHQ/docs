@@ -334,7 +334,7 @@ function draw(){
     const torqueVisible = current>0 && (driving ? steering : !['off','long'].includes(still));
     torque.hidden = !torqueVisible;
     if (torqueVisible) {
-      const path = 'frames/'+(compact?'small':'big')+'-torque.'+(reduce.matches?'png':'webp')+'?v=2';
+      const path = 'frames/'+(compact?'small':'big')+'-torque.'+(reduce.matches?'png':'webp')+'?v=3';
       if (torque.getAttribute('src') !== path) torque.src = path;
     }
     $('#hud-speed').textContent = current;
