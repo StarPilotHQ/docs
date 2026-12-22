@@ -228,6 +228,7 @@ $('#minus').onclick = () => changeMax(-1);
 $('#plus').onclick = () => changeMax(1);
 function size() {
   width = edge.clientWidth; height = edge.clientHeight;
+  if (!width || !height) { geometry = []; return; }
   const dpr = Math.min(devicePixelRatio,4);
   edge.width = Math.round(width*dpr); edge.height = Math.round(height*dpr);
   ctx.setTransform(dpr,0,0,dpr,0,0);
