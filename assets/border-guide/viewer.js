@@ -67,10 +67,19 @@ let gapFlash;
 lead.onchange = draw;
 const gpuConnected = $('#gpu-connected');
 gpuConnected.onchange = draw;
+const stock = $('#stock-acc');
+stock.onchange = () => {
+  document.body.classList.toggle('stock',stock.checked);
+  gapFlash?.cancel();
+  showGap();
+  draw();
+};
 
 function showGap() {
   const label = gapLabels[followingGap];
-  distance.setAttribute('aria-label','Driving personality: '+label+'. Tap to change.');
+  distance.disabled = !driving || stock.checked;
+  distance.title = stock.checked ? 'Stock ACC' : 'Change driving personality';
+  distance.setAttribute('aria-label',stock.checked ? 'Stock ACC' : 'Driving personality: '+label+'. Tap to change.');
   $('#gap-readout').textContent = label;
   distanceBars.forEach((bar,index) => bar.classList.toggle('selected',index<=followingGap));
 }
@@ -196,7 +205,7 @@ function guideMode(mode) {
   $('#examples-tab').setAttribute('aria-pressed',!driving);
   $('#examples').hidden = driving;
   $('#drive-demo').hidden = !driving;
-  distance.disabled = !driving;
+  showGap();
   if (driving) {
     driveFrom = driveTo; start = performance.now(); released = null; updateDrive();
   } else {
@@ -311,7 +320,7 @@ function draw(){
   {
     const event=driving ? [driveTo,cruise?maxSpeed:'',followingGap].join('/') : label+'/'+start;
     const hold=driving ? scenario!=='clear' || driveBoost : showSlowerLead || exampleBoost || (exampleCurve && released===null);
-    updateRail(event,hold,alert);
+    updateRail(event+'/'+stock.checked,hold,alert);
   }
   const confidence = $('#confidence');
   confidence.hidden = alert;
@@ -322,6 +331,7 @@ function draw(){
   const cruiseVisible = driving ? cruise : exampleCruise;
   $('.drive-hud').hidden = alert;
   distance.hidden = alert;
+  distance.classList.toggle('active',stock.checked && cruiseVisible);
   distance.classList.toggle('lead',tracked);
   distance.classList.toggle('tracking',tracked && cruiseVisible);
   if (!alert) {
