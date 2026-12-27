@@ -69,6 +69,10 @@ video or **Replay with UI** for the driving screen. Replay needs saved driving l
 road video for the segment. **Export segment** saves one replay clip. **Export route**
 combines replayable clips and skips missing ranges.
 
+## ZeroG
+
+Tap **ZeroG** in Galaxy to install individual themes, sounds and vehicle ports. [See how to make a module or recover with Safe Mode](./zerog.md).
+
 ## Tools {#features}
 
 ??? example "See this in Galaxy: the Tools menu"

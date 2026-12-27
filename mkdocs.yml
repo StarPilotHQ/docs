@@ -18,6 +18,7 @@ nav:
           - Border guide: usage/borders/index.html
           - Settings: usage/settings.md
           - Galaxy & Features: usage/galaxy.md
+          - ZeroG: usage/zerog.md
           - Companion Apps:
               - Overview: usage/companion-apps/index.md
               - iOS: usage/companion-apps/ios.md
