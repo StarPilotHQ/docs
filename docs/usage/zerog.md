@@ -7,9 +7,7 @@ description: Install a ZeroG module in Galaxy, try the Dodge Intrepid example, r
 
 If you asked me to make StarPilot play a sad trombone every time you engage, I'd probably tell you no.
 
-I went ahead and made it anyway. Open **Galaxy → ZeroG** and you'll find **Sad Trombone** in **Browse**. Install that one by itself. You don't have to put Crayon Catastrophe on your screen to get the sound.
-
-That's pretty much the idea behind ZeroG. If you want something in StarPilot that I'm never going to add, you can make it and share it with the three other people who want it.
+So now you can add it without me.
 
 ## Install a module
 
