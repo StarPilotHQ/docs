@@ -27,6 +27,16 @@ Tap **Add source**, pick GitHub or GitLab and enter their username and branch. F
 
 Tap **Find packages**, check the owner and add the source. Pick what you want from **Browse**. You can check a source you added for new versions under **Sources**, then open **Updates** to see what changed.
 
+### Share one package
+
+Open the package and tap **Share package**. Send the link or copy it. Whoever gets it can paste the whole thing into **Add source** in Galaxy. They get to look at the same version you did and decide if they want it. If the branch has moved and Galaxy can't find that copy, grab a new link.
+
+### Try a beta
+
+If a developer gives you `username/beta`, add it like any other source. Go back to **Browse** and turn on **Show betas**. If you already have the regular version installed, disable it before trying the beta from another branch. You can switch back the same way.
+
+**Experimental** is a separate warning. Check the release notes before you try it. You'll have to confirm you're okay with the risk even if you've installed something else from that same developer.
+
 ## Yes, the 2003 Dodge Intrepid
 
 I wanted an example you could actually install and find in the vehicle list. It registers a vehicle and loads its own interface. **It's Dashcam Mode only.** It won't detect an Intrepid, steer it or run cruise control.
@@ -58,6 +68,8 @@ Fork [my ZeroG repo](https://github.com/firestar5683/ZeroG). Pick the example cl
 For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder and change the ID in `module.json` to match. Run `python3 catalog.py` from the top of the repo. Commit the files **and** the `zerog.json` it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.
 
 [Here's the walkthrough with the file formats and examples](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md). If you're working on a car, look at [the four files in the Intrepid port](https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car). Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.
+
+Want to let people try an update without replacing the one everybody else uses? Leave the working copy on `main` and put the test copy on `beta`. You can also mark an individual module with `"channel": "beta"`. Use `"experimental": true` if you need the extra warning on either channel. Put what might break in `notes`.
 
 A source package can track compatibility. Running a native port takes a separate review. If you want yours to show up for everybody, send me the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
 
