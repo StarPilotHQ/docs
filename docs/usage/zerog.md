@@ -9,6 +9,12 @@ If you asked me to make StarPilot play a sad trombone every time you engage, I'd
 
 So now you can add it without me.
 
+## Should I make a PR or a ZeroG module?
+
+If it makes stock StarPilot better for everyone, open a PR. If it’s an optional customization, ZeroG is another way to share it. A popular add-on can become a built-in feature, but ZeroG should never be a prerequisite for contributing.
+
+New languages and translation fixes belong in StarPilot itself. Open a PR so everyone can use them without installing a module.
+
 ## Install a module
 
 1. Park and open **ZeroG** in Galaxy. Tap a package to see what it changes.
