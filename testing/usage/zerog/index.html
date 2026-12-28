@@ -16,7 +16,7 @@
         <link rel="prev" href="../galaxy/">
       
       
-        <link rel="next" href="../companion-apps/">
+        <link rel="next" href="../zerog-ports/">
       
       
       <link rel="icon" href="../../assets/images/favicon.ico">
@@ -874,6 +874,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#module-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      Module settings
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#somebody-sent-me-their-repo" class="md-nav__link">
     <span class="md-ellipsis">
       Somebody sent me their repo
@@ -931,12 +940,59 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Make your own module">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#give-your-module-a-settings-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      Give your module a settings section
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-an-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      Using an agent
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../zerog-ports/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ZeroG vehicle ports
+    
+  </span>
+  
+
+      </a>
     </li>
   
 
@@ -964,10 +1020,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1_2_6" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_1_2_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_2_6" id="__nav_1_2_6_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_2_7" id="__nav_1_2_7_label" tabindex="0">
             
   
   
@@ -980,8 +1036,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_2_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_2_6">
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2_7">
             <span class="md-nav__icon md-icon"></span>
             Companion Apps
           </label>
@@ -2170,6 +2226,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#module-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      Module settings
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#somebody-sent-me-their-repo" class="md-nav__link">
     <span class="md-ellipsis">
       Somebody sent me their repo
@@ -2227,6 +2292,30 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="Make your own module">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#give-your-module-a-settings-section" class="md-nav__link">
+    <span class="md-ellipsis">
+      Give your module a settings section
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-an-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      Using an agent
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
     </ul>
@@ -2257,12 +2346,16 @@
 <p>New languages and translation fixes belong in StarPilot itself. Open a PR so everyone can use them without installing a module.</p>
 <h2 id="install-a-module">Install a module<a class="headerlink" href="#install-a-module" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Park and open <strong>ZeroG</strong> in Galaxy. Tap a package to see what it changes.</li>
+<li>Park and open <strong>ZeroG Store</strong> in Galaxy. Tap a package to see what it changes.</li>
 <li>Check <strong>View source</strong>. Look at who actually owns the repo and what files you're about to install. Anybody can put someone else's name in the author field.</li>
 <li>Tap <strong>Install</strong> and confirm you trust that owner and version. You can turn it off again under <strong>Installed</strong>. <strong>Uninstall</strong> removes your copy.</li>
 </ol>
 <p><strong>We can't vouch for somebody else's code.</strong> A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.</p>
 <p>Packages on our <a href="https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json">Trusted Packages list</a> show up automatically in <strong>Browse</strong>. We approve one version of one package at a time. Adding somebody's theme doesn't put the rest of their repo on the list. Nothing installs itself.</p>
+<h2 id="module-settings">Module settings<a class="headerlink" href="#module-settings" title="Permanent link">&para;</a></h2>
+<p>Want the colors from Crayon Catastrophe without the sticker? Open <strong>Galaxy → Settings → ZeroG → Crayon Catastrophe</strong> and turn off <strong>Show sticker</strong>. If all you want is the sad trombone, install <strong>Sad Trombone</strong> by itself.</p>
+<p>Each installed module gets its own section under <strong>ZeroG</strong>. Tap its name to see who published it, which version you have and what you can change. You can also get there from <strong>ZeroG Store → Installed → Module settings</strong>.</p>
+<p>Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.</p>
 <h2 id="somebody-sent-me-their-repo">Somebody sent me their repo<a class="headerlink" href="#somebody-sent-me-their-repo" title="Permanent link">&para;</a></h2>
 <p>Tap <strong>Add source</strong>, pick GitHub or GitLab and enter their username and branch. For example, <code>firestar5683/main</code> opens the <code>main</code> branch of the example <code>ZeroG</code> repo. It's already there. If they named theirs something else, use <code>username/repo-name@branch</code>.</p>
 <p>Tap <strong>Find packages</strong>, check the owner and add the source. Pick what you want from <strong>Browse</strong>. You can check a source you added for new versions under <strong>Sources</strong>, then open <strong>Updates</strong> to see what changed.</p>
@@ -2280,21 +2373,33 @@
 </ol>
 <p>You can have one native port installed at a time. <strong>Rebuild Panda</strong> compiles the Panda application from your installed StarPilot release and checks the port again. It leaves the firmware on the board alone. A failed build keeps the previous install.</p>
 <p>If a StarPilot update would break your port, the update stops. ZeroG shows you which module is in the way and why. You can stay on your current version or disable the affected modules and retry the update. If the port is your car's only support, disabling it takes that support away.</p>
+<p><a href="../zerog-ports/">See how ZeroG checks a vehicle port before installing it.</a></p>
 <h2 id="stuck-at-the-logo-or-looking-at-a-traceback">Stuck at the logo or looking at a traceback?<a class="headerlink" href="#stuck-at-the-logo-or-looking-at-a-traceback" title="Permanent link">&para;</a></h2>
 <p><strong>Park first.</strong> On the error screen, tap <strong>Safe Mode</strong>, then <strong>Disable &amp; reboot</strong>. You don't need Galaxy running to do this.</p>
 <p><img alt="StarPilot traceback with Safe Mode and Reboot on comma 3 and 3X" src="../../assets/images/zerog/safe-mode.png" /></p>
 <p><img alt="Disable and reboot confirmation on comma 4" src="../../assets/images/zerog/confirm.png" width="536" /></p>
 <p>If the logo is still up after 90 seconds, StarPilot tries to open the recovery screen. If you can't tap anything, power cycle the comma while parked. When ZeroG sees the last startup never finished drawing the screen, it starts with every module disabled. This works once the StarPilot launcher has reached ZeroG. It can't fix a device that never boots that far.</p>
-<p>Open <strong>Galaxy → ZeroG → Exit Safe Mode</strong>. Your downloads are still there and everything stays off. Check your vehicle selection, then turn things back on one at a time. Leave the one that broke startup off.</p>
+<p>Open <strong>Galaxy → ZeroG Store → Exit Safe Mode</strong>. Your downloads are still there and everything stays off. Check your vehicle selection, then turn things back on one at a time. Leave the one that broke startup off.</p>
 <h2 id="make-your-own-module">Make your own module<a class="headerlink" href="#make-your-own-module" title="Permanent link">&para;</a></h2>
 <p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.</p>
 <p>For a sound, replace <code>modules/sad-trombone/files/engage.wav</code>, rename the folder and change the ID in <code>module.json</code> to match. Run <code>python3 catalog.py</code> from the top of the repo. Commit the files <strong>and</strong> the <code>zerog.json</code> it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md">Here's the walkthrough with the file formats and examples</a>. If you're working on a car, look at <a href="https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car">the four files in the Intrepid port</a>. Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.</p>
 <p>Want to let people try an update without replacing the one everybody else uses? Leave the working copy on <code>main</code> and put the test copy on <code>beta</code>. You can also mark an individual module with <code>"channel": "beta"</code>. Use <code>"experimental": true</code> if you need the extra warning on either channel. Put what might break in <code>notes</code>.</p>
 <p>A source package can track compatibility. Running a native port takes a separate review. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.</p>
+<h3 id="give-your-module-a-settings-section">Give your module a settings section<a class="headerlink" href="#give-your-module-a-settings-section" title="Permanent link">&para;</a></h3>
+<p>Crayon Catastrophe gets <strong>Show sticker</strong> automatically because it includes <code>sticker.png</code>. Leave <code>showSticker</code> out of the manifest.</p>
+<p>For other controls, add a <code>settings</code> array to <code>module.json</code> next to <code>id</code> and <code>version</code>. Each entry needs <code>id</code>, <code>type</code>, <code>label</code> and <code>default</code>. You can also include a <code>description</code>. Use <code>toggle</code> for a switch, <code>select</code> for a list of <code>choices</code> or <code>slider</code> with <code>min</code>, <code>max</code> and <code>step</code>.</p>
+<p>Run <code>python3 catalog.py</code> again and commit the updated catalog. Galaxy draws the controls and saves the values with your module. Your code has to use those values. An installed vehicle port can import <code>module_settings</code> from <code>openpilot.starpilot.zerog</code> and call it once at startup with its module ID. It returns an empty dictionary when the port isn't active. Keep the settings in ZeroG. Don't add a page to Galaxy or register a StarPilot Param for each switch.</p>
+<ul>
+<li>Use up to 24 controls per module. Give each one a unique ID of up to 48 characters. Start with a letter and stick to English letters, numbers and underscores. Labels can be 80 characters and optional descriptions can be 240.</li>
+<li>A toggle needs a boolean default. A select needs 2 to 16 different choices of up to 64 characters each and a default from that list.</li>
+<li>Sliders use whole numbers from -1,000,000 to 1,000,000. Use a positive step that lands on both the default and the maximum when you count up from the minimum.</li>
+<li>Keep the ID and type the same between versions. If the old value still fits, the update keeps it. Otherwise it uses your new default.</li>
+</ul>
+<h3 id="using-an-agent">Using an agent<a class="headerlink" href="#using-an-agent" title="Permanent link">&para;</a></h3>
 <p>To instruct your agent on proper formatting for a ZeroG module, <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md">point it here</a>.</p>
 <blockquote>
-<p>Build me a ZeroG module that replaces the engage sound with this WAV. Follow ZEROG_AGENT.md and give me a repo I can add in Galaxy.</p>
+<p>Use Sad Trombone as the starting point and replace the engage sound with this WAV. Follow ZEROG_AGENT.md and give me a repo I can add in Galaxy.</p>
 </blockquote>
 
 
@@ -2318,7 +2423,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 03:11:16 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 03:49:42 UTC">December 28, 2026</span>
   </span>
 
     
@@ -2404,13 +2509,13 @@
         
         
           
-          <a href="../companion-apps/" class="md-footer__link md-footer__link--next" aria-label="Next: Overview">
+          <a href="../zerog-ports/" class="md-footer__link md-footer__link--next" aria-label="Next: ZeroG vehicle ports">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 Next
               </span>
               <div class="md-ellipsis">
-                Overview
+                ZeroG vehicle ports
               </div>
             </div>
             <div class="md-footer__button md-icon">
