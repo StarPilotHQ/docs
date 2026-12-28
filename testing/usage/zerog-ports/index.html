@@ -988,6 +988,24 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#my-files-used-to-be-in-a-different-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      My files used to be in a different folder
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-did-my-panda-build-change-when-you-only-changed-the-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why did my Panda build change when you only changed the UI?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#why-did-it-merge-but-fail-to-build" class="md-nav__link">
     <span class="md-ellipsis">
       Why did it merge but fail to build?
@@ -2338,6 +2356,24 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#my-files-used-to-be-in-a-different-folder" class="md-nav__link">
+    <span class="md-ellipsis">
+      My files used to be in a different folder
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-did-my-panda-build-change-when-you-only-changed-the-ui" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why did my Panda build change when you only changed the UI?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#why-did-it-merge-but-fail-to-build" class="md-nav__link">
     <span class="md-ellipsis">
       Why did it merge but fail to build?
@@ -2420,7 +2456,7 @@
 <p>You can put it in one package. Add <code>--system</code> to <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-half-of-starpilot">the packing command</a>. Send the files you changed. The comma already has the rest.</p>
 <p>That covers the UI, messages, parameters, manager, services, shared libraries and vehicle code. If you changed Panda or a header it uses, include the profiles for the boards you tested. The launcher, updater, recovery code and Panda transport stay with StarPilot.</p>
 <p>Only changing the UI? Keep <code>--system</code> and leave off <code>--platform</code> and <code>--dashcam</code>. You can include the images, icons and sounds your changes use. Give new sounds their own filenames. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-only-changed-the-ui">Here's what goes where</a>. If you're just changing colors, use <a href="../zerog/#starboard">StarBoard</a> and skip the build.</p>
-<p>If you're exporting a whole branch, add <code>--runtime-only</code> to <code>export</code>. Check the list of tests and diagnostic tools it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.</p>
+<p>If you're exporting a whole branch, add <code>--runtime-only</code> to <code>export</code>. Check the list of tests, docs and development files it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.</p>
 <p>Run <code>stage</code> first, check the merged files and make sure manager still confirms startup. Run <code>python3 catalog.py --starpilot ../StarPilot</code> in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5. Older versions of ZeroG won't load it.</p>
 <p>Test a clean install. Disable it and restart. Check that StarPilot works both ways before you ask anybody else to try it.</p>
 <h3 id="can-my-module-have-its-own-buttons-in-galaxy">Can my module have its own buttons in Galaxy?<a class="headerlink" href="#can-my-module-have-its-own-buttons-in-galaxy" title="Permanent link">&para;</a></h3>
@@ -2430,6 +2466,10 @@
 <p>You can add lines to the board initialization section of <code>panda/board/main.c</code>. Keep the existing lines in order. Leave the rest of the file alone. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-can-i-change-at-panda-startup">Check where the additions go</a> before you build.</p>
 <p>Run the firmware command in the guide and copy the results into <code>port.firmware</code>. Rebuild your catalog. A Python-only change can use <code>{}</code> for firmware if it works with the release image. Changes to board startup always need a matching build.</p>
 <p>Before sharing a firmware change, test it on a bench you can recover. Check the board's signature before installation, after the new application starts and again after rollback. You should end up with the signature you started with.</p>
+<h3 id="my-files-used-to-be-in-a-different-folder">My files used to be in a different folder<a class="headerlink" href="#my-files-used-to-be-in-a-different-folder" title="Permanent link">&para;</a></h3>
+<p>Use the commit you started on. When ZeroG sees an older tree, it checks which folders moved under <code>openpilot/</code> and lists the new paths under <code>relocated</code>. If the file's been removed or we both changed the same lines, it'll stop and tell you where. Make your changes in the current version and try again.</p>
+<h3 id="why-did-my-panda-build-change-when-you-only-changed-the-ui">Why did my Panda build change when you only changed the UI?<a class="headerlink" href="#why-did-my-panda-build-change-when-you-only-changed-the-ui" title="Permanent link">&para;</a></h3>
+<p>The StarPilot commit is in the firmware. A new commit changes that file too. Rebuild against the version you want to support and check the new build. Don't copy the hash from your last release.</p>
 <h3 id="why-did-it-merge-but-fail-to-build">Why did it merge but fail to build?<a class="headerlink" href="#why-did-it-merge-but-fail-to-build" title="Permanent link">&para;</a></h3>
 <p>Two people can use the same message field number in different parts of a file. Git may be perfectly happy with that. The compiler won't be.</p>
 <p>Run <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#we-changed-more-than-one-thing-now-what">the staging command</a> first. It puts your changes in a separate checkout and checks the Python and message changes. Use <code>build</code> on a disposable builder for a full compile. Read everything before you let it run.</p>
@@ -2458,7 +2498,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 18:45:16 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 18:49:20 UTC">December 28, 2026</span>
   </span>
 
     
