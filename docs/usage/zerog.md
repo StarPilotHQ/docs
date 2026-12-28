@@ -99,6 +99,16 @@ If a StarPilot update would break your port, the update stops. ZeroG shows you w
 
 [See how ZeroG checks a vehicle port before installing it.](./zerog-ports.md)
 
+## What do you need if I report a problem?
+
+Send us the route and tell us when it happened. If you changed anything after that drive, let us know. A screenshot of your settings today might be different from what you had yesterday.
+
+On builds with ZeroG diagnostics, each qlog and rlog segment includes your installed module IDs, versions, saved settings and whether you had them enabled. We can also see which vehicle or system build started, whether you're in Safe Mode and if a restart is pending. Keep passwords, tokens and personal information out of module settings.
+
+If we're working on your steering, turn off anything that changes how the car drives, restart while parked and record a new route. Turning a port off after the drive won't change what was running on that route. You can leave StarBoard and Sad Trombone installed.
+
+If the comma is running slow, tell us if it still happens with the module disabled. We can check CPU and memory for a separate process. When a theme runs inside the UI, the log only gives us the total for the UI. [Read the route diagnostics](https://github.com/StarPilotHQ/StarPilot/blob/testing/tools/diagnostics/README.md#check-zerog-before-tuning-a-route).
+
 ## Stuck at the logo or looking at a traceback?
 
 **Park first.** On the error screen, tap **Safe Mode**, then **Disable & reboot**. You don't need Galaxy running to do this.
