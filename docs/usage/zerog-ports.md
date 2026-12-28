@@ -18,11 +18,15 @@ Yes. **Trusted Packages** is how we pick what shows up in Browse for everybody. 
 
 If a package requires **Konik**, select it in **Data & Connections** and reboot first. Switching back to comma connect disables that package on restart.
 
+## Does it change anything on my other car?
+
+It can. If Galaxy says **Replaces shared driving code for all vehicles**, those files load on every car you use with that comma. The list of supported vehicles doesn't keep the code from running on a different car. If you're moving the comma to another car and you're unsure, switch to **Auto**, disable the port and restart first.
+
 ## Does it change Panda?
 
 On the Intrepid, no. **Rebuild Panda** builds the application that came with StarPilot and checks the port again.
 
-If the developer included Panda changes, Galaxy tells you. The comma runs checks, builds the application from source and compares it with the hashes the developer published. If the build fails or the hashes don't match, your previous install stays put. A matching hash doesn't tell you whether the code is safe.
+If the developer added code that runs when Panda starts, Galaxy says **Changes Panda board startup**. It runs every time that firmware starts. The comma runs checks, builds the application from source and compares it with the hashes the developer published. If the build fails or the hashes don't match, your previous install stays put. A matching hash doesn't tell you whether the code is safe.
 
 **Leave the vehicle off and keep the comma powered through the restart.** StarPilot checks the connected boards before writing firmware. If the port needs a build for another board or a different wake setting, the developer needs to include it.
 
@@ -40,4 +44,22 @@ Restart while parked. If the trial didn't finish, StarPilot tries the last worki
 
 Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep the same folders you have in StarPilot under `files/`. Only include the files you changed. The [exporter and build instructions](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-about-an-actual-port-or-a-panda-change) walk through the base commit, the platform IDs and the Panda builds. Run `python3 catalog.py` and commit the updated `zerog.json` along with your port.
 
-Put your switches in [Settings → ZeroG](./zerog.md#give-your-module-a-settings-section). To give an agent the module format and test checklist, [point it here](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md).
+Put your switches in [Settings → ZeroG](./zerog.md#give-your-module-a-settings-section).
+
+### I changed more than the car folder
+
+You can include `card.py`, `controlsd.py`, `plannerd.py`, `selfdrived.py` and existing Python modules directly under `openpilot/selfdrive/controls/lib/`. [Here's the full list of paths](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-a-file-all-the-cars-use).
+
+Keep the original folder structure. The exporter fills in `requires` with the original file IDs. Leave those alone. Put the platform check in your code so somebody moving their comma to a different car still gets the normal StarPilot behavior. Test both cars in replay.
+
+### I need something to run when Panda starts
+
+You can add lines to the board initialization section of `panda/board/main.c`. Keep the existing lines in order. Leave the rest of the file alone. [Check where the additions go](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-can-i-change-at-panda-startup) before you build.
+
+Run the firmware command in the guide and copy the results into `port.firmware`. Rebuild your catalog. A Python-only change can use `{}` for firmware if it works with the release image. Changes to board startup always need a matching build.
+
+Before sharing a firmware change, test it on a bench you can recover. Check the board's signature before installation, after the new application starts and again after rollback. You should end up with the signature you started with.
+
+### Using an agent
+
+To give your agent the module format, supported paths and test checklist, [point it here](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md).

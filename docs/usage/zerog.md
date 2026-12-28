@@ -87,6 +87,8 @@ Want to let people try an update without replacing the one everybody else uses? 
 
 Want to share a port without waiting for us to add it? [Package it as an experimental vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
 
+If your change touches a shared controller or needs to run when Panda starts, [check which files you can include and how to test them](./zerog-ports.md#i-changed-more-than-the-car-folder).
+
 ### Give your module a settings section
 
 Crayon Catastrophe gets **Show sticker** automatically because it includes `sticker.png`. Leave `showSticker` out of the manifest.
