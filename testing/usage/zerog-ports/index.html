@@ -934,6 +934,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#my-changes-are-in-a-few-different-folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      My changes are in a few different folders
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#i-changed-more-than-the-car-folder" class="md-nav__link">
     <span class="md-ellipsis">
       I changed more than the car folder
@@ -946,6 +955,15 @@
   <a href="#i-need-something-to-run-when-panda-starts" class="md-nav__link">
     <span class="md-ellipsis">
       I need something to run when Panda starts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-did-it-merge-but-fail-to-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why did it merge but fail to build?
     </span>
   </a>
   
@@ -2239,6 +2257,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#my-changes-are-in-a-few-different-folders" class="md-nav__link">
+    <span class="md-ellipsis">
+      My changes are in a few different folders
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#i-changed-more-than-the-car-folder" class="md-nav__link">
     <span class="md-ellipsis">
       I changed more than the car folder
@@ -2251,6 +2278,15 @@
   <a href="#i-need-something-to-run-when-panda-starts" class="md-nav__link">
     <span class="md-ellipsis">
       I need something to run when Panda starts
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-did-it-merge-but-fail-to-build" class="md-nav__link">
+    <span class="md-ellipsis">
+      Why did it merge but fail to build?
     </span>
   </a>
   
@@ -2315,6 +2351,10 @@
 <h2 id="making-your-own-port">Making your own port<a class="headerlink" href="#making-your-own-port" title="Permanent link">&para;</a></h2>
 <p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Keep the same folders you have in StarPilot under <code>files/</code>. Only include the files you changed. The <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-about-an-actual-port-or-a-panda-change">exporter and build instructions</a> walk through the base commit, the platform IDs and the Panda builds. Run <code>python3 catalog.py</code> and commit the updated <code>zerog.json</code> along with your port.</p>
 <p>Put your switches in <a href="../zerog/#give-your-module-a-settings-section">Settings → ZeroG</a>.</p>
+<h3 id="my-changes-are-in-a-few-different-folders">My changes are in a few different folders<a class="headerlink" href="#my-changes-are-in-a-few-different-folders" title="Permanent link">&para;</a></h3>
+<p>That's fine. You can keep them separate while you work on them. Run <code>pack-port</code> from the exact StarPilot version you're building for. Give it each source folder, your package info and the platforms you're adding. It puts everything in one module, figures out which original files you replaced and builds the Panda profiles you asked for.</p>
+<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#put-the-port-together">Here's the command and what goes in each folder.</a></p>
+<p>If you need a table or model file, keep it with the car code. You can include JSON, CSV and TOML. Check what the interface actually loads on startup. Try a vehicle you didn't change too. Disable the port and make sure both are back where they started.</p>
 <h3 id="i-changed-more-than-the-car-folder">I changed more than the car folder<a class="headerlink" href="#i-changed-more-than-the-car-folder" title="Permanent link">&para;</a></h3>
 <p>You can include <code>card.py</code>, <code>controlsd.py</code>, <code>plannerd.py</code>, <code>selfdrived.py</code> and existing Python modules directly under <code>openpilot/selfdrive/controls/lib/</code>. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-a-file-all-the-cars-use">Here's the full list of paths</a>.</p>
 <p>Keep the original folder structure. The exporter fills in <code>requires</code> with the original file IDs. Leave those alone. Put the platform check in your code so somebody moving their comma to a different car still gets the normal StarPilot behavior. Test both cars in replay.</p>
@@ -2322,6 +2362,10 @@
 <p>You can add lines to the board initialization section of <code>panda/board/main.c</code>. Keep the existing lines in order. Leave the rest of the file alone. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-can-i-change-at-panda-startup">Check where the additions go</a> before you build.</p>
 <p>Run the firmware command in the guide and copy the results into <code>port.firmware</code>. Rebuild your catalog. A Python-only change can use <code>{}</code> for firmware if it works with the release image. Changes to board startup always need a matching build.</p>
 <p>Before sharing a firmware change, test it on a bench you can recover. Check the board's signature before installation, after the new application starts and again after rollback. You should end up with the signature you started with.</p>
+<h3 id="why-did-it-merge-but-fail-to-build">Why did it merge but fail to build?<a class="headerlink" href="#why-did-it-merge-but-fail-to-build" title="Permanent link">&para;</a></h3>
+<p>Two people can use the same message field number in different parts of a file. Git may be perfectly happy with that. The compiler won't be.</p>
+<p>Run <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#we-changed-more-than-one-thing-now-what">the staging command</a> first. It puts your changes in a separate checkout and checks the Python and message changes. Use <code>build</code> on a disposable builder for a full compile. Read everything before you let it run.</p>
+<p><code>pack-port</code> checks what the device can actually install. If it stops, read the file list. Don't ship half a port just to get past it. If there's something ZeroG needs to support, <a href="https://firestar.link/discord">open a ticket in Discord</a>. Tell us what you're trying to do, which StarPilot version and commit you used, what went wrong and how we can reproduce it. Leave out private code and device info.</p>
 <h3 id="using-an-agent">Using an agent<a class="headerlink" href="#using-an-agent" title="Permanent link">&para;</a></h3>
 <p>To give your agent the module format, supported paths and test checklist, <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md">point it here</a>.</p>
 
@@ -2346,7 +2390,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 06:58:10 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 07:45:58 UTC">December 28, 2026</span>
   </span>
 
     

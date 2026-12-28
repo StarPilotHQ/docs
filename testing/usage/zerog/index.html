@@ -883,6 +883,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#starboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      StarBoard
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#somebody-sent-me-their-repo" class="md-nav__link">
     <span class="md-ellipsis">
       Somebody sent me their repo
@@ -951,6 +960,15 @@
   
     <nav class="md-nav" aria-label="Make your own module">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#does-it-need-another-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      Does it need another package?
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#list-the-starpilot-versions-you-tested" class="md-nav__link">
@@ -2253,6 +2271,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#starboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      StarBoard
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#somebody-sent-me-their-repo" class="md-nav__link">
     <span class="md-ellipsis">
       Somebody sent me their repo
@@ -2323,6 +2350,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#does-it-need-another-package" class="md-nav__link">
+    <span class="md-ellipsis">
+      Does it need another package?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#list-the-starpilot-versions-you-tested" class="md-nav__link">
     <span class="md-ellipsis">
       List the StarPilot versions you tested
@@ -2389,9 +2425,15 @@
 <p><strong>We can't vouch for somebody else's code.</strong> A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.</p>
 <p>Packages on our <a href="https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json">Trusted Packages list</a> show up automatically in <strong>Browse</strong>. We approve one version of one package at a time. Adding somebody's theme doesn't put the rest of their repo on the list. Nothing installs itself.</p>
 <h2 id="module-settings">Module settings<a class="headerlink" href="#module-settings" title="Permanent link">&para;</a></h2>
-<p>Want the colors from Crayon Catastrophe without the sticker? Open <strong>Galaxy → Settings → ZeroG → Crayon Catastrophe</strong> and turn off <strong>Show sticker</strong>. If all you want is the sad trombone, install <strong>Sad Trombone</strong> by itself.</p>
 <p>Each installed module gets its own section under <strong>ZeroG</strong>. Tap its name to see who published it, which version you have and what you can change. You can also get there from <strong>ZeroG Store → Installed → Module settings</strong>.</p>
 <p>Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.</p>
+<h2 id="starboard">StarBoard<a class="headerlink" href="#starboard" title="Permanent link">&para;</a></h2>
+<p>Like the road from Aurora but want the rest of your screen to stay purple? Install <strong>StarBoard</strong> in Browse. Open <strong>Galaxy → Settings → ZeroG → StarBoard</strong>, pick <strong>Nebula</strong> and change <strong>Road</strong> to <strong>Aurora</strong>. That's it.</p>
+<p><img alt="StarBoard styles in Galaxy" src="../../assets/images/zerog/starboard.png" width="340" /></p>
+<p>Tap a color in the store to preview it. Tap one in Settings to use it. <strong>Match style</strong> follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. <strong>Leave unchanged</strong> lets whatever was underneath show through.</p>
+<p>If you install more than one StarBoard theme, the higher <strong>Layer priority</strong> wins. Same priority? The last one you installed wins. Your original layout stays put. Turn the themes off to get your colors back.</p>
+<p>You can install <strong>Sad Trombone</strong> by itself. We're not making you change your entire screen to get a sound.</p>
+<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#make-a-starboard-theme">Make your own StarBoard theme</a></p>
 <h2 id="somebody-sent-me-their-repo">Somebody sent me their repo<a class="headerlink" href="#somebody-sent-me-their-repo" title="Permanent link">&para;</a></h2>
 <p>Tap <strong>Add source</strong>, pick GitHub or GitLab and enter their username and branch. For example, <code>firestar5683/main</code> opens the <code>main</code> branch of the example <code>ZeroG</code> repo. It's already there. If they named theirs something else, use <code>username/repo-name@branch</code>.</p>
 <p>Tap <strong>Find packages</strong>, check the owner and add the source. Pick what you want from <strong>Browse</strong>. You can check a source you added for new versions under <strong>Sources</strong>, then open <strong>Updates</strong> to see what changed.</p>
@@ -2426,10 +2468,13 @@
 <p>Want to let people try an update without replacing the one everybody else uses? Leave the working copy on <code>main</code> and put the test copy on <code>beta</code>. You can also mark an individual module with <code>"channel": "beta"</code>. Use <code>"experimental": true</code> if you need the extra warning on either channel. Put what might break in <code>notes</code>.</p>
 <p>Want to share a port without waiting for us to add it? <a href="../zerog-ports/#making-your-own-port">Package it as an experimental vehicle port</a> and give people your repo and branch. A plain source package only tracks compatibility. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.</p>
 <p>If your change touches a shared controller or needs to run when Panda starts, <a href="../zerog-ports/#i-changed-more-than-the-car-folder">check which files you can include and how to test them</a>.</p>
+<h3 id="does-it-need-another-package">Does it need another package?<a class="headerlink" href="#does-it-need-another-package" title="Permanent link">&para;</a></h3>
+<p>Add <code>depends</code> to your <code>module.json</code>. Use the other package's ID as the key and its exact version as the value. If another package can't run alongside yours, add its ID to the <code>conflicts</code> array.</p>
+<p>Both checks stay inside your source. Nobody gets signed up for a second install. ZeroG tells them what they're missing. If you need to change both versions at once, disable the one that depends on the other first. Update both, then turn it back on.</p>
 <h3 id="list-the-starpilot-versions-you-tested">List the StarPilot versions you tested<a class="headerlink" href="#list-the-starpilot-versions-you-tested" title="Permanent link">&para;</a></h3>
 <p>Add <code>"testedOn": ["7.1.5"]</code> to your module's <code>module.json</code>. Put each version you actually tried in that list and run <code>python3 catalog.py</code> again. It's optional. When you release an update, make sure the list still applies to that version of your module.</p>
 <h3 id="give-your-module-a-settings-section">Give your module a settings section<a class="headerlink" href="#give-your-module-a-settings-section" title="Permanent link">&para;</a></h3>
-<p>Crayon Catastrophe gets <strong>Show sticker</strong> automatically because it includes <code>sticker.png</code>. Leave <code>showSticker</code> out of the manifest.</p>
+<p>A theme with <code>sticker.png</code> gets a <strong>Show sticker</strong> switch automatically. Leave <code>showSticker</code> out of the manifest.</p>
 <p>For other controls, add a <code>settings</code> array to <code>module.json</code> next to <code>id</code> and <code>version</code>. Each entry needs <code>id</code>, <code>type</code>, <code>label</code> and <code>default</code>. You can also include a <code>description</code>. Use <code>toggle</code> for a switch, <code>select</code> for a list of <code>choices</code> or <code>slider</code> with <code>min</code>, <code>max</code> and <code>step</code>.</p>
 <p>Run <code>python3 catalog.py</code> again and commit the updated catalog. Galaxy draws the controls and saves the values with your module. Your code has to use those values. An installed vehicle port can import <code>module_settings</code> from <code>openpilot.starpilot.zerog</code> and call it once at startup with its module ID. It returns an empty dictionary when the port isn't active. Keep the settings in ZeroG. Don't add a page to Galaxy or register a StarPilot Param for each switch.</p>
 <ul>
@@ -2465,7 +2510,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 07:04:12 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 07:45:58 UTC">December 28, 2026</span>
   </span>
 
     
