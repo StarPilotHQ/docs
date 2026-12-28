@@ -27,11 +27,23 @@ Packages on our [Trusted Packages list](https://github.com/StarPilotHQ/StarPilot
 
 ## Module settings
 
-Want the colors from Crayon Catastrophe without the sticker? Open **Galaxy → Settings → ZeroG → Crayon Catastrophe** and turn off **Show sticker**. If all you want is the sad trombone, install **Sad Trombone** by itself.
-
 Each installed module gets its own section under **ZeroG**. Tap its name to see who published it, which version you have and what you can change. You can also get there from **ZeroG Store → Installed → Module settings**.
 
 Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.
+
+## StarBoard
+
+Like the road from Aurora but want the rest of your screen to stay purple? Install **StarBoard** in Browse. Open **Galaxy → Settings → ZeroG → StarBoard**, pick **Nebula** and change **Road** to **Aurora**. That's it.
+
+![StarBoard styles in Galaxy](../assets/images/zerog/starboard.png){ width="340" }
+
+Tap a color in the store to preview it. Tap one in Settings to use it. **Match style** follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. **Leave unchanged** lets whatever was underneath show through.
+
+If you install more than one StarBoard theme, the higher **Layer priority** wins. Same priority? The last one you installed wins. Your original layout stays put. Turn the themes off to get your colors back.
+
+You can install **Sad Trombone** by itself. We're not making you change your entire screen to get a sound.
+
+[Make your own StarBoard theme](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#make-a-starboard-theme)
 
 ## Somebody sent me their repo
 
@@ -95,13 +107,19 @@ Want to share a port without waiting for us to add it? [Package it as an experim
 
 If your change touches a shared controller or needs to run when Panda starts, [check which files you can include and how to test them](./zerog-ports.md#i-changed-more-than-the-car-folder).
 
+### Does it need another package?
+
+Add `depends` to your `module.json`. Use the other package's ID as the key and its exact version as the value. If another package can't run alongside yours, add its ID to the `conflicts` array.
+
+Both checks stay inside your source. Nobody gets signed up for a second install. ZeroG tells them what they're missing. If you need to change both versions at once, disable the one that depends on the other first. Update both, then turn it back on.
+
 ### List the StarPilot versions you tested
 
 Add `"testedOn": ["7.1.5"]` to your module's `module.json`. Put each version you actually tried in that list and run `python3 catalog.py` again. It's optional. When you release an update, make sure the list still applies to that version of your module.
 
 ### Give your module a settings section
 
-Crayon Catastrophe gets **Show sticker** automatically because it includes `sticker.png`. Leave `showSticker` out of the manifest.
+A theme with `sticker.png` gets a **Show sticker** switch automatically. Leave `showSticker` out of the manifest.
 
 For other controls, add a `settings` array to `module.json` next to `id` and `version`. Each entry needs `id`, `type`, `label` and `default`. You can also include a `description`. Use `toggle` for a switch, `select` for a list of `choices` or `slider` with `min`, `max` and `step`.
 

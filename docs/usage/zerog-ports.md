@@ -46,6 +46,14 @@ Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep the s
 
 Put your switches in [Settings → ZeroG](./zerog.md#give-your-module-a-settings-section).
 
+### My changes are in a few different folders
+
+That's fine. You can keep them separate while you work on them. Run `pack-port` from the exact StarPilot version you're building for. Give it each source folder, your package info and the platforms you're adding. It puts everything in one module, figures out which original files you replaced and builds the Panda profiles you asked for.
+
+[Here's the command and what goes in each folder.](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#put-the-port-together)
+
+If you need a table or model file, keep it with the car code. You can include JSON, CSV and TOML. Check what the interface actually loads on startup. Try a vehicle you didn't change too. Disable the port and make sure both are back where they started.
+
 ### I changed more than the car folder
 
 You can include `card.py`, `controlsd.py`, `plannerd.py`, `selfdrived.py` and existing Python modules directly under `openpilot/selfdrive/controls/lib/`. [Here's the full list of paths](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-a-file-all-the-cars-use).
@@ -59,6 +67,14 @@ You can add lines to the board initialization section of `panda/board/main.c`. K
 Run the firmware command in the guide and copy the results into `port.firmware`. Rebuild your catalog. A Python-only change can use `{}` for firmware if it works with the release image. Changes to board startup always need a matching build.
 
 Before sharing a firmware change, test it on a bench you can recover. Check the board's signature before installation, after the new application starts and again after rollback. You should end up with the signature you started with.
+
+### Why did it merge but fail to build?
+
+Two people can use the same message field number in different parts of a file. Git may be perfectly happy with that. The compiler won't be.
+
+Run [the staging command](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#we-changed-more-than-one-thing-now-what) first. It puts your changes in a separate checkout and checks the Python and message changes. Use `build` on a disposable builder for a full compile. Read everything before you let it run.
+
+`pack-port` checks what the device can actually install. If it stops, read the file list. Don't ship half a port just to get past it. If there's something ZeroG needs to support, [open a ticket in Discord](https://firestar.link/discord). Tell us what you're trying to do, which StarPilot version and commit you used, what went wrong and how we can reproduce it. Leave out private code and device info.
 
 ### Using an agent
 
