@@ -74,6 +74,8 @@ You can put it in one package. Add `--system` to [the packing command](https://g
 
 That covers the UI, messages, parameters, manager, services, shared libraries and vehicle code. If you changed Panda or a header it uses, include the profiles for the boards you tested. The launcher, updater, recovery code and Panda transport stay with StarPilot.
 
+Only changing the UI? Keep `--system` and leave off `--platform` and `--dashcam`. You can include the images, icons and sounds your changes use. Give new sounds their own filenames. [Here's what goes where](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-only-changed-the-ui). If you're just changing colors, use [StarBoard](./zerog.md#starboard) and skip the build.
+
 If you're exporting a whole branch, add `--runtime-only` to `export`. Check the list of tests and diagnostic tools it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.
 
 Run `stage` first, check the merged files and make sure manager still confirms startup. Run `python3 catalog.py --starpilot ../StarPilot` in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5. Older versions of ZeroG won't load it.
