@@ -2401,6 +2401,7 @@
 <h3 id="what-if-the-change-goes-all-the-way-from-the-ui-to-panda">What if the change goes all the way from the UI to Panda?<a class="headerlink" href="#what-if-the-change-goes-all-the-way-from-the-ui-to-panda" title="Permanent link">&para;</a></h3>
 <p>You can put it in one package. Add <code>--system</code> to <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-half-of-starpilot">the packing command</a>. Send the files you changed. The comma already has the rest.</p>
 <p>That covers the UI, messages, parameters, manager, services, shared libraries and vehicle code. If you changed Panda or a header it uses, include the profiles for the boards you tested. The launcher, updater, recovery code and Panda transport stay with StarPilot.</p>
+<p>Only changing the UI? Keep <code>--system</code> and leave off <code>--platform</code> and <code>--dashcam</code>. You can include the images, icons and sounds your changes use. Give new sounds their own filenames. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-only-changed-the-ui">Here's what goes where</a>. If you're just changing colors, use <a href="../zerog/#starboard">StarBoard</a> and skip the build.</p>
 <p>If you're exporting a whole branch, add <code>--runtime-only</code> to <code>export</code>. Check the list of tests and diagnostic tools it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.</p>
 <p>Run <code>stage</code> first, check the merged files and make sure manager still confirms startup. Run <code>python3 catalog.py --starpilot ../StarPilot</code> in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5. Older versions of ZeroG won't load it.</p>
 <p>Test a clean install. Disable it and restart. Check that StarPilot works both ways before you ask anybody else to try it.</p>
@@ -2436,7 +2437,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 18:07:13 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 18:40:21 UTC">December 28, 2026</span>
   </span>
 
     
