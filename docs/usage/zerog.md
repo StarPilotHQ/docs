@@ -25,6 +25,12 @@ New languages and translation fixes belong in StarPilot itself. Open a PR so eve
 
 Packages on our [Trusted Packages list](https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json) show up automatically in **Browse**. We approve one version of one package at a time. Adding somebody's theme doesn't put the rest of their repo on the list. Nothing installs itself.
 
+## How do I get my package in the default StarPilot store?
+
+Want everybody to see it in **Browse** without having to add your repo? [Open a ticket in Discord](https://firestar.link/discord) and ask us to review it.
+
+Tap **Share package** and drop the link in the ticket. Tell us what it does, which version you want us to look at and what you tested it on. If it's a port, include the year, make, model, trim and hardware. When you have a new version ready, send us the new link.
+
 ## Module settings
 
 Each installed module gets its own section under **ZeroG**. Tap its name to see who published it, which version you have and what you can change. You can also get there from **ZeroG Store → Installed → Module settings**.
@@ -49,7 +55,13 @@ You can install **Sad Trombone** by itself. We're not making you change your ent
 
 Tap **Add source**, pick GitHub or GitLab and enter their username and branch. For example, `firestar5683/main` opens the `main` branch of the example `ZeroG` repo. It's already there. If they named theirs something else, use `username/repo-name@branch`.
 
-Tap **Find packages**, check the owner and add the source. Pick what you want from **Browse**. You can check a source you added for new versions under **Sources**, then open **Updates** to see what changed.
+Tap **Find packages**, check the owner and add the source. Pick what you want from **Browse**. Search by name, author or vehicle. If you've added a bunch of repos, narrow it down by source or package type.
+
+### Check for updates
+
+While parked, tap **Updates → Check all sources**. Pick the updates you want to install. If a repo didn't respond, you can retry just that one under **Sources**.
+
+The packages we include with StarPilot stay on the versions we reviewed. Checking for updates won't pull in whatever somebody pushed to their repo last night.
 
 ### Share one package
 
@@ -113,7 +125,7 @@ For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder 
 
 Want to let people try an update without replacing the one everybody else uses? Leave the working copy on `main` and put the test copy on `beta`. You can also mark an individual module with `"channel": "beta"`. Use `"experimental": true` if you need the extra warning on either channel. Put what might break in `notes`.
 
-Want to share a port without waiting for us to add it? [Package it as an experimental vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
+Want to share a port without waiting for us to add it? [Package it as an experimental vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility.
 
 If you changed the UI, manager, messages or other parts of StarPilot too, [add `--system` to your package build](./zerog-ports.md#what-if-the-change-goes-all-the-way-from-the-ui-to-panda).
 
