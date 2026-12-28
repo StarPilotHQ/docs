@@ -2386,6 +2386,7 @@
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md">Here's the walkthrough with the file formats and examples</a>. If you're working on a car, look at <a href="https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car">the four files in the Intrepid port</a>. Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.</p>
 <p>Want to let people try an update without replacing the one everybody else uses? Leave the working copy on <code>main</code> and put the test copy on <code>beta</code>. You can also mark an individual module with <code>"channel": "beta"</code>. Use <code>"experimental": true</code> if you need the extra warning on either channel. Put what might break in <code>notes</code>.</p>
 <p>Want to share a port without waiting for us to add it? <a href="../zerog-ports/#making-your-own-port">Package it as an experimental vehicle port</a> and give people your repo and branch. A plain source package only tracks compatibility. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.</p>
+<p>If your change touches a shared controller or needs to run when Panda starts, <a href="../zerog-ports/#i-changed-more-than-the-car-folder">check which files you can include and how to test them</a>.</p>
 <h3 id="give-your-module-a-settings-section">Give your module a settings section<a class="headerlink" href="#give-your-module-a-settings-section" title="Permanent link">&para;</a></h3>
 <p>Crayon Catastrophe gets <strong>Show sticker</strong> automatically because it includes <code>sticker.png</code>. Leave <code>showSticker</code> out of the manifest.</p>
 <p>For other controls, add a <code>settings</code> array to <code>module.json</code> next to <code>id</code> and <code>version</code>. Each entry needs <code>id</code>, <code>type</code>, <code>label</code> and <code>default</code>. You can also include a <code>description</code>. Use <code>toggle</code> for a switch, <code>select</code> for a list of <code>choices</code> or <code>slider</code> with <code>min</code>, <code>max</code> and <code>step</code>.</p>
@@ -2423,7 +2424,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 05:42:47 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 06:58:10 UTC">December 28, 2026</span>
   </span>
 
     
