@@ -115,6 +115,14 @@ Want to share a port without waiting for us to add it? [Package it as an experim
 
 If your change touches a shared controller or needs to run when Panda starts, [check which files you can include and how to test them](./zerog-ports.md#i-changed-more-than-the-car-folder).
 
+### Can I check it before I push?
+
+Yep. Activate the Python environment for the copy of StarPilot you're building for. From your ZeroG repo, run `python3 catalog.py --starpilot ../StarPilot`. Change that path to wherever you have StarPilot checked out.
+
+That runs Galaxy's checks on your files. If you saved your sound in the wrong format or forgot to include a package yours needs, you'll find out now. Fix the error and run it again. Until it passes, `zerog.json` still has your old files listed.
+
+For a port, use the exact commit you plan to support. You still need to install it on a bench and check that you can get back to the original version.
+
 ### Does it need another package?
 
 Add `depends` to your `module.json`. Use the other package's ID as the key and its exact version as the value. If another package can't run alongside yours, add its ID to the `conflicts` array.
