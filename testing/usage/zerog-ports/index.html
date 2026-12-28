@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="How to install the Dodge Intrepid Port, check compatibility and get back to your previous version.">
+        <meta name="description" content="Install an external vehicle port, check a Panda build and get back to the previous version.">
       
       
       
@@ -58,7 +58,7 @@
       
         <meta  property="og:title"  content="ZeroG vehicle ports - StarPilot Docs" >
       
-        <meta  property="og:description"  content="How to install the Dodge Intrepid Port, check compatibility and get back to your previous version." >
+        <meta  property="og:description"  content="Install an external vehicle port, check a Panda build and get back to the previous version." >
       
         <meta  property="og:image"  content="https://wiki.firestar.link/testing/assets/images/social/usage/zerog-ports.png" >
       
@@ -74,7 +74,7 @@
       
         <meta  name="twitter:title"  content="ZeroG vehicle ports - StarPilot Docs" >
       
-        <meta  name="twitter:description"  content="How to install the Dodge Intrepid Port, check compatibility and get back to your previous version." >
+        <meta  name="twitter:description"  content="Install an external vehicle port, check a Panda build and get back to the previous version." >
       
         <meta  name="twitter:image"  content="https://wiki.firestar.link/testing/assets/images/social/usage/zerog-ports.png" >
       
@@ -879,18 +879,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#will-a-starpilot-update-break-my-port" class="md-nav__link">
+  <a href="#can-i-install-a-port-we-havent-added" class="md-nav__link">
     <span class="md-ellipsis">
-      Will a StarPilot update break my port?
+      Can I install a port we haven't added?
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#turning-a-fork-into-a-module" class="md-nav__link">
+  <a href="#does-it-change-panda" class="md-nav__link">
     <span class="md-ellipsis">
-      Turning a fork into a module
+      Does it change Panda?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-when-starpilot-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      What happens when StarPilot updates?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-if-it-wont-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      What if it won't start?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#making-your-own-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      Making your own port
     </span>
   </a>
   
@@ -2115,18 +2142,45 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#will-a-starpilot-update-break-my-port" class="md-nav__link">
+  <a href="#can-i-install-a-port-we-havent-added" class="md-nav__link">
     <span class="md-ellipsis">
-      Will a StarPilot update break my port?
+      Can I install a port we haven't added?
     </span>
   </a>
   
 </li>
       
         <li class="md-nav__item">
-  <a href="#turning-a-fork-into-a-module" class="md-nav__link">
+  <a href="#does-it-change-panda" class="md-nav__link">
     <span class="md-ellipsis">
-      Turning a fork into a module
+      Does it change Panda?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-happens-when-starpilot-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      What happens when StarPilot updates?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-if-it-wont-start" class="md-nav__link">
+    <span class="md-ellipsis">
+      What if it won't start?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#making-your-own-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      Making your own port
     </span>
   </a>
   
@@ -2153,36 +2207,28 @@
 
 
 <h1 id="zerog-vehicle-ports">ZeroG vehicle ports<a class="headerlink" href="#zerog-vehicle-ports" title="Permanent link">&para;</a></h1>
-<p>The <a href="../zerog/#yes-the-2003-dodge-intrepid">2003 Dodge Intrepid</a> is the example in ZeroG Store. It registers a vehicle and loads its own interface. It only runs in Dashcam Mode.</p>
-<table>
-<thead>
-<tr>
-<th>What Galaxy offers</th>
-<th>What it does today</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>Track compatibility</strong></td>
-<td>Checks the files a source package depends on. None of the fork's code runs.</td>
-</tr>
-<tr>
-<td><strong>Install</strong> on an approved port</td>
-<td>Stages the vehicle files, checks them and tries the port on restart. If startup never finishes, the next start goes back to the last working copy.</td>
-</tr>
-<tr>
-<td><strong>Rebuild Panda</strong></td>
-<td>Compiles the release application and checks the port again. The board keeps its current firmware.</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Trusted Packages</strong> is how we pick what everybody sees in Browse. Right now, running a native port also requires a separate approval for that version. Adding a repo yourself doesn't skip it.</p>
-<h2 id="will-a-starpilot-update-break-my-port">Will a StarPilot update break my port?<a class="headerlink" href="#will-a-starpilot-update-break-my-port" title="Permanent link">&para;</a></h2>
-<p>If the updater reports <strong>Incompatible with StarPilot</strong>, open ZeroG Store and check the module and files it lists. You can stay on the current version. If you choose <strong>Disable incompatible modules…</strong>, review the list, confirm and retry the update. <strong>If that port is the only reason StarPilot supports your car, disabling it removes that support.</strong></p>
-<h2 id="turning-a-fork-into-a-module">Turning a fork into a module<a class="headerlink" href="#turning-a-fork-into-a-module" title="Permanent link">&para;</a></h2>
-<p>Start with the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Keep the same folder structure under <code>modules/your-port/files/</code> as the files you changed in StarPilot. Start from a known StarPilot commit. Include only the changes needed for that car. Use the <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md">source exporter</a> to record the base and file versions.</p>
-<p>Today the <a href="https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/software/zerog_native.py">native installer</a> handles a limited set of Python, TOML and DBC files. If your fork touches the car controller, Panda, compiled code or shared settings, check every path. A clean patch can still depend on an old version of a file.</p>
-<p>If you need switches for your port, keep them in <a href="../zerog/#give-your-module-a-settings-section">its own section under Settings → ZeroG</a>. If startup fails, <a href="../zerog/#stuck-at-the-logo-or-looking-at-a-traceback">use Safe Mode</a> to disable modules.</p>
+<p>If you want to see how a port works, install the <a href="../zerog/#yes-the-2003-dodge-intrepid">2003 Dodge Intrepid</a>. It shows up in Vehicle Settings and loads its own interface. It only runs in Dashcam Mode.</p>
+<h2 id="can-i-install-a-port-we-havent-added">Can I install a port we haven't added?<a class="headerlink" href="#can-i-install-a-port-we-havent-added" title="Permanent link">&para;</a></h2>
+<p>Yes. <strong>Trusted Packages</strong> is how we pick what shows up in Browse for everybody. You can add a developer's repo yourself.</p>
+<ol>
+<li>Park and connect directly to Galaxy on the comma's local network. Open <strong>ZeroG Store → Sources</strong>, pick GitHub or GitLab and enter the repo and branch.</li>
+<li>Open the package. Check who owns the repo, the exact version, the files they changed and which cars they actually tested. Anybody can put somebody else's name in the author field.</li>
+<li>If you see <strong>Track compatibility</strong>, that's all the developer packaged. You can check for conflicts with an update. Nothing runs on your comma.</li>
+<li>If you see <strong>Install</strong>, read the warnings before you confirm. An external port can run the developer's Python during installation and at startup. It can change how your car behaves. We can't vouch for it and you're responsible for what you install.</li>
+</ol>
+<p>If a package requires <strong>Konik</strong>, select it in <strong>Data &amp; Connections</strong> and reboot first. Switching back to comma connect disables that package on restart.</p>
+<h2 id="does-it-change-panda">Does it change Panda?<a class="headerlink" href="#does-it-change-panda" title="Permanent link">&para;</a></h2>
+<p>On the Intrepid, no. <strong>Rebuild Panda</strong> builds the application that came with StarPilot and checks the port again.</p>
+<p>If the developer included Panda changes, Galaxy tells you. The comma runs checks, builds the application from source and compares it with the hashes the developer published. If the build fails or the hashes don't match, your previous install stays put. A matching hash doesn't tell you whether the code is safe.</p>
+<p><strong>Leave the vehicle off and keep the comma powered through the restart.</strong> StarPilot checks the connected boards before writing firmware. If the port needs a build for another board or a different wake setting, the developer needs to include it.</p>
+<h2 id="what-happens-when-starpilot-updates">What happens when StarPilot updates?<a class="headerlink" href="#what-happens-when-starpilot-updates" title="Permanent link">&para;</a></h2>
+<p>An external port is built for one exact StarPilot commit. Even if the version number looks the same, a different commit needs a matching build.</p>
+<p>If you see <strong>Incompatible with StarPilot</strong>, you can stay on your current version. To update anyway, switch back to <strong>Auto</strong> in Vehicle Settings, open ZeroG Store, choose <strong>Disable incompatible modules…</strong>, review the list and confirm. Retry the update in Software. <strong>If the only thing supporting your car was that port, you just disabled support for your car.</strong></p>
+<h2 id="what-if-it-wont-start">What if it won't start?<a class="headerlink" href="#what-if-it-wont-start" title="Permanent link">&para;</a></h2>
+<p>Restart while parked. If the trial didn't finish, StarPilot tries the last working port or goes back to the original vehicle software. If you're stuck at the logo or a traceback, <a href="../zerog/#stuck-at-the-logo-or-looking-at-a-traceback">use Safe Mode</a>. That disables the modules and lets StarPilot use its own firmware again. An interrupted flash can still require hardware recovery.</p>
+<h2 id="making-your-own-port">Making your own port<a class="headerlink" href="#making-your-own-port" title="Permanent link">&para;</a></h2>
+<p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Keep the same folders you have in StarPilot under <code>files/</code>. Only include the files you changed. The <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-about-an-actual-port-or-a-panda-change">exporter and build instructions</a> walk through the base commit, the platform IDs and the Panda builds. Run <code>python3 catalog.py</code> and commit the updated <code>zerog.json</code> along with your port.</p>
+<p>Put your switches in <a href="../zerog/#give-your-module-a-settings-section">Settings → ZeroG</a>. To give an agent the module format and test checklist, <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md">point it here</a>.</p>
 
 
 
@@ -2205,7 +2251,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 03:49:42 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 05:42:47 UTC">December 28, 2026</span>
   </span>
 
     
