@@ -988,6 +988,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#does-every-version-of-the-car-have-to-use-the-same-bus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Does every version of the car have to use the same bus?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#i-need-something-to-run-when-panda-starts" class="md-nav__link">
     <span class="md-ellipsis">
       I need something to run when Panda starts
@@ -2365,6 +2374,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#does-every-version-of-the-car-have-to-use-the-same-bus" class="md-nav__link">
+    <span class="md-ellipsis">
+      Does every version of the car have to use the same bus?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#i-need-something-to-run-when-panda-starts" class="md-nav__link">
     <span class="md-ellipsis">
       I need something to run when Panda starts
@@ -2484,6 +2502,8 @@
 <p>If you can use one StarPilot already has, use it. If you need a new one, check the number on the version you're building for. A number that was free six months ago might belong to another car now.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-my-car-needs-a-new-panda-safety-mode">Follow the new mode instructions</a>. Include the new header, its tests and the updated car schema. Leave the shared Panda files alone. ZeroG registers the mode when it builds. It checks that the car selects the right ID, the mode starts disarmed and the tests pass. You'll still need to test the car.</p>
 <p>A new mode uses catalog format 6. Older versions of ZeroG won't load anything in that catalog.</p>
+<h3 id="does-every-version-of-the-car-have-to-use-the-same-bus">Does every version of the car have to use the same bus?<a class="headerlink" href="#does-every-version-of-the-car-have-to-use-the-same-bus" title="Permanent link">&para;</a></h3>
+<p>No. If it depends on the hardware, <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-the-same-car-uses-two-different-buses">use the car's flags to select the bus</a>. Check what happens when the flag is on, when it's off and when another flag rules that hardware out.</p>
 <h3 id="i-need-something-to-run-when-panda-starts">I need something to run when Panda starts<a class="headerlink" href="#i-need-something-to-run-when-panda-starts" title="Permanent link">&para;</a></h3>
 <p>You can add lines to the board initialization section of <code>panda/board/main.c</code>. Keep the existing lines in order. Leave the rest of the file alone. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-can-i-change-at-panda-startup">Check where the additions go</a> before you build.</p>
 <p>Run the firmware command in the guide and copy the results into <code>port.firmware</code>. Rebuild your catalog. A Python-only change can use <code>{}</code> for firmware if it works with the release image. Changes to board startup always need a matching build.</p>
@@ -2520,7 +2540,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 19:05:57 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 19:15:04 UTC">December 28, 2026</span>
   </span>
 
     
