@@ -23,7 +23,7 @@ New languages and translation fixes belong in StarPilot itself. Open a PR so eve
 
 **We can't vouch for somebody else's code.** A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.
 
-Packages on our [Trusted Packages list](https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json) show up automatically in **Browse**. We approve one version of one package at a time. Adding somebody's theme doesn't put the rest of their repo on the list. Nothing installs itself.
+We approve one version of one package at a time. If we add your theme to the store, that doesn't put the rest of your repo in **Browse**. Nothing installs itself.
 
 ## How do I get my package in the default StarPilot store?
 
@@ -61,9 +61,11 @@ Tap **Find packages**, check the owner and add the source. Pick what you want fr
 
 ### Check for updates
 
-While parked, tap **Updates → Check all sources**. Pick the updates you want to install. If a repo didn't respond, you can retry just that one under **Sources**.
+When you open ZeroG while parked, Galaxy checks our signed package list if it's been at least an hour since the last check. Once your build has the online store, you can get new listings without updating StarPilot. If you're offline, you can still browse the last list you saved.
 
-The packages we include with StarPilot stay on the versions we reviewed. Checking for updates won't pull in whatever somebody pushed to their repo last night.
+Want to check right now? Tap **Updates → Check all sources**. That checks our list and any repos you've added. Pick the updates you want to install. If a repo didn't respond, you can retry it under **Sources**.
+
+If a package comes off our list, it doesn't uninstall itself. You can still turn it off or remove it under **Installed**.
 
 ### Share one package
 
@@ -152,6 +154,10 @@ Both checks stay inside your source. Nobody gets signed up for a second install.
 Add `"testedOn": ["7.1.5"]` to your module's `module.json`. Put each version you actually tried in that list and run `python3 catalog.py` again. It's optional. When you release an update, make sure the list still applies to that version of your module.
 
 ### Give your module a settings section
+
+If your module does five things, somebody's going to want two of them. Give them a switch for each feature that can work on its own. If one needs another turned on, say so right there.
+
+For a bigger project, keep related switches together in your module's section under **Galaxy → Settings → ZeroG**. People can also get there from **Installed → Settings** on your module. Try turning one feature off and make sure the others keep working.
 
 A theme with `sticker.png` gets a **Show sticker** switch automatically. Leave `showSticker` out of the manifest.
 
