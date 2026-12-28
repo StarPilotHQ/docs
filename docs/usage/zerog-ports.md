@@ -76,7 +76,7 @@ That covers the UI, messages, parameters, manager, services, shared libraries an
 
 Only changing the UI? Keep `--system` and leave off `--platform` and `--dashcam`. You can include the images, icons and sounds your changes use. Give new sounds their own filenames. [Here's what goes where](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-only-changed-the-ui). If you're just changing colors, use [StarBoard](./zerog.md#starboard) and skip the build.
 
-If you're exporting a whole branch, add `--runtime-only` to `export`. Check the list of tests and diagnostic tools it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.
+If you're exporting a whole branch, add `--runtime-only` to `export`. Check the list of tests, docs and development files it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.
 
 Run `stage` first, check the merged files and make sure manager still confirms startup. Run `python3 catalog.py --starpilot ../StarPilot` in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5. Older versions of ZeroG won't load it.
 
@@ -95,6 +95,14 @@ You can add lines to the board initialization section of `panda/board/main.c`. K
 Run the firmware command in the guide and copy the results into `port.firmware`. Rebuild your catalog. A Python-only change can use `{}` for firmware if it works with the release image. Changes to board startup always need a matching build.
 
 Before sharing a firmware change, test it on a bench you can recover. Check the board's signature before installation, after the new application starts and again after rollback. You should end up with the signature you started with.
+
+### My files used to be in a different folder
+
+Use the commit you started on. When ZeroG sees an older tree, it checks which folders moved under `openpilot/` and lists the new paths under `relocated`. If the file's been removed or we both changed the same lines, it'll stop and tell you where. Make your changes in the current version and try again.
+
+### Why did my Panda build change when you only changed the UI?
+
+The StarPilot commit is in the firmware. A new commit changes that file too. Rebuild against the version you want to support and check the new build. Don't copy the hash from your last release.
 
 ### Why did it merge but fail to build?
 
