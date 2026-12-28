@@ -33,17 +33,17 @@ Tap **Share package** and drop the link in the ticket. Tell us what it does, whi
 
 ## Module settings
 
-Each installed module gets its own section under **ZeroG**. Tap its name to see who published it, which version you have and what you can change. You can also get there from **ZeroG Store → Installed → Module settings**.
+Open **ZeroG Store → Installed**. If a module has settings, tap **Settings** on its card. That takes you straight to its section in **Galaxy → Settings → ZeroG**.
 
 Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.
 
 ## StarBoard
 
-Like the road from Aurora but want the rest of your screen to stay purple? Install **StarBoard** in Browse. Open **Galaxy → Settings → ZeroG → StarBoard**, pick **Nebula** and change **Road** to **Aurora**. That's it.
+Like the road from Aurora but want the rest of your screen to stay purple? Install **StarBoard** in Browse. Tap **Settings** on the StarBoard card, pick **Nebula** and change **Road** to **Aurora**. That's it.
 
 ![StarBoard styles in Galaxy](../assets/images/zerog/starboard.png){ width="340" }
 
-Tap a color in the store to preview it. Tap one in Settings to use it. **Match style** follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. **Leave unchanged** lets whatever was underneath show through.
+Tap a color to save it. The picture in the store will show your pick. **Match style** follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. **Leave unchanged** lets whatever was underneath show through.
 
 On a C4, try **Panels → Aurora**. Watch the eclipse when the screen wakes up, then take a look at the Settings and Updates buttons on the home screen. You'll see the same colors on the settings cards, the right side of the onroad screen and the MAX box when you change your set speed. Want the old look back? Pick **Leave unchanged** under Panels.
 
