@@ -2250,21 +2250,21 @@
 
 
 <h1 id="zerog">ZeroG<a class="headerlink" href="#zerog" title="Permanent link">&para;</a></h1>
-<p>If you asked me to make StarPilot play a sad trombone every time you engage, I'd probably tell you no.</p>
-<p>So now you can add it without me.</p>
+<p>If you asked us to make StarPilot play a sad trombone every time you engage, we'd probably tell you no.</p>
+<p>So now you can add it without us.</p>
 <h2 id="should-i-make-a-pr-or-a-zerog-module">Should I make a PR or a ZeroG module?<a class="headerlink" href="#should-i-make-a-pr-or-a-zerog-module" title="Permanent link">&para;</a></h2>
 <p>If it makes stock StarPilot better for everyone, open a PR. If it’s an optional customization, ZeroG is another way to share it. A popular add-on can become a built-in feature, but ZeroG should never be a prerequisite for contributing.</p>
 <p>New languages and translation fixes belong in StarPilot itself. Open a PR so everyone can use them without installing a module.</p>
 <h2 id="install-a-module">Install a module<a class="headerlink" href="#install-a-module" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Park and open <strong>ZeroG</strong> in Galaxy. Tap a package to see what it changes.</li>
-<li>Check <strong>View source</strong>. Look at who actually owns the repo and what files you're about to install. Anybody can put my name in the author field.</li>
+<li>Check <strong>View source</strong>. Look at who actually owns the repo and what files you're about to install. Anybody can put someone else's name in the author field.</li>
 <li>Tap <strong>Install</strong> and confirm you trust that owner and version. You can turn it off again under <strong>Installed</strong>. <strong>Uninstall</strong> removes your copy.</li>
 </ol>
-<p><strong>I can't vouch for somebody else's code.</strong> A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.</p>
-<p>The packages on my <a href="https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json">Trusted Packages list</a> show up automatically alongside <a href="https://github.com/firestar5683/ZeroG">mine</a>. I pick individual versions. If I add somebody's theme, that doesn't give them permission to put everything else they make on your screen. Nothing installs itself.</p>
+<p><strong>We can't vouch for somebody else's code.</strong> A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.</p>
+<p>Packages on our <a href="https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json">Trusted Packages list</a> show up automatically in <strong>Browse</strong>. We approve one version of one package at a time. Adding somebody's theme doesn't put the rest of their repo on the list. Nothing installs itself.</p>
 <h2 id="somebody-sent-me-their-repo">Somebody sent me their repo<a class="headerlink" href="#somebody-sent-me-their-repo" title="Permanent link">&para;</a></h2>
-<p>Tap <strong>Add source</strong>, pick GitHub or GitLab and enter their username and branch. For example, <code>firestar5683/main</code> looks for a repo called <code>ZeroG</code> on my <code>main</code> branch. Mine's already there. If they named theirs something else, use <code>username/repo-name@branch</code>.</p>
+<p>Tap <strong>Add source</strong>, pick GitHub or GitLab and enter their username and branch. For example, <code>firestar5683/main</code> opens the <code>main</code> branch of the example <code>ZeroG</code> repo. It's already there. If they named theirs something else, use <code>username/repo-name@branch</code>.</p>
 <p>Tap <strong>Find packages</strong>, check the owner and add the source. Pick what you want from <strong>Browse</strong>. You can check a source you added for new versions under <strong>Sources</strong>, then open <strong>Updates</strong> to see what changed.</p>
 <h3 id="share-one-package">Share one package<a class="headerlink" href="#share-one-package" title="Permanent link">&para;</a></h3>
 <p>Open the package and tap <strong>Share package</strong>. Send the link or copy it. Whoever gets it can paste the whole thing into <strong>Add source</strong> in Galaxy. They get to look at the same version you did and decide if they want it. If the branch has moved and Galaxy can't find that copy, grab a new link.</p>
@@ -2272,7 +2272,7 @@
 <p>If a developer gives you <code>username/beta</code>, add it like any other source. Go back to <strong>Browse</strong> and turn on <strong>Show betas</strong>. If you already have the regular version installed, disable it before trying the beta from another branch. You can switch back the same way.</p>
 <p><strong>Experimental</strong> is a separate warning. Check the release notes before you try it. You'll have to confirm you're okay with the risk even if you've installed something else from that same developer.</p>
 <h2 id="yes-the-2003-dodge-intrepid">Yes, the 2003 Dodge Intrepid<a class="headerlink" href="#yes-the-2003-dodge-intrepid" title="Permanent link">&para;</a></h2>
-<p>I wanted an example you could actually install and find in the vehicle list. It registers a vehicle and loads its own interface. <strong>It's Dashcam Mode only.</strong> It won't detect an Intrepid, steer it or run cruise control.</p>
+<p>We wanted an example you could actually install and find in the vehicle list. It registers a vehicle and loads its own interface. <strong>It's Dashcam Mode only.</strong> It won't detect an Intrepid, steer it or run cruise control.</p>
 <ol>
 <li>Install <strong>Dodge Intrepid Port</strong> and restart the comma while parked. Give it a chance to finish checking the port.</li>
 <li>Open <strong>Vehicle Settings</strong> and look for <strong>Dodge Intrepid</strong>. You can select it to try the example.</li>
@@ -2287,11 +2287,11 @@
 <p>If the logo is still up after 90 seconds, StarPilot tries to open the recovery screen. If you can't tap anything, power cycle the comma while parked. When ZeroG sees the last startup never finished drawing the screen, it starts with every module disabled. This works once the StarPilot launcher has reached ZeroG. It can't fix a device that never boots that far.</p>
 <p>Open <strong>Galaxy → ZeroG → Exit Safe Mode</strong>. Your downloads are still there and everything stays off. Check your vehicle selection, then turn things back on one at a time. Leave the one that broke startup off.</p>
 <h2 id="make-your-own-module">Make your own module<a class="headerlink" href="#make-your-own-module" title="Permanent link">&para;</a></h2>
-<p>Fork <a href="https://github.com/firestar5683/ZeroG">my ZeroG repo</a>. Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.</p>
+<p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.</p>
 <p>For a sound, replace <code>modules/sad-trombone/files/engage.wav</code>, rename the folder and change the ID in <code>module.json</code> to match. Run <code>python3 catalog.py</code> from the top of the repo. Commit the files <strong>and</strong> the <code>zerog.json</code> it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md">Here's the walkthrough with the file formats and examples</a>. If you're working on a car, look at <a href="https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car">the four files in the Intrepid port</a>. Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.</p>
 <p>Want to let people try an update without replacing the one everybody else uses? Leave the working copy on <code>main</code> and put the test copy on <code>beta</code>. You can also mark an individual module with <code>"channel": "beta"</code>. Use <code>"experimental": true</code> if you need the extra warning on either channel. Put what might break in <code>notes</code>.</p>
-<p>A source package can track compatibility. Running a native port takes a separate review. If you want yours to show up for everybody, send me the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.</p>
+<p>A source package can track compatibility. Running a native port takes a separate review. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.</p>
 <p>To instruct your agent on proper formatting for a ZeroG module, <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md">point it here</a>.</p>
 <blockquote>
 <p>Build me a ZeroG module that replaces the engage sound with this WAV. Follow ZEROG_AGENT.md and give me a repo I can add in Galaxy.</p>
@@ -2318,7 +2318,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 27, 2026 23:17:50 UTC">December 27, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 03:11:16 UTC">December 28, 2026</span>
   </span>
 
     
