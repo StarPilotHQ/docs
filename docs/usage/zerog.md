@@ -93,6 +93,14 @@ If the logo is still up after 90 seconds, StarPilot tries to open the recovery s
 
 Open **Galaxy → ZeroG Store → Exit Safe Mode**. Your downloads are still there and everything stays off. Check your vehicle selection, then turn things back on one at a time. Leave the one that broke startup off.
 
+### What if ZeroG can't read the package list?
+
+If one of your sources disappeared, add it again. You can still disable or uninstall the packages you already have.
+
+If the list itself is damaged, restart while parked. Connect directly to the comma, open **Galaxy → ZeroG** and tap **Recover ZeroG…**. You'll only see that button in Safe Mode when ZeroG can't read the list.
+
+This saves a copy of the broken list on the comma and gives you an empty one. You'll need to add your sources and install your packages again. Your other StarPilot settings stay put. If you just need to turn off a bad module, use **Exit Safe Mode** instead.
+
 ## Make your own module
 
 Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.
