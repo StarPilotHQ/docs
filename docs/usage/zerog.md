@@ -45,7 +45,7 @@ Like the road from Aurora but want the rest of your screen to stay purple? Insta
 
 Tap a color to save it. The picture in the store will show your pick. **Match style** follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. **Leave unchanged** lets whatever was underneath show through.
 
-On a C4, try **Panels → Aurora**. Watch the eclipse when the screen wakes up, then take a look at the Settings and Updates buttons on the home screen. You'll see the same colors on the settings cards, the right side of the onroad screen and the MAX box when you change your set speed. Want the old look back? Pick **Leave unchanged** under Panels.
+On a C4, try **Panels → Aurora**. Open Settings to see the color on the cards. You'll also see it on the Widget Stack and the MAX box when you change your set speed. The home screen stays the same. Pick **Leave unchanged** under Panels to keep your usual colors.
 
 If you install more than one StarBoard theme, the higher **Layer priority** wins. Same priority? The last one you installed wins. Your original layout stays put. Turn the themes off to get your colors back.
 
