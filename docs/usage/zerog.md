@@ -5,9 +5,9 @@ description: Install a ZeroG module in Galaxy, try the Dodge Intrepid example, r
 
 # ZeroG
 
-If you asked me to make StarPilot play a sad trombone every time you engage, I'd probably tell you no.
+If you asked us to make StarPilot play a sad trombone every time you engage, we'd probably tell you no.
 
-So now you can add it without me.
+So now you can add it without us.
 
 ## Should I make a PR or a ZeroG module?
 
@@ -18,16 +18,16 @@ New languages and translation fixes belong in StarPilot itself. Open a PR so eve
 ## Install a module
 
 1. Park and open **ZeroG** in Galaxy. Tap a package to see what it changes.
-2. Check **View source**. Look at who actually owns the repo and what files you're about to install. Anybody can put my name in the author field.
+2. Check **View source**. Look at who actually owns the repo and what files you're about to install. Anybody can put someone else's name in the author field.
 3. Tap **Install** and confirm you trust that owner and version. You can turn it off again under **Installed**. **Uninstall** removes your copy.
 
-**I can't vouch for somebody else's code.** A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.
+**We can't vouch for somebody else's code.** A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.
 
-The packages on my [Trusted Packages list](https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json) show up automatically alongside [mine](https://github.com/firestar5683/ZeroG). I pick individual versions. If I add somebody's theme, that doesn't give them permission to put everything else they make on your screen. Nothing installs itself.
+Packages on our [Trusted Packages list](https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json) show up automatically in **Browse**. We approve one version of one package at a time. Adding somebody's theme doesn't put the rest of their repo on the list. Nothing installs itself.
 
 ## Somebody sent me their repo
 
-Tap **Add source**, pick GitHub or GitLab and enter their username and branch. For example, `firestar5683/main` looks for a repo called `ZeroG` on my `main` branch. Mine's already there. If they named theirs something else, use `username/repo-name@branch`.
+Tap **Add source**, pick GitHub or GitLab and enter their username and branch. For example, `firestar5683/main` opens the `main` branch of the example `ZeroG` repo. It's already there. If they named theirs something else, use `username/repo-name@branch`.
 
 Tap **Find packages**, check the owner and add the source. Pick what you want from **Browse**. You can check a source you added for new versions under **Sources**, then open **Updates** to see what changed.
 
@@ -43,7 +43,7 @@ If a developer gives you `username/beta`, add it like any other source. Go back 
 
 ## Yes, the 2003 Dodge Intrepid
 
-I wanted an example you could actually install and find in the vehicle list. It registers a vehicle and loads its own interface. **It's Dashcam Mode only.** It won't detect an Intrepid, steer it or run cruise control.
+We wanted an example you could actually install and find in the vehicle list. It registers a vehicle and loads its own interface. **It's Dashcam Mode only.** It won't detect an Intrepid, steer it or run cruise control.
 
 1. Install **Dodge Intrepid Port** and restart the comma while parked. Give it a chance to finish checking the port.
 2. Open **Vehicle Settings** and look for **Dodge Intrepid**. You can select it to try the example.
@@ -67,7 +67,7 @@ Open **Galaxy → ZeroG → Exit Safe Mode**. Your downloads are still there and
 
 ## Make your own module
 
-Fork [my ZeroG repo](https://github.com/firestar5683/ZeroG). Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.
+Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.
 
 For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder and change the ID in `module.json` to match. Run `python3 catalog.py` from the top of the repo. Commit the files **and** the `zerog.json` it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.
 
@@ -75,7 +75,7 @@ For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder 
 
 Want to let people try an update without replacing the one everybody else uses? Leave the working copy on `main` and put the test copy on `beta`. You can also mark an individual module with `"channel": "beta"`. Use `"experimental": true` if you need the extra warning on either channel. Put what might break in `notes`.
 
-A source package can track compatibility. Running a native port takes a separate review. If you want yours to show up for everybody, send me the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
+A source package can track compatibility. Running a native port takes a separate review. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
 
 To instruct your agent on proper formatting for a ZeroG module, [point it here](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md).
 
