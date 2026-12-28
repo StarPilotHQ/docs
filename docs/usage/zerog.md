@@ -57,7 +57,7 @@ We wanted an example you could actually install and find in the vehicle list. It
 2. Open **Vehicle Settings** and look for **Dodge Intrepid**. You can select it to try the example.
 3. When you're done, switch back to **Auto** before you disable or uninstall the port. Restart again to go back to the vehicle software that came with StarPilot.
 
-You can have one native port installed at a time. **Rebuild Panda** compiles the Panda application from your installed StarPilot release and checks the port again. It leaves the firmware on the board alone. A failed build keeps the previous install.
+You can have one native port installed at a time. On the Intrepid, **Rebuild Panda** checks the build and leaves the firmware on the board alone. An external port can include its own Panda changes. Galaxy tells you before you install one that updates the board.
 
 If a StarPilot update would break your port, the update stops. ZeroG shows you which module is in the way and why. You can stay on your current version or disable the affected modules and retry the update. If the port is your car's only support, disabling it takes that support away.
 
@@ -85,7 +85,7 @@ For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder 
 
 Want to let people try an update without replacing the one everybody else uses? Leave the working copy on `main` and put the test copy on `beta`. You can also mark an individual module with `"channel": "beta"`. Use `"experimental": true` if you need the extra warning on either channel. Put what might break in `notes`.
 
-A source package can track compatibility. Running a native port takes a separate review. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
+Want to share a port without waiting for us to add it? [Package it as an experimental vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
 
 ### Give your module a settings section
 
