@@ -49,6 +49,12 @@ If a developer gives you `username/beta`, add it like any other source. Go back 
 
 **Experimental** is a separate warning. Check the release notes before you try it. You'll have to confirm you're okay with the risk even if you've installed something else from that same developer.
 
+## What does “Author tested on” mean?
+
+If it says **Author tested on StarPilot 7.1.5**, that's the version the developer tried. It might work just fine on the version you're running.
+
+If yours isn't on the list, you'll get a heads-up when you tap **Install**. You can still try it. If the developer didn't list any versions, there's no extra message. ZeroG still checks for conflicts, and a native port still needs the right build.
+
 ## Yes, the 2003 Dodge Intrepid
 
 We wanted an example you could actually install and find in the vehicle list. It registers a vehicle and loads its own interface. **It's Dashcam Mode only.** It won't detect an Intrepid, steer it or run cruise control.
@@ -88,6 +94,10 @@ Want to let people try an update without replacing the one everybody else uses? 
 Want to share a port without waiting for us to add it? [Package it as an experimental vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
 
 If your change touches a shared controller or needs to run when Panda starts, [check which files you can include and how to test them](./zerog-ports.md#i-changed-more-than-the-car-folder).
+
+### List the StarPilot versions you tested
+
+Add `"testedOn": ["7.1.5"]` to your module's `module.json`. Put each version you actually tried in that list and run `python3 catalog.py` again. It's optional. When you release an update, make sure the list still applies to that version of your module.
 
 ### Give your module a settings section
 
