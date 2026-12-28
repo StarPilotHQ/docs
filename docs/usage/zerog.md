@@ -17,13 +17,21 @@ New languages and translation fixes belong in StarPilot itself. Open a PR so eve
 
 ## Install a module
 
-1. Park and open **ZeroG** in Galaxy. Tap a package to see what it changes.
+1. Park and open **ZeroG Store** in Galaxy. Tap a package to see what it changes.
 2. Check **View source**. Look at who actually owns the repo and what files you're about to install. Anybody can put someone else's name in the author field.
 3. Tap **Install** and confirm you trust that owner and version. You can turn it off again under **Installed**. **Uninstall** removes your copy.
 
 **We can't vouch for somebody else's code.** A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.
 
 Packages on our [Trusted Packages list](https://github.com/StarPilotHQ/StarPilot/blob/testing/openpilot/starpilot/galaxy/trusted_packages.json) show up automatically in **Browse**. We approve one version of one package at a time. Adding somebody's theme doesn't put the rest of their repo on the list. Nothing installs itself.
+
+## Module settings
+
+Want the colors from Crayon Catastrophe without the sticker? Open **Galaxy → Settings → ZeroG → Crayon Catastrophe** and turn off **Show sticker**. If all you want is the sad trombone, install **Sad Trombone** by itself.
+
+Each installed module gets its own section under **ZeroG**. Tap its name to see who published it, which version you have and what you can change. You can also get there from **ZeroG Store → Installed → Module settings**.
+
+Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.
 
 ## Somebody sent me their repo
 
@@ -53,6 +61,8 @@ You can have one native port installed at a time. **Rebuild Panda** compiles the
 
 If a StarPilot update would break your port, the update stops. ZeroG shows you which module is in the way and why. You can stay on your current version or disable the affected modules and retry the update. If the port is your car's only support, disabling it takes that support away.
 
+[See how ZeroG checks a vehicle port before installing it.](./zerog-ports.md)
+
 ## Stuck at the logo or looking at a traceback?
 
 **Park first.** On the error screen, tap **Safe Mode**, then **Disable & reboot**. You don't need Galaxy running to do this.
@@ -63,7 +73,7 @@ If a StarPilot update would break your port, the update stops. ZeroG shows you w
 
 If the logo is still up after 90 seconds, StarPilot tries to open the recovery screen. If you can't tap anything, power cycle the comma while parked. When ZeroG sees the last startup never finished drawing the screen, it starts with every module disabled. This works once the StarPilot launcher has reached ZeroG. It can't fix a device that never boots that far.
 
-Open **Galaxy → ZeroG → Exit Safe Mode**. Your downloads are still there and everything stays off. Check your vehicle selection, then turn things back on one at a time. Leave the one that broke startup off.
+Open **Galaxy → ZeroG Store → Exit Safe Mode**. Your downloads are still there and everything stays off. Check your vehicle selection, then turn things back on one at a time. Leave the one that broke startup off.
 
 ## Make your own module
 
@@ -77,6 +87,21 @@ Want to let people try an update without replacing the one everybody else uses? 
 
 A source package can track compatibility. Running a native port takes a separate review. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
 
+### Give your module a settings section
+
+Crayon Catastrophe gets **Show sticker** automatically because it includes `sticker.png`. Leave `showSticker` out of the manifest.
+
+For other controls, add a `settings` array to `module.json` next to `id` and `version`. Each entry needs `id`, `type`, `label` and `default`. You can also include a `description`. Use `toggle` for a switch, `select` for a list of `choices` or `slider` with `min`, `max` and `step`.
+
+Run `python3 catalog.py` again and commit the updated catalog. Galaxy draws the controls and saves the values with your module. Your code has to use those values. An installed vehicle port can import `module_settings` from `openpilot.starpilot.zerog` and call it once at startup with its module ID. It returns an empty dictionary when the port isn't active. Keep the settings in ZeroG. Don't add a page to Galaxy or register a StarPilot Param for each switch.
+
+- Use up to 24 controls per module. Give each one a unique ID of up to 48 characters. Start with a letter and stick to English letters, numbers and underscores. Labels can be 80 characters and optional descriptions can be 240.
+- A toggle needs a boolean default. A select needs 2 to 16 different choices of up to 64 characters each and a default from that list.
+- Sliders use whole numbers from -1,000,000 to 1,000,000. Use a positive step that lands on both the default and the maximum when you count up from the minimum.
+- Keep the ID and type the same between versions. If the old value still fits, the update keeps it. Otherwise it uses your new default.
+
+### Using an agent
+
 To instruct your agent on proper formatting for a ZeroG module, [point it here](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md).
 
-> Build me a ZeroG module that replaces the engage sound with this WAV. Follow ZEROG_AGENT.md and give me a repo I can add in Galaxy.
+> Use Sad Trombone as the starting point and replace the engage sound with this WAV. Follow ZEROG_AGENT.md and give me a repo I can add in Galaxy.

@@ -71,7 +71,9 @@ combines replayable clips and skips missing ranges.
 
 ## ZeroG
 
-Tap **ZeroG** in Galaxy to install individual themes, sounds and vehicle ports. [See how to make a module or recover with Safe Mode](./zerog.md).
+Open **ZeroG Store** to install a theme, sound or vehicle port. To change something you already installed, go to **Settings → ZeroG** and tap the module's name.
+
+[Module settings](./zerog.md#module-settings) · [Make a module](./zerog.md#make-your-own-module) · [Vehicle ports](./zerog-ports.md) · [Safe Mode](./zerog.md#stuck-at-the-logo-or-looking-at-a-traceback)
 
 ## Tools {#features}
 
