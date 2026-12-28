@@ -82,6 +82,12 @@ Run `stage` first, check the merged files and make sure manager still confirms s
 
 Test a clean install. Disable it and restart. Check that StarPilot works both ways before you ask anybody else to try it.
 
+### Can my module have its own buttons in Galaxy?
+
+For switches, sliders and lists, [use the settings that come with ZeroG](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#where-do-the-toggles-go). They'll show up under your module's name.
+
+If a button needs to run Python, a system package can [handle its own requests](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-galaxy-page-needs-to-talk-to-python). Leave Galaxy's server alone. Once your package finishes starting, park and sign in directly on the local network to try it.
+
 ### I need something to run when Panda starts
 
 You can add lines to the board initialization section of `panda/board/main.c`. Keep the existing lines in order. Leave the rest of the file alone. [Check where the additions go](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-can-i-change-at-panda-startup) before you build.
