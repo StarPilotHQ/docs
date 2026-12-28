@@ -78,7 +78,7 @@ Only changing the UI? Keep `--system` and leave off `--platform` and `--dashcam`
 
 If you're exporting a whole branch, add `--runtime-only` to `export`. Check the list of tests, docs and development files it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.
 
-Run `stage` first, check the merged files and make sure manager still confirms startup. Run `python3 catalog.py --starpilot ../StarPilot` in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5. Older versions of ZeroG won't load it.
+Run `stage` first, check the merged files and make sure manager still confirms startup. Run `python3 catalog.py --starpilot ../StarPilot` in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5, or 6 if it adds a new safety mode. Older versions of ZeroG won't load it.
 
 Test a clean install. Disable it and restart. Check that StarPilot works both ways before you ask anybody else to try it.
 
@@ -87,6 +87,14 @@ Test a clean install. Disable it and restart. Check that StarPilot works both wa
 For switches, sliders and lists, [use the settings that come with ZeroG](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#where-do-the-toggles-go). They'll show up under your module's name.
 
 If a button needs to run Python, a system package can [handle its own requests](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-galaxy-page-needs-to-talk-to-python). Leave Galaxy's server alone. Once your package finishes starting, park and sign in directly on the local network to try it.
+
+### My car needs a new safety mode
+
+If you can use one StarPilot already has, use it. If you need a new one, check the number on the version you're building for. A number that was free six months ago might belong to another car now.
+
+[Follow the new mode instructions](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-my-car-needs-a-new-panda-safety-mode). Include the new header, its tests and the updated car schema. Leave the shared Panda files alone. ZeroG registers the mode when it builds. It checks that the car selects the right ID, the mode starts disarmed and the tests pass. You'll still need to test the car.
+
+A new mode uses catalog format 6. Older versions of ZeroG won't load anything in that catalog.
 
 ### I need something to run when Panda starts
 
