@@ -45,6 +45,8 @@ Like the road from Aurora but want the rest of your screen to stay purple? Insta
 
 Tap a color in the store to preview it. Tap one in Settings to use it. **Match style** follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. **Leave unchanged** lets whatever was underneath show through.
 
+On a C4, try **Panels → Aurora**. Take a look at the Settings and Updates buttons on the home screen. You'll see the same colors on the settings cards, the right side of the onroad screen and the MAX box when you change your set speed. Want the old look back? Pick **Leave unchanged** under Panels.
+
 If you install more than one StarBoard theme, the higher **Layer priority** wins. Same priority? The last one you installed wins. Your original layout stays put. Turn the themes off to get your colors back.
 
 You can install **Sad Trombone** by itself. We're not making you change your entire screen to get a sound.
