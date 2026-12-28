@@ -77,6 +77,8 @@ We wanted an example you could actually install and find in the vehicle list. It
 
 You can have one native port installed at a time. On the Intrepid, **Rebuild Panda** checks the build and leaves the firmware on the board alone. An external port can include its own Panda changes. Galaxy tells you before you install one that updates the board.
 
+If you see [**Full system access**](./zerog-ports.md#why-does-it-say-full-system-access), the package can change what runs on the entire comma. Make sure you trust the owner before you tap **Install**. Their code can run during the build. Stay parked and keep power connected.
+
 If a StarPilot update would break your port, the update stops. ZeroG shows you which module is in the way and why. You can stay on your current version or disable the affected modules and retry the update. If the port is your car's only support, disabling it takes that support away.
 
 [See how ZeroG checks a vehicle port before installing it.](./zerog-ports.md)
@@ -112,6 +114,8 @@ For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder 
 Want to let people try an update without replacing the one everybody else uses? Leave the working copy on `main` and put the test copy on `beta`. You can also mark an individual module with `"channel": "beta"`. Use `"experimental": true` if you need the extra warning on either channel. Put what might break in `notes`.
 
 Want to share a port without waiting for us to add it? [Package it as an experimental vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility. If you want yours to show up for everybody, send us the repo, branch, module name, version and what you tested. For a car, include the platform IDs and which years and trims you tried.
+
+If you changed the UI, manager, messages or other parts of StarPilot too, [add `--system` to your package build](./zerog-ports.md#what-if-the-change-goes-all-the-way-from-the-ui-to-panda).
 
 If your change touches a shared controller or needs to run when Panda starts, [check which files you can include and how to test them](./zerog-ports.md#i-changed-more-than-the-car-folder).
 

@@ -30,6 +30,14 @@ If the developer added code that runs when Panda starts, Galaxy says **Changes P
 
 **Leave the vehicle off and keep the comma powered through the restart.** StarPilot checks the connected boards before writing firmware. If the port needs a build for another board or a different wake setting, the developer needs to include it.
 
+## Why does it say full system access?
+
+A port can change a lot more than your car. If you see **Full system access**, that package can change what runs when your comma starts, what gets uploaded and how it drives on every car you put it in.
+
+**Only install it if you trust the repo owner.** Their code can run while it's building, before you ever restart. Rolling back won't undo an upload or bring back files it deleted.
+
+Connect directly to Galaxy. Leave over 6 GiB free, stay parked and keep the comma powered. It builds a separate copy of StarPilot and checks it before you restart. If the build fails, your current install stays put.
+
 ## What happens when StarPilot updates?
 
 An external port is built for one exact StarPilot commit. Even if the version number looks the same, a different commit needs a matching build.
@@ -59,6 +67,18 @@ If you need a table or model file, keep it with the car code. You can include JS
 You can include `card.py`, `controlsd.py`, `plannerd.py`, `selfdrived.py` and existing Python modules directly under `openpilot/selfdrive/controls/lib/`. [Here's the full list of paths](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-a-file-all-the-cars-use).
 
 Keep the original folder structure. The exporter fills in `requires` with the original file IDs. Leave those alone. Put the platform check in your code so somebody moving their comma to a different car still gets the normal StarPilot behavior. Test both cars in replay.
+
+### What if the change goes all the way from the UI to Panda?
+
+You can put it in one package. Add `--system` to [the packing command](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-half-of-starpilot). Send the files you changed. The comma already has the rest.
+
+That covers the UI, messages, parameters, manager, services, shared libraries and vehicle code. If you changed Panda or a header it uses, include the profiles for the boards you tested. The launcher, updater, recovery code and Panda transport stay with StarPilot.
+
+If you're exporting a whole branch, add `--runtime-only` to `export`. Check the list of tests and diagnostic tools it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.
+
+Run `stage` first, check the merged files and make sure manager still confirms startup. Run `python3 catalog.py --starpilot ../StarPilot` in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5. Older versions of ZeroG won't load it.
+
+Test a clean install. Disable it and restart. Check that StarPilot works both ways before you ask anybody else to try it.
 
 ### I need something to run when Panda starts
 
