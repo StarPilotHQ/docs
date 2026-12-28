@@ -96,6 +96,10 @@ If you can use one StarPilot already has, use it. If you need a new one, check t
 
 A new mode uses catalog format 6. Older versions of ZeroG won't load anything in that catalog.
 
+### Does every version of the car have to use the same bus?
+
+No. If it depends on the hardware, [use the car's flags to select the bus](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-the-same-car-uses-two-different-buses). Check what happens when the flag is on, when it's off and when another flag rules that hardware out.
+
 ### I need something to run when Panda starts
 
 You can add lines to the board initialization section of `panda/board/main.c`. Keep the existing lines in order. Leave the rest of the file alone. [Check where the additions go](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-can-i-change-at-panda-startup) before you build.
