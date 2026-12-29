@@ -73,7 +73,9 @@ You can install **Sad Trombone** by itself. We're not making you change your ent
 
 ## Somebody sent me their repo
 
-Tap **Add source**, pick GitHub or GitLab and enter their username and branch. For example, `firestar5683/main` opens the `main` branch of the example `ZeroG` repo. It's already there. If they named theirs something else, use `username/repo-name@branch`.
+Tap **Add source** and pick GitHub or GitLab. Paste the link or type `owner/repo`. For the example repo, that's `firestar5683/ZeroG`. Galaxy uses the repo's default branch.
+
+If they want you to try a specific branch, use `owner/repo@branch`. A username by itself opens that person's `ZeroG` repo. The old `username/branch` shortcut still works for public repos unless they also have a repo with that name. In that case use `username/ZeroG@branch`.
 
 Tap **Find packages**, check the owner and add the source. Pick what you want from **Browse**. Search by name, author or vehicle. If you've added a bunch of repos, narrow it down by source or package type.
 
@@ -82,7 +84,7 @@ Tap **Find packages**, check the owner and add the source. Pick what you want fr
 Yes. If you're just trying something with a few people, give them read access to the repo. Everybody uses their own token. **Don't send them yours.**
 
 1. Park and connect directly to Galaxy. Local Galaxy uses HTTP. Use your own hotspot or a secure tunnel. Stay off shared Wi-Fi.
-2. In **ZeroG → Sources**, pick GitHub or GitLab and enter `owner/repo@branch`. Check **Private repository**.
+2. In **ZeroG → Sources**, pick GitHub or GitLab and enter `owner/repo` or `owner/repo@branch`. Check **Private repository**.
 3. Put a short-lived token in the token field. On GitHub, select just that repo and give it read access to **Contents**. On GitLab, use `read_api`. A project token keeps access to one project.
 4. Tap **Find packages** and check the owner. Installing a private module gives it the same access to your comma as a public one.
 
@@ -104,7 +106,7 @@ Open the package and tap **Share package**. Send the link or copy it. Whoever ge
 
 ### Try a beta
 
-If a developer gives you `username/beta`, add it like any other source. Go back to **Browse** and turn on **Show betas**. If you already have the regular version installed, disable it before trying the beta from another branch. You can switch back the same way.
+If a developer gives you `owner/repo@beta`, add it like any other source. Go back to **Browse** and turn on **Show betas**. If you already have the regular version installed, disable it before trying the beta from another branch. You can switch back the same way.
 
 **Experimental** is a separate warning. Check the release notes before you try it. You'll have to confirm you're okay with the risk even if you've installed something else from that same developer.
 
