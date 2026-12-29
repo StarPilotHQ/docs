@@ -2457,7 +2457,7 @@
 <h2 id="can-i-install-a-port-we-havent-added">Can I install a port we haven't added?<a class="headerlink" href="#can-i-install-a-port-we-havent-added" title="Permanent link">&para;</a></h2>
 <p>Yes. <strong>Trusted Packages</strong> is how we pick what shows up in Browse for everybody. You can add a developer's repo yourself.</p>
 <ol>
-<li>Park and connect directly to Galaxy on the comma's local network. Open <strong>ZeroG Store → Sources</strong>, pick GitHub or GitLab and enter the repo and branch.</li>
+<li>Park and connect directly to Galaxy on the comma's local network. Open <strong>ZeroG → Sources</strong>, pick GitHub or GitLab and enter the repo and branch.</li>
 <li>Open the package. Check who owns the repo, the exact version, the files they changed and which cars they actually tested. Anybody can put somebody else's name in the author field.</li>
 <li>If you see <strong>Track compatibility</strong>, that's all the developer packaged. You can check for conflicts with an update. Nothing runs on your comma.</li>
 <li>If you see <strong>Install</strong>, read the warnings before you confirm. An external port can run the developer's Python during installation and at startup. It can change how your car behaves. We can't vouch for it and you're responsible for what you install.</li>
@@ -2475,12 +2475,12 @@
 <p>Connect directly to Galaxy. Leave over 6 GiB free, stay parked and keep the comma powered. It builds a separate copy of StarPilot and checks it before you restart. If the build fails, your current install stays put.</p>
 <h2 id="what-happens-when-starpilot-updates">What happens when StarPilot updates?<a class="headerlink" href="#what-happens-when-starpilot-updates" title="Permanent link">&para;</a></h2>
 <p>An external port is built for one exact StarPilot commit. Even if the version number looks the same, a different commit needs a matching build.</p>
-<p>If you see <strong>Incompatible with StarPilot</strong>, you can stay on your current version. To update anyway, switch back to <strong>Auto</strong> in Vehicle Settings, open ZeroG Store, choose <strong>Disable incompatible modules…</strong>, review the list and confirm. Retry the update in Software. <strong>If the only thing supporting your car was that port, you just disabled support for your car.</strong></p>
+<p>If you see <strong>Incompatible with StarPilot</strong>, you can stay on your current version. To update anyway, switch back to <strong>Auto</strong> in Vehicle Settings, open ZeroG, choose <strong>Disable incompatible modules…</strong>, review the list and confirm. Retry the update in Software. <strong>If the only thing supporting your car was that port, you just disabled support for your car.</strong></p>
 <h2 id="what-if-it-wont-start">What if it won't start?<a class="headerlink" href="#what-if-it-wont-start" title="Permanent link">&para;</a></h2>
 <p>Restart while parked. If the trial didn't finish, StarPilot tries the last working port or goes back to the original vehicle software. If you're stuck at the logo or a traceback, <a href="../zerog/#stuck-at-the-logo-or-looking-at-a-traceback">use Safe Mode</a>. That disables the modules and lets StarPilot use its own firmware again. An interrupted flash can still require hardware recovery.</p>
 <h2 id="making-your-own-port">Making your own port<a class="headerlink" href="#making-your-own-port" title="Permanent link">&para;</a></h2>
 <p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Keep the same folders you have in StarPilot under <code>files/</code>. Only include the files you changed. The <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-about-an-actual-port-or-a-panda-change">exporter and build instructions</a> walk through the base commit, the platform IDs and the Panda builds. Run <code>python3 catalog.py</code> and commit the updated <code>zerog.json</code> along with your port.</p>
-<p>Put your switches in <a href="../zerog/#give-your-module-a-settings-section">Settings → ZeroG</a>.</p>
+<p>Put your switches in <a href="../zerog/#give-your-module-a-settings-section">your module's settings</a>.</p>
 <h3 id="my-changes-are-in-a-few-different-folders">My changes are in a few different folders<a class="headerlink" href="#my-changes-are-in-a-few-different-folders" title="Permanent link">&para;</a></h3>
 <p>That's fine. You can keep them separate while you work on them. Run <code>pack-port</code> from the exact StarPilot version you're building for. Give it each source folder, your package info and the platforms you're adding. It puts everything in one module, figures out which original files you replaced and builds the Panda profiles you asked for.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#put-the-port-together">Here's the command and what goes in each folder.</a></p>
@@ -2540,7 +2540,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 28, 2026 19:15:04 UTC">December 28, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 00:33:46 UTC">December 29, 2026</span>
   </span>
 
     
