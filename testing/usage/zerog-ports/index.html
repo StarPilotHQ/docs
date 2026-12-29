@@ -952,6 +952,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#can-i-change-one-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I change one function?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#can-i-plug-in-a-radar" class="md-nav__link">
     <span class="md-ellipsis">
       Can I plug in a radar?
@@ -2365,6 +2374,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#can-i-change-one-function" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I change one function?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#can-i-plug-in-a-radar" class="md-nav__link">
     <span class="md-ellipsis">
       Can I plug in a radar?
@@ -2544,6 +2562,12 @@
 <p>Keep each change small. Start from the StarPilot commit you're targeting, even if you already run several modules. If you copy files out of your running build, you can accidentally ship somebody else's changes too. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#will-it-work-with-other-modules">Here's how to test your module alongside another one</a>.</p>
 <p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Keep the same folders you have in StarPilot under <code>files/</code>. Only include the files you changed. The <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-about-an-actual-port-or-a-panda-change">exporter and build instructions</a> walk through the base commit, the platform IDs and the Panda builds. Run <code>python3 catalog.py</code> and commit the updated <code>zerog.json</code> along with your port.</p>
 <p>Put your switches in <a href="../zerog/#give-your-module-a-settings-section">your module's settings</a>.</p>
+<h3 id="can-i-change-one-function">Can I change one function?<a class="headerlink" href="#can-i-change-one-function" title="Permanent link">&para;</a></h3>
+<p>Yes. You don't have to send us a PR asking us to put a hook there first.</p>
+<p>Find the Python function or method you want to change. Add <code>hooks</code> to <code>module.json</code> and pair its full name with the name of your function in <code>files/hooks.py</code>. Set <code>experimental</code> to <code>true</code>. Leave out the StarPilot commit. Run <code>python3 catalog.py --starpilot ../StarPilot</code> and commit the updated <code>zerog.json</code> with your module.</p>
+<p>Your function gets the next function in line, your <a href="../zerog/#give-your-module-a-settings-section">module settings</a> and the original arguments. If two modules hook the same thing, the one installed last gets called first. Call <code>next_call(*args, **kwargs)</code> once to keep the other module and the original working.</p>
+<p>If we move or remove the function, ZeroG stops the update and tells you what it couldn't find. If we change what the function does, you'll still need to test yours. A hook runs inside StarPilot and can affect every car. <a href="../zerog/#what-am-i-agreeing-to-when-i-install-a-hook">Read the install warning</a>.</p>
+<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function">How to write and test a hook</a> · <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks">Instructions for your agent</a></p>
 <h3 id="can-i-plug-in-a-radar">Can I plug in a radar?<a class="headerlink" href="#can-i-plug-in-a-radar" title="Permanent link">&para;</a></h3>
 <p>Yes. Use <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy">Radar API 1</a>. Put your decoder in <code>files/radar.py</code>. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch <code>card.py</code> or build a whole copy of StarPilot.</p>
 <p>The decoder runs separately, only on the vehicles you list and only when StarPilot has no active factory radar. It can't set up a new bus through this interface. Use one decoder per vehicle. Bad tracks can affect braking and acceleration, so check the data against a recording and try it on the bench first.</p>
@@ -2612,7 +2636,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 05:32:52 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 05:57:02 UTC">December 29, 2026</span>
   </span>
 
     

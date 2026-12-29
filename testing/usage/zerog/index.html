@@ -961,6 +961,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-am-i-agreeing-to-when-i-install-a-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      What am I agreeing to when I install a hook?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-i-install-more-than-one-system-module" class="md-nav__link">
     <span class="md-ellipsis">
       Can I install more than one System module?
@@ -2418,6 +2427,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-am-i-agreeing-to-when-i-install-a-hook" class="md-nav__link">
+    <span class="md-ellipsis">
+      What am I agreeing to when I install a hook?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-i-install-more-than-one-system-module" class="md-nav__link">
     <span class="md-ellipsis">
       Can I install more than one System module?
@@ -2594,6 +2612,9 @@
 <p>If yours isn't on the list, you'll get a heads-up when you tap <strong>Install</strong>. You can still try it. If the developer didn't list any versions, there's no extra message. ZeroG still checks for conflicts, and a native port still needs the right build.</p>
 <h2 id="do-i-need-a-new-package-every-time-starpilot-updates">Do I need a new package every time StarPilot updates?<a class="headerlink" href="#do-i-need-a-new-package-every-time-starpilot-updates" title="Permanent link">&para;</a></h2>
 <p>Usually no. ZeroG tries the module you already have against the new release. If it needs to rebuild, stay parked and give it time. <a href="../zerog-ports/#what-happens-when-starpilot-updates">Here's what happens if the build fails or the module changes Panda</a>.</p>
+<h2 id="what-am-i-agreeing-to-when-i-install-a-hook">What am I agreeing to when I install a hook?<a class="headerlink" href="#what-am-i-agreeing-to-when-i-install-a-hook" title="Permanent link">&para;</a></h2>
+<p>Open the package and look at the list of functions it changes. A hook runs inside StarPilot. It can read your data and change how the car behaves. The list tells you where the code runs. It doesn't limit what the code can do. Check <code>files/hooks.py</code> and make sure you trust the repo owner before installing it.</p>
+<p>If something's acting up, go to <strong>ZeroG → Installed</strong>, disable the module and restart while parked. If you can't get past the logo, <a href="#stuck-at-the-logo-or-looking-at-a-traceback">use Safe Mode</a>.</p>
 <h2 id="can-i-install-more-than-one-system-module">Can I install more than one System module?<a class="headerlink" href="#can-i-install-more-than-one-system-module" title="Permanent link">&para;</a></h2>
 <p>Yes. You can leave your vehicle port installed and add a System module. If you have two that change the same file, try it. Changing two different things in one file is usually fine.</p>
 <p>Stay parked and connected to Galaxy. ZeroG builds the enabled modules together. If it can't sort out an overlap, it'll tell you which file and packages are involved. Your last build stays put. You can disable one under <strong>ZeroG → Installed</strong> and try again. You don't have to uninstall it.</p>
@@ -2627,6 +2648,7 @@
 <p>This saves a copy of the broken list on the comma and gives you an empty one. You'll need to add your sources and install your packages again. Your other StarPilot settings stay put. If you just need to turn off a bad module, use <strong>Exit Safe Mode</strong> instead.</p>
 <h2 id="make-your-own-module">Make your own module<a class="headerlink" href="#make-your-own-module" title="Permanent link">&para;</a></h2>
 <p><strong>Adding driving models?</strong> <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#i-just-want-to-add-my-models">Point ZeroG at your model list</a> with <code>files/models.json</code>. You can update your own list without patching ours. Models run code. Make sure you trust the person who can change that list.</p>
+<p><strong>Changing one Python function?</strong> <a href="../zerog-ports/#can-i-change-one-function">Use a runtime hook</a>. You can leave the original file alone.</p>
 <p><strong>Adding a radar?</strong> <a href="../zerog-ports/#can-i-plug-in-a-radar">Write a decoder</a> without replacing any StarPilot files.</p>
 <p>Already have a branch with the changes you want? <a href="../zerog-ports/#my-code-is-already-in-a-branch">Turn it into a System module</a> without copying every file over by hand.</p>
 <p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.</p>
@@ -2684,7 +2706,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 05:32:52 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 05:57:02 UTC">December 29, 2026</span>
   </span>
 
     
