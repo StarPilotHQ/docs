@@ -96,7 +96,13 @@ If we change what a function does, you'll still need to test yours. A hook runs 
 
 ### Can I plug in a radar?
 
-Yes. Use [Radar API 1](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy). Put your decoder in `files/radar.py`. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch `card.py` or build a whole copy of StarPilot.
+Yes. Use the [radar decoder guide](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy). Put your decoder in `files/radar.py`. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch `card.py` or build a whole copy of StarPilot.
+
+Use **Radar API 2** if you need the CAN IDs seen at startup or want to show what's going on with the sensor. Add `--radar-api 2` when you create the decoder. Existing Radar API 1 modules still work.
+
+Open **Galaxy → ZeroG → Installed** and select the module. **Last radar report** shows `searching`, `active`, `blocked` or `lost` and the reason if the developer supplied one. Tap **Refresh** to check again. With StarPilot longitudinal control, the driver gets the standard radar alerts.
+
+Unplugging the sensor and getting a scan with no targets are two different things. Only return `[]` for a completed empty scan. A decoder crash or 200 ms without a fresh report raises a fault. StarPilot doesn't automatically switch to vision.
 
 The decoder runs separately, only on the vehicles you list and only when StarPilot has no active factory radar. It can't set up a new bus through this interface. Use one decoder per vehicle. Bad tracks can affect braking and acceleration, so check the data against a recording and try it on the bench first.
 
