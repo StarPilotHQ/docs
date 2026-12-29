@@ -211,7 +211,21 @@ Leave the terminal open. On that same computer, open the full address it prints,
 
 ### Create a module in Studio
 
-Click **New module**, enter a unique package ID, a display name and your name as the author. Pick **service** to try the walkthrough below. Click **Create files** and open the `ZeroG` folder in your editor.
+Want to see what your code can do with data from the car? Open **API explorer**. You'll see the signals and hooks available in the copy of StarPilot you started Studio with.
+
+1. Under **carState**, click **vEgo**. Give the package an ID and a name, fill in the author and click **Create files**. Studio writes the Python service, the Galaxy cards and `module.json` for you.
+2. Open **Replay** and read the generated service. The numbers in **Sample inputs** are made up. For `vEgo` they're in meters per second. Change a few, click **Fill events** and look at what the service will receive.
+3. Once you've reviewed the code, check the box and click **Run once → View output**. Drag the slider. The chart and the Galaxy card show what the service returned at that point. You can do all of this with the comma unplugged.
+
+Want a different starting point? Click **New module** and pick the parts you want. Pick **service** for the counter walkthrough below. If you want to change one function, find it in **API explorer** and click **Create hook**.
+
+### Do I have to write the JSON?
+
+Studio generates it when you create the module. Open **Manifest** to edit the listing, set the versions you've tested, pick service events, change the cards and add Galaxy switches. Check the permissions on the right. A new subscription can add access. Removing a subscription leaves existing permissions in place.
+
+**Save manifest** checks the package and writes `modules/<id>/module.json`. If you've changed the same file in your editor, reload it before trying again. You'll still write the code that uses a new event or switch. The service starts in parked mode. Pick when it should run under **Service inputs**.
+
+Ready to share? **Checks & upload → Build catalog** checks all the packages in your repo and writes `zerog.json`. Review the changes and commit the catalog with your modules. You can skip that step for a [direct upload](#test-it-on-your-comma).
 
 ### Where do I put my code?
 
