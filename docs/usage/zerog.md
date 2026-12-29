@@ -212,12 +212,12 @@ If your change touches a shared controller or needs to run when Panda starts, [c
 
 Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep `zerog.py` and `catalog.py`. Remove the example folders from your fork once you're done looking at them.
 
-Run this in your fork with Python 3.11 or newer. Use your module's ID for `$ID` and your own name for `$AUTHOR`.
+Activate the Python environment for a copy of StarPilot you trust. Run this in your ZeroG fork. You'll need Python 3.11 or newer and Pillow for the example pictures. Use your module's ID for `$ID` and your own name for `$AUTHOR`.
 
 ```sh
 export STARPILOT=../StarPilot
 python3 zerog.py create "$ID" --kind dashboard --author "$AUTHOR"
-python3 zerog.py test
+python3 zerog.py test "$ID"
 python3 zerog.py preview "$ID" --live
 ```
 
@@ -225,9 +225,13 @@ Open the address it prints. Change the title in `module.json` and save it. You s
 
 To see what the dashboard actually draws, [run your service locally and feed the result to the preview](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-see-it-without-pushing-it). Try each switch with `--settings settings.json`. You shouldn't have to install a module on your comma just to find out what it looks like with one feature turned off.
 
-Already have SSH set up? While parked, use `python3 zerog.py install --device "$DEVICE"` with your SSH host. Open **ZeroG → Sources → Review upload**. Check the digest and install it from Browse. You can do that as many times as you want without publishing anything or changing the version number.
+Got three other modules in your repo that are half done? You can leave them there. Give `test` or `install` the IDs you want to try. They'll pull in anything those modules need from `depends` in the same repo. Leave the IDs off to check or send everything.
 
-Want it to work on two branches? Check out both copies of StarPilot somewhere you trust. Run `python3 zerog.py test --against ../StarPilot-stable`. It checks both copies and tells you which one has a problem. A release needs to have the API your module uses.
+Run `python3 zerog.py install "$ID" --output build.zip` to see exactly what would go on the comma. Open the zip and check the files. Your repo's `zerog.json` stays put.
+
+Already have SSH set up? While parked, use `python3 zerog.py install "$ID" --device "$DEVICE"` with your SSH host. Open **ZeroG → Sources → Review upload**. Check the digest and install it from Browse. You can do that as many times as you want without publishing anything or changing the version number.
+
+Want it to work on two branches? Check out both copies of StarPilot somewhere you trust. Run `python3 zerog.py test --against ../StarPilot-stable`. It checks the whole catalog on both copies and tells you which one has a problem. Run that before you publish. A release needs to have the API your module uses.
 
 [Pick a different starter, replay events or share code between packages](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#start-a-module-from-scratch).
 
