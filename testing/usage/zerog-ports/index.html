@@ -915,6 +915,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-if-two-modules-change-the-same-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      What if two modules change the same file?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-happens-when-starpilot-updates" class="md-nav__link">
     <span class="md-ellipsis">
       What happens when StarPilot updates?
@@ -941,6 +950,24 @@
   
     <nav class="md-nav" aria-label="Making your own port">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#can-i-plug-in-a-radar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I plug in a radar?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-code-is-already-in-a-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      My code is already in a branch
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#my-changes-are-in-a-few-different-folders" class="md-nav__link">
@@ -2301,6 +2328,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#what-if-two-modules-change-the-same-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      What if two modules change the same file?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-happens-when-starpilot-updates" class="md-nav__link">
     <span class="md-ellipsis">
       What happens when StarPilot updates?
@@ -2327,6 +2363,24 @@
   
     <nav class="md-nav" aria-label="Making your own port">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#can-i-plug-in-a-radar" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I plug in a radar?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#my-code-is-already-in-a-branch" class="md-nav__link">
+    <span class="md-ellipsis">
+      My code is already in a branch
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#my-changes-are-in-a-few-different-folders" class="md-nav__link">
@@ -2473,14 +2527,32 @@
 <p>A port can change a lot more than your car. If you see <strong>Full system access</strong>, that package can change what runs when your comma starts, what gets uploaded and how it drives on every car you put it in.</p>
 <p><strong>Only install it if you trust the repo owner.</strong> Their code can run while it's building, before you ever restart. Rolling back won't undo an upload or bring back files it deleted.</p>
 <p>Connect directly to Galaxy. Leave over 6 GiB free, stay parked and keep the comma powered. It builds a separate copy of StarPilot and checks it before you restart. If the build fails, your current install stays put.</p>
+<h2 id="what-if-two-modules-change-the-same-file">What if two modules change the same file?<a class="headerlink" href="#what-if-two-modules-change-the-same-file" title="Permanent link">&para;</a></h2>
+<p>If one changes the top of a file and another changes the bottom, you probably want both. ZeroG starts with the copy that came with StarPilot and tries to apply both edits. Identical edits only go in once. Two modules can even change different keys in the same JSON object.</p>
+<p>If both set the same thing to different values, neither gets to win just because you installed it last. For a file conflict, send the developer the file name, both module versions and your StarPilot commit. Check the package details for any conflicts the developer already listed.</p>
+<p>Every enabled vehicle port and System module goes into one build. ZeroG checks each car in that build. If two packages disagree about Dashcam Mode for the same car, or expect different Panda images for the same board, the install stops. A firmware change still has to match the developer's build for your hardware.</p>
+<p><strong>Switch to Auto before removing your selected car's port.</strong> Keep the comma powered while ZeroG rebuilds the remaining modules. If you just need everything off, use <strong>Disable all modules</strong> under <strong>Installed</strong>.</p>
 <h2 id="what-happens-when-starpilot-updates">What happens when StarPilot updates?<a class="headerlink" href="#what-happens-when-starpilot-updates" title="Permanent link">&para;</a></h2>
-<p>An external port is built for one exact StarPilot commit. Even if the version number looks the same, a different commit needs a matching build.</p>
+<p>You don't need a new version of a module every time we push to testing. For System modules and external ports that use our Panda firmware, the comma tries to carry your installed version forward. If we both edited the same file, it'll try to keep both changes.</p>
+<p>ZeroG builds and checks the new copy before StarPilot switches over. Leave the comma powered and stay parked. The first start checks the build again. If a trial fails after a software update, StarPilot won't start an old build on a different release. It can fall back to the new release with the modules off.</p>
+<p>Both StarPilot versions need the automatic rebuild feature. If your module includes its own Panda firmware, it still needs a build for the exact StarPilot commit.</p>
 <p>If you see <strong>Incompatible with StarPilot</strong>, you can stay on your current version. To update anyway, switch back to <strong>Auto</strong> in Vehicle Settings, open ZeroG, choose <strong>Disable incompatible modules…</strong>, review the list and confirm. Retry the update in Software. <strong>If the only thing supporting your car was that port, you just disabled support for your car.</strong></p>
 <h2 id="what-if-it-wont-start">What if it won't start?<a class="headerlink" href="#what-if-it-wont-start" title="Permanent link">&para;</a></h2>
-<p>Restart while parked. If the trial didn't finish, StarPilot tries the last working port or goes back to the original vehicle software. If you're stuck at the logo or a traceback, <a href="../zerog/#stuck-at-the-logo-or-looking-at-a-traceback">use Safe Mode</a>. That disables the modules and lets StarPilot use its own firmware again. An interrupted flash can still require hardware recovery.</p>
+<p>Restart while parked. If the new build didn't finish starting, StarPilot checks the last working build and restores its modules and settings together. Anything you just added stays installed and off.</p>
+<p>If the old build is damaged, needs a package you turned off or no longer matches your release, StarPilot falls back to the original vehicle software. It won't turn a port back on after you removed it. Check your vehicle selection before driving. If you're stuck at the logo or a traceback, <a href="../zerog/#stuck-at-the-logo-or-looking-at-a-traceback">use Safe Mode</a>. That disables the modules and lets StarPilot use its own firmware again. An interrupted flash can still require hardware recovery.</p>
 <h2 id="making-your-own-port">Making your own port<a class="headerlink" href="#making-your-own-port" title="Permanent link">&para;</a></h2>
+<p>Keep each change small. Start from the StarPilot commit you're targeting, even if you already run several modules. If you copy files out of your running build, you can accidentally ship somebody else's changes too. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#will-it-work-with-other-modules">Here's how to test your module alongside another one</a>.</p>
 <p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Keep the same folders you have in StarPilot under <code>files/</code>. Only include the files you changed. The <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-about-an-actual-port-or-a-panda-change">exporter and build instructions</a> walk through the base commit, the platform IDs and the Panda builds. Run <code>python3 catalog.py</code> and commit the updated <code>zerog.json</code> along with your port.</p>
 <p>Put your switches in <a href="../zerog/#give-your-module-a-settings-section">your module's settings</a>.</p>
+<h3 id="can-i-plug-in-a-radar">Can I plug in a radar?<a class="headerlink" href="#can-i-plug-in-a-radar" title="Permanent link">&para;</a></h3>
+<p>Yes. Use <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy">Radar API 1</a>. Put your decoder in <code>files/radar.py</code>. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch <code>card.py</code> or build a whole copy of StarPilot.</p>
+<p>The decoder runs separately, only on the vehicles you list and only when StarPilot has no active factory radar. It can't set up a new bus through this interface. Use one decoder per vehicle. Bad tracks can affect braking and acceleration, so check the data against a recording and try it on the bench first.</p>
+<h3 id="my-code-is-already-in-a-branch">My code is already in a branch<a class="headerlink" href="#my-code-is-already-in-a-branch" title="Permanent link">&para;</a></h3>
+<p>Use the latest <code>catalog.py</code> from the example ZeroG repo. In a separate StarPilot checkout, fetch your branch and leave the StarPilot release you're building for checked out. Then run this from your ZeroG repo with your own module ID, branch and vehicle.</p>
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>catalog.py<span class="w"> </span>--starpilot<span class="w"> </span>../StarPilot<span class="w"> </span>--system<span class="w"> </span>MODULE_ID<span class="w"> </span>--from<span class="w"> </span>FEATURE_BRANCH<span class="w"> </span>--platform<span class="w"> </span>PLATFORM_ID
+</code></pre></div>
+<p>That grabs your committed changes, checks them against the release and puts the package in your catalog. Check the name, author and description before you push. They come from your last commit.</p>
+<p>Leave off the platform for a UI change. If you're changing Panda, use the full build instructions below. Either way, test it on a parked comma before sharing it. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-code-is-already-in-a-branch">See what the command does</a>.</p>
 <h3 id="my-changes-are-in-a-few-different-folders">My changes are in a few different folders<a class="headerlink" href="#my-changes-are-in-a-few-different-folders" title="Permanent link">&para;</a></h3>
 <p>That's fine. You can keep them separate while you work on them. Run <code>pack-port</code> from the exact StarPilot version you're building for. Give it each source folder, your package info and the platforms you're adding. It puts everything in one module, figures out which original files you replaced and builds the Panda profiles you asked for.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#put-the-port-together">Here's the command and what goes in each folder.</a></p>
@@ -2540,7 +2612,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 00:33:46 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 05:32:52 UTC">December 29, 2026</span>
   </span>
 
     
