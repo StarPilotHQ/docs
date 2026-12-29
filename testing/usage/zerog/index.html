@@ -2759,6 +2759,7 @@ python3<span class="w"> </span>zerog.py<span class="w"> </span><span class="nb">
 python3<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span><span class="w"> </span>--live
 </code></pre></div>
 <p>Open the address it prints. Change the title in <code>module.json</code> and save it. You should see the change in a couple seconds. The preview shows the layout. The code that supplies the values lives in <code>files/extension/service.py</code>.</p>
+<p>To see what the dashboard actually draws, <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-see-it-without-pushing-it">run your service locally and feed the result to the preview</a>. Try each switch with <code>--settings settings.json</code>. You shouldn't have to install a module on your comma just to find out what it looks like with one feature turned off.</p>
 <p>Already have SSH set up? While parked, use <code>python3 zerog.py install --device "$DEVICE"</code> with your SSH host. Open <strong>ZeroG → Sources → Review upload</strong>. Check the digest and install it from Browse. You can do that as many times as you want without publishing anything or changing the version number.</p>
 <p>Want it to work on two branches? Check out both copies of StarPilot somewhere you trust. Run <code>python3 zerog.py test --against ../StarPilot-stable</code>. It checks both copies and tells you which one has a problem. A release needs to have the API your module uses.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#start-a-module-from-scratch">Pick a different starter, replay events or share code between packages</a>.</p>
@@ -2810,7 +2811,7 @@ python3<span class="w"> </span>zerog.py<span class="w"> </span>preview<span clas
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 07:16:36 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 08:01:19 UTC">December 29, 2026</span>
   </span>
 
     
