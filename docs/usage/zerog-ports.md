@@ -80,7 +80,9 @@ Put your switches in [your module's settings](./zerog.md#give-your-module-a-sett
 
 Yes. You don't have to send us a PR asking us to put a hook there first.
 
-Find the Python function or method you want to change. Add `hooks` to `module.json` and pair its full name with the name of your function in `files/hooks.py`. Set `experimental` to `true`. Leave out the StarPilot commit. Run `python3 catalog.py --starpilot ../StarPilot` and commit the updated `zerog.json` with your module.
+If you picked **hook** in Studio, put your changes in `files/extension/hooks.py`. Studio already put the target in `extension.bindings` in `module.json`.
+
+Writing a standalone hook by hand? Find the Python function or method you want to change. Add `hooks` to `module.json` and pair its full name with the name of your function in `files/hooks.py`. Set `experimental` to `true`. Leave out the StarPilot commit. Run `python3 catalog.py --starpilot ../StarPilot` and commit the updated `zerog.json` with your module.
 
 Your function gets the next function in line, your [module settings](./zerog.md#give-your-module-a-settings-section) and the original arguments. By default, the last module installed gets called first. Call `next_call(*args, **kwargs)` once to keep the other module and the original working.
 
@@ -138,7 +140,7 @@ You can put it in one package. Add `--system` to [the packing command](https://g
 
 That covers the UI, messages, parameters, manager, services, shared libraries and vehicle code. If you changed Panda or a header it uses, include the profiles for the boards you tested. The launcher, updater, recovery code and Panda transport stay with StarPilot.
 
-Only changing the UI? Keep `--system` and leave off `--platform` and `--dashcam`. You can include the images, icons and sounds your changes use. Give new sounds their own filenames. [Here's what goes where](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-only-changed-the-ui). If you're just changing colors, use [StarBoard](./zerog.md#starboard) and skip the build.
+Only changing the UI? Keep `--system` and leave off `--platform` and `--dashcam`. You can include the images, icons and sounds your changes use. Give new sounds their own filenames. [Here's what goes where](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-only-changed-the-ui).
 
 If you're exporting a whole branch, add `--runtime-only` to `export`. Check the list of tests, docs and development files it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.
 

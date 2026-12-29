@@ -65,22 +65,6 @@ Open **ZeroG → Installed** and tap the module. If it has a page of its own, yo
 
 **Settings** on the module's card still takes you straight to its switches. If your comma starts getting slow, open **Module activity** on its detail page. You'll see whether the background job is running, how much CPU and memory it's used and how long its slowest call took. Those numbers cover the job itself. Code running inside a different StarPilot process counts toward that process.
 
-## StarBoard
-
-Like the road from Aurora but want the rest of your screen to stay purple? Install **StarBoard** in Browse. Tap **Settings** on the StarBoard card, pick **Nebula** and change **Road** to **Aurora**. That's it.
-
-![StarBoard styles in Galaxy](../assets/images/zerog/starboard.png){ width="340" }
-
-Tap a color to save it. The preview in **Browse** will show your pick. **Match style** follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. **Leave unchanged** lets whatever was underneath show through.
-
-On a C4, try **Panels → Aurora**. Open Settings to see the color on the cards. You'll also see it on the Widget Stack and the MAX box when you change your set speed. The home screen stays the same. Pick **Leave unchanged** under Panels to keep your usual colors.
-
-If you install more than one StarBoard theme, the higher **Layer priority** wins. Same priority? The last one you installed wins. Your original layout stays put. Turn the themes off to get your colors back.
-
-You can install **Sad Trombone** by itself. We're not making you change your entire screen to get a sound.
-
-[Make your own StarBoard theme](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#make-a-starboard-theme)
-
 ## Somebody sent me their repo
 
 Tap **Add source** and pick GitHub or GitLab. Paste the link or type `owner/repo`. For the example repo, that's `firestar5683/ZeroG`. Galaxy uses the repo's default branch.
@@ -174,7 +158,7 @@ Send us the route and tell us when it happened. If you changed anything after th
 
 On builds with ZeroG diagnostics, each qlog and rlog segment includes your installed module IDs, versions, saved settings and whether you had them enabled. We can also see which vehicle or system build started, whether you're in Safe Mode and if a restart is pending. Keep passwords, tokens and personal information out of module settings.
 
-If we're working on your steering, turn off anything that changes how the car drives, restart while parked and record a new route. Turning a port off after the drive won't change what was running on that route. You can leave StarBoard and Sad Trombone installed.
+If we're working on your steering, turn off anything that changes how the car drives, restart while parked and record a new route. Turning a port off after the drive won't change what was running on that route.
 
 If the comma is running slow, tell us if it still happens with the module disabled. We can check CPU and memory for a separate process. When a theme runs inside the UI, the log only gives us the total for the UI. [Read the route diagnostics](https://github.com/StarPilotHQ/StarPilot/blob/testing/tools/diagnostics/README.md#check-zerog-before-tuning-a-route).
 
@@ -200,6 +184,7 @@ This saves a copy of the broken list on the comma and gives you an empty one. Yo
 
 ## Make your own module
 
+**Want something to run in the background?** [Start with a service](#where-do-i-put-my-code). You can leave the screen alone.
 **Adding driving models?** [Point ZeroG at your model list](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#i-just-want-to-add-my-models) with `files/models.json`. You can update your own list without patching ours. Models run code. Make sure you trust the person who can change that list.
 
 **Changing one Python function?** [Use a runtime hook](./zerog-ports.md#can-i-change-one-function). You can leave the original file alone.
@@ -230,17 +215,31 @@ Yes. Open a terminal in your copy of the example repo. Activate the Python envir
 python3 zerog.py studio --starpilot ../StarPilot
 ```
 
-Open the local address it prints. Pick **StarBoard** and try the styles, then hit **New module**. Want a widget and a page in Galaxy? Start with **widget** and check **dashboard**. They go in the same folder with separate switches. Edit the files there and tap **Reload files**.
+Open the address it prints and click **New module** in ZeroG Studio. Pick what you want to build. Studio creates the folder and starter files in your repo. Open that folder in your editor, make your changes and click **Reload files** in Studio.
 
-Use **API explorer** to find the function you want to change. **Check compatibility** checks the package and its dependencies. Add `--against PATH` for each additional StarPilot checkout you want to check. You can do all of that without running the module.
+### Where do I put my code?
 
-**Replay** runs code on your computer with your permissions. Read it first. The previews show the layout. You still need to try it on the actual device.
+Start in `modules/<id>/`. The `module.json` file tells ZeroG what to load, which events you want and what switches to show in Galaxy. The code goes under `files/`.
+
+| If you picked | Open | What to change |
+| --- | --- | --- |
+| **service** | `files/extension/service.py` | Write the code that runs when `handle(event, data, context)` gets an event. |
+| **hook** | `files/extension/hooks.py` | Use **API explorer** to find a Python function and see its arguments. Edit `apply` to change what happens when StarPilot calls it. |
+| **radar** | `files/radar.py` | [Decode the CAN messages](./zerog-ports.md#can-i-plug-in-a-radar) and return the tracks. |
+
+Try **service** if you just want to see how this works. The starter counts timer ticks while parked. Read `service.py` first. Then open **Replay**, leave the startup and tick events in place and click **Run once** after confirming you trust the code. You'll see the count go from 0 to 1.
+
+Want to see your change take effect? In `handle`, change `+ int(event == "tick")` to `+ 2 * int(event == "tick")`. Save the file, click **Reload files** and replay the same events. This time the count goes from 0 to 2. You don't need a widget or a comma to try it.
+
+For a hook, give **Replay** the arguments and the result you recorded from StarPilot. It shows you what your hook returned alongside the original result. If you already have a branch with the changes, [package it from the terminal](./zerog-ports.md#my-code-is-already-in-a-branch).
+
+**Check compatibility** checks your package and its dependencies without running your module. Add `--against PATH` when starting Studio for each other checkout you want to check. **Replay** runs code on your computer with your permissions. Read it first. Test on a parked device before sharing your module.
 
 [Studio, event replay and the command line tools](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#zerog-studio)
 
 ### How do I try it without sending everybody ten updates?
 
-Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep `zerog.py` and `catalog.py`. Remove the example folders from your fork once you're done looking at them.
+Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep `zerog.py`, `catalog.py`, `studio.py` and `studio.html` together. Remove the example folders from your fork once you're done looking at them.
 
 Activate the Python environment for a copy of StarPilot you trust. Run this in your ZeroG fork. You'll need Python 3.11 or newer and Pillow for the example pictures. Use your module's ID for `$ID` and your own name for `$AUTHOR`.
 
