@@ -2598,6 +2598,8 @@
 <p>Test a clean install. Disable it and restart. Check that StarPilot works both ways before you ask anybody else to try it.</p>
 <h3 id="can-my-module-have-its-own-buttons-in-galaxy">Can my module have its own buttons in Galaxy?<a class="headerlink" href="#can-my-module-have-its-own-buttons-in-galaxy" title="Permanent link">&para;</a></h3>
 <p>For switches, sliders and lists, <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#where-do-the-toggles-go">use the settings that come with ZeroG</a>. They'll show up under your module's name.</p>
+<p>If all you need is a card, a chart or a button, <a href="../zerog/#how-do-i-try-it-without-sending-everybody-ten-updates">start with a dashboard</a>. You can include it in the same package as your port. Put <code>extension</code> next to <code>port</code> in <code>module.json</code>. The service and its assets go under <code>files/extension/</code>.</p>
+<p>Pick the events your module actually uses. If it only needs to run every few seconds while you're parked, give it a timer and set <code>mode</code> to <code>parked</code>. You don't have to add another process to manager. Use the <a href="#can-i-plug-in-a-radar">radar interface</a> for a decoder. The background service only gets occasional samples.</p>
 <p>If a button needs to run Python, a system package can <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-galaxy-page-needs-to-talk-to-python">handle its own requests</a>. Leave Galaxy's server alone. Once your package finishes starting, park and sign in directly on the local network to try it.</p>
 <h3 id="my-car-needs-a-new-safety-mode">My car needs a new safety mode<a class="headerlink" href="#my-car-needs-a-new-safety-mode" title="Permanent link">&para;</a></h3>
 <p>If you can use one StarPilot already has, use it. If you need a new one, check the number on the version you're building for. A number that was free six months ago might belong to another car now.</p>
@@ -2641,7 +2643,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 06:22:05 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 07:16:36 UTC">December 29, 2026</span>
   </span>
 
     

@@ -892,6 +892,24 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#can-i-save-my-setup-before-i-try-something" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I save my setup before I try something?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-did-the-rest-of-the-module-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where did the rest of the module go?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#starboard" class="md-nav__link">
     <span class="md-ellipsis">
       StarBoard
@@ -1038,6 +1056,15 @@
   
     <nav class="md-nav" aria-label="Make your own module">
       <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-do-i-try-it-without-sending-everybody-ten-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      How do I try it without sending everybody ten updates?
+    </span>
+  </a>
+  
+</li>
         
           <li class="md-nav__item">
   <a href="#can-i-check-it-before-i-push" class="md-nav__link">
@@ -2367,6 +2394,24 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#can-i-save-my-setup-before-i-try-something" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I save my setup before I try something?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#where-did-the-rest-of-the-module-go" class="md-nav__link">
+    <span class="md-ellipsis">
+      Where did the rest of the module go?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#starboard" class="md-nav__link">
     <span class="md-ellipsis">
       StarBoard
@@ -2515,6 +2560,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#how-do-i-try-it-without-sending-everybody-ten-updates" class="md-nav__link">
+    <span class="md-ellipsis">
+      How do I try it without sending everybody ten updates?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#can-i-check-it-before-i-push" class="md-nav__link">
     <span class="md-ellipsis">
       Can I check it before I push?
@@ -2605,6 +2659,14 @@
 <h2 id="module-settings">Module settings<a class="headerlink" href="#module-settings" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Galaxy → ZeroG → Installed</strong> and tap <strong>Settings</strong> on the module's card. You'll only see that button if the module has something you can change.</p>
 <p>Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.</p>
+<h2 id="can-i-save-my-setup-before-i-try-something">Can I save my setup before I try something?<a class="headerlink" href="#can-i-save-my-setup-before-i-try-something" title="Permanent link">&para;</a></h2>
+<p>Yes. Park, connect directly to Galaxy and go to <strong>ZeroG → Installed → Restore points</strong>. Tap <strong>Save current setup</strong>.</p>
+<p>If you decide you liked it better yesterday, open that list again. Check the date, packages and versions, then tap <strong>Restore</strong>. ZeroG checks the files and rebuilds what it needs for the version of StarPilot you're on.</p>
+<p>We keep the last five setups, including changes ZeroG saves for you. They include your modules and their settings. They don't rewind StarPilot, your other settings or files a module wrote on its own. If you removed a source, add it back first.</p>
+<p><strong>Clear history</strong> drops those restore points and frees up files ZeroG no longer needs. If the comma won't start, use <a href="#stuck-at-the-logo-or-looking-at-a-traceback">Safe Mode</a>.</p>
+<h2 id="where-did-the-rest-of-the-module-go">Where did the rest of the module go?<a class="headerlink" href="#where-did-the-rest-of-the-module-go" title="Permanent link">&para;</a></h2>
+<p>Open <strong>ZeroG → Installed</strong> and tap the module. If it has a page of its own, you'll see it there. A module can also put a card on Home, in Navigation, in StarPort, on the models page or in Software. Tap <strong>Open</strong> on a card to see what's behind it. Buttons that run an action only work while parked.</p>
+<p><strong>Settings</strong> on the module's card still takes you straight to its switches. If your comma starts getting slow, open <strong>Module activity</strong> on its detail page. You'll see whether the background job is running, how much CPU and memory it's used and how long its slowest call took. Those numbers cover the job itself. Code running inside a different StarPilot process counts toward that process.</p>
 <h2 id="starboard">StarBoard<a class="headerlink" href="#starboard" title="Permanent link">&para;</a></h2>
 <p>Like the road from Aurora but want the rest of your screen to stay purple? Install <strong>StarBoard</strong> in Browse. Tap <strong>Settings</strong> on the StarBoard card, pick <strong>Nebula</strong> and change <strong>Road</strong> to <strong>Aurora</strong>. That's it.</p>
 <p><img alt="StarBoard styles in Galaxy" src="../../assets/images/zerog/starboard.png" width="340" /></p>
@@ -2688,6 +2750,18 @@
 <p>Want to share a port without waiting for us to add it? <a href="../zerog-ports/#making-your-own-port">Package it as an experimental vehicle port</a> and give people your repo and branch. A plain source package only tracks compatibility.</p>
 <p>If you changed the UI, manager, messages or other parts of StarPilot too, <a href="../zerog-ports/#what-if-the-change-goes-all-the-way-from-the-ui-to-panda">add <code>--system</code> to your package build</a>.</p>
 <p>If your change touches a shared controller or needs to run when Panda starts, <a href="../zerog-ports/#i-changed-more-than-the-car-folder">check which files you can include and how to test them</a>.</p>
+<h3 id="how-do-i-try-it-without-sending-everybody-ten-updates">How do I try it without sending everybody ten updates?<a class="headerlink" href="#how-do-i-try-it-without-sending-everybody-ten-updates" title="Permanent link">&para;</a></h3>
+<p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Keep <code>zerog.py</code> and <code>catalog.py</code>. Remove the example folders from your fork once you're done looking at them.</p>
+<p>Run this in your fork with Python 3.11 or newer. Use your module's ID for <code>$ID</code> and your own name for <code>$AUTHOR</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">STARPILOT</span><span class="o">=</span>../StarPilot
+python3<span class="w"> </span>zerog.py<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span><span class="w"> </span>--kind<span class="w"> </span>dashboard<span class="w"> </span>--author<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$AUTHOR</span><span class="s2">&quot;</span>
+python3<span class="w"> </span>zerog.py<span class="w"> </span><span class="nb">test</span>
+python3<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span><span class="w"> </span>--live
+</code></pre></div>
+<p>Open the address it prints. Change the title in <code>module.json</code> and save it. You should see the change in a couple seconds. The preview shows the layout. The code that supplies the values lives in <code>files/extension/service.py</code>.</p>
+<p>Already have SSH set up? While parked, use <code>python3 zerog.py install --device "$DEVICE"</code> with your SSH host. Open <strong>ZeroG → Sources → Review upload</strong>. Check the digest and install it from Browse. You can do that as many times as you want without publishing anything or changing the version number.</p>
+<p>Want it to work on two branches? Check out both copies of StarPilot somewhere you trust. Run <code>python3 zerog.py test --against ../StarPilot-stable</code>. It checks both copies and tells you which one has a problem. A release needs to have the API your module uses.</p>
+<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#start-a-module-from-scratch">Pick a different starter, replay events or share code between packages</a>.</p>
 <h3 id="can-i-check-it-before-i-push">Can I check it before I push?<a class="headerlink" href="#can-i-check-it-before-i-push" title="Permanent link">&para;</a></h3>
 <p>Yep. Activate the Python environment for the copy of StarPilot you're building for. From your ZeroG repo, run <code>python3 catalog.py --starpilot ../StarPilot</code>. Change that path to wherever you have StarPilot checked out.</p>
 <p>That runs Galaxy's checks on your files. If you saved your sound in the wrong format or forgot to include a package yours needs, you'll find out now. Fix the error and run it again. Until it passes, <code>zerog.json</code> still has your old files listed.</p>
@@ -2736,7 +2810,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 06:22:05 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 07:16:36 UTC">December 29, 2026</span>
   </span>
 
     
