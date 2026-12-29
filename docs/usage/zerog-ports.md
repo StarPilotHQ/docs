@@ -60,6 +60,10 @@ If you see **Incompatible with StarPilot**, you can stay on your current version
 
 ## What if it won't start?
 
+If a System module worked until the first drive and then said **Port files changed or are missing**, check for a StarPilot update. Older builds could unpack a driving or driver monitoring model into the module's folder. That changed the files ZeroG checks on startup. We moved that cache out of the build.
+
+If ZeroG turned the module off, it stays off after the update. Review the package and enable it again under **ZeroG → Installed** while parked. If the warning comes back, leave the module off and let the developer know. The same warning can mean a file really did change.
+
 Restart while parked. If the new build didn't finish starting, StarPilot checks the last working build and restores its modules and settings together. Anything you just added stays installed and off.
 
 If the old build is damaged, needs a package you turned off or no longer matches your release, StarPilot falls back to the original vehicle software. It won't turn a port back on after you removed it. Check your vehicle selection before driving. If you're stuck at the logo or a traceback, [use Safe Mode](./zerog.md#stuck-at-the-logo-or-looking-at-a-traceback). That disables the modules and lets StarPilot use its own firmware again. An interrupted flash can still require hardware recovery.
