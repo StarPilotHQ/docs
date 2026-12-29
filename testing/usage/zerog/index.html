@@ -1082,6 +1082,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#create-a-module-in-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Create a module in Studio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#where-do-i-put-my-code" class="md-nav__link">
     <span class="md-ellipsis">
       Where do I put my code?
@@ -1091,9 +1100,27 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#test-it-on-your-comma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Test it on your comma
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-do-i-try-it-without-sending-everybody-ten-updates" class="md-nav__link">
     <span class="md-ellipsis">
       How do I try it without sending everybody ten updates?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-kind-of-module-do-i-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which kind of module do I need?
     </span>
   </a>
   
@@ -2626,6 +2653,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#create-a-module-in-studio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Create a module in Studio
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#where-do-i-put-my-code" class="md-nav__link">
     <span class="md-ellipsis">
       Where do I put my code?
@@ -2635,9 +2671,27 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#test-it-on-your-comma" class="md-nav__link">
+    <span class="md-ellipsis">
+      Test it on your comma
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#how-do-i-try-it-without-sending-everybody-ten-updates" class="md-nav__link">
     <span class="md-ellipsis">
       How do I try it without sending everybody ten updates?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#which-kind-of-module-do-i-need" class="md-nav__link">
+    <span class="md-ellipsis">
+      Which kind of module do I need?
     </span>
   </a>
   
@@ -2725,6 +2779,7 @@
 <h1 id="zerog">ZeroG<a class="headerlink" href="#zerog" title="Permanent link">&para;</a></h1>
 <p>If you asked us to make StarPilot play a sad trombone every time you engage, we'd probably tell you no.</p>
 <p>So now you can add it without us.</p>
+<p><strong>Making a module?</strong> <a href="#can-i-build-it-on-my-computer">Run ZeroG Studio on your computer</a>. You only need the comma when you're ready to <a href="#test-it-on-your-comma">test on the device</a>.</p>
 <h2 id="should-i-make-a-pr-or-a-zerog-module">Should I make a PR or a ZeroG module?<a class="headerlink" href="#should-i-make-a-pr-or-a-zerog-module" title="Permanent link">&para;</a></h2>
 <p>If it makes stock StarPilot better for everyone, open a PR. If it’s an optional customization, ZeroG is another way to share it. A popular add-on can become a built-in feature, but ZeroG should never be a prerequisite for contributing.</p>
 <p>New languages and translation fixes belong in StarPilot itself. Open a PR so everyone can use them without installing a module.</p>
@@ -2822,23 +2877,25 @@
 <p>If the list itself is damaged, restart while parked. Connect directly to the comma, open <strong>Galaxy → ZeroG</strong> and tap <strong>Recover ZeroG…</strong>. You'll only see that button in Safe Mode when ZeroG can't read the list.</p>
 <p>This saves a copy of the broken list on the comma and gives you an empty one. You'll need to add your sources and install your packages again. Your other StarPilot settings stay put. If you just need to turn off a bad module, use <strong>Exit Safe Mode</strong> instead.</p>
 <h2 id="make-your-own-module">Make your own module<a class="headerlink" href="#make-your-own-module" title="Permanent link">&para;</a></h2>
-<p><strong>Want something to run in the background?</strong> <a href="#where-do-i-put-my-code">Start with a service</a>. You can leave the screen alone.
-<strong>Adding driving models?</strong> <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#i-just-want-to-add-my-models">Point ZeroG at your model list</a> with <code>files/models.json</code>. You can update your own list without patching ours. Models run code. Make sure you trust the person who can change that list.</p>
-<p><strong>Changing one Python function?</strong> <a href="../zerog-ports/#can-i-change-one-function">Use a runtime hook</a>. You can leave the original file alone.</p>
-<p><strong>Adding a radar?</strong> <a href="../zerog-ports/#can-i-plug-in-a-radar">Write a decoder</a> without replacing any StarPilot files.</p>
-<p>Already have a branch with the changes you want? <a href="../zerog-ports/#my-code-is-already-in-a-branch">Turn it into a System module</a> without copying every file over by hand.</p>
-<p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.</p>
-<p>For a sound, replace <code>modules/sad-trombone/files/engage.wav</code>, rename the folder and change the ID in <code>module.json</code> to match. Run <code>python3 catalog.py</code> from the top of the repo. Commit the files <strong>and</strong> the <code>zerog.json</code> it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.</p>
-<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md">Here's the walkthrough with the file formats and examples</a>. If you're working on a car, look at <a href="https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car">the four files in the Intrepid port</a>. Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.</p>
-<p>Want to let people try an update without replacing the one everybody else uses? Leave the working copy on <code>main</code> and put the test copy on <code>beta</code>. You can also mark an individual module with <code>"channel": "beta"</code>. Use <code>"experimental": true</code> if you need the extra warning on either channel. Put what might break in <code>notes</code>.</p>
-<p>Want to share a port without waiting for us to add it? <a href="../zerog-ports/#making-your-own-port">Package it as an experimental vehicle port</a> and give people your repo and branch. A plain source package only tracks compatibility.</p>
-<p>If you changed the UI, manager, messages or other parts of StarPilot too, <a href="../zerog-ports/#what-if-the-change-goes-all-the-way-from-the-ui-to-panda">add <code>--system</code> to your package build</a>.</p>
-<p>If your change touches a shared controller or needs to run when Panda starts, <a href="../zerog-ports/#i-changed-more-than-the-car-folder">check which files you can include and how to test them</a>.</p>
+<p><strong>ZeroG Studio runs on your computer. Galaxy runs on your comma.</strong> You can open both in the same browser. Write the code in your usual editor, try it in Studio, then use Galaxy to install it on the comma.</p>
 <h3 id="can-i-build-it-on-my-computer">Can I build it on my computer?<a class="headerlink" href="#can-i-build-it-on-my-computer" title="Permanent link">&para;</a></h3>
-<p>Yes. Open a terminal in your copy of the example repo. Activate the Python environment from a StarPilot checkout you trust. If the two folders are next to each other, run</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>zerog.py<span class="w"> </span>studio<span class="w"> </span>--starpilot<span class="w"> </span>../StarPilot
+<p>Yes. You can leave the comma unplugged for this part.</p>
+<ol>
+<li>Install Git and Python 3.12 on your computer. Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a> on GitHub.</li>
+<li>Open a terminal in an empty folder. On macOS or Linux, replace <code>YOUR-USERNAME</code> with your GitHub username and run the commands below. You'll have two folders side by side. Edit your files in <code>ZeroG</code>. Studio reads <code>StarPilot</code> to see what your module can use.</li>
+</ol>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/YOUR-USERNAME/ZeroG.git<span class="w"> </span>ZeroG
+git<span class="w"> </span>clone<span class="w"> </span>--depth<span class="w"> </span><span class="m">1</span><span class="w"> </span>--branch<span class="w"> </span>testing<span class="w"> </span>https://github.com/StarPilotHQ/StarPilot.git<span class="w"> </span>StarPilot
+python3.12<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+.<span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>Pillow
+<span class="nb">cd</span><span class="w"> </span>ZeroG
+python<span class="w"> </span>zerog.py<span class="w"> </span>studio<span class="w"> </span>--starpilot<span class="w"> </span>../StarPilot
 </code></pre></div>
-<p>Open the address it prints and click <strong>New module</strong> in ZeroG Studio. Pick what you want to build. Studio creates the folder and starter files in your repo. Open that folder in your editor, make your changes and click <strong>Reload files</strong> in Studio.</p>
+<p>Already have both repos? Skip the clones. Use a trusted StarPilot checkout that matches the release on your comma. The commands above use <code>testing</code>. If your folders are somewhere else, change <code>../StarPilot</code> to point to yours.</p>
+<p>Leave the terminal open. On that same computer, open the full address it prints, including the port after <code>http://127.0.0.1:</code>. That's Studio. Press Ctrl+C in the terminal to stop it. Next time, start in the parent folder and run the activation, <code>cd ZeroG</code> and Studio commands again.</p>
+<h3 id="create-a-module-in-studio">Create a module in Studio<a class="headerlink" href="#create-a-module-in-studio" title="Permanent link">&para;</a></h3>
+<p>Click <strong>New module</strong>, enter a unique package ID, a display name and your name as the author. Pick <strong>service</strong> to try the walkthrough below. Click <strong>Create files</strong> and open the <code>ZeroG</code> folder in your editor.</p>
 <h3 id="where-do-i-put-my-code">Where do I put my code?<a class="headerlink" href="#where-do-i-put-my-code" title="Permanent link">&para;</a></h3>
 <p>Start in <code>modules/&lt;id&gt;/</code>. The <code>module.json</code> file tells ZeroG what to load, which events you want and what switches to show in Galaxy. The code goes under <code>files/</code>.</p>
 <table>
@@ -2868,25 +2925,49 @@
 </tbody>
 </table>
 <p>Try <strong>service</strong> if you just want to see how this works. The starter counts timer ticks while parked. Read <code>service.py</code> first. Then open <strong>Replay</strong>, leave the startup and tick events in place and click <strong>Run once</strong> after confirming you trust the code. You'll see the count go from 0 to 1.</p>
-<p>Want to see your change take effect? In <code>handle</code>, change <code>+ int(event == "tick")</code> to <code>+ 2 * int(event == "tick")</code>. Save the file, click <strong>Reload files</strong> and replay the same events. This time the count goes from 0 to 2. You don't need a widget or a comma to try it.</p>
+<p>Want to see your change take effect? In <code>handle</code>, change <code>+ int(event == "tick")</code> to <code>+ 2 * int(event == "tick")</code>. Save the file, click <strong>Reload files</strong> in Studio and replay the same events. This time the count goes from 0 to 2. You don't need a widget or a comma to try it.</p>
 <p>For a hook, give <strong>Replay</strong> the arguments and the result you recorded from StarPilot. It shows you what your hook returned alongside the original result. If you already have a branch with the changes, <a href="../zerog-ports/#my-code-is-already-in-a-branch">package it from the terminal</a>.</p>
-<p><strong>Check compatibility</strong> checks your package and its dependencies without running your module. Add <code>--against PATH</code> when starting Studio for each other checkout you want to check. <strong>Replay</strong> runs code on your computer with your permissions. Read it first. Test on a parked device before sharing your module.</p>
-<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#zerog-studio">Studio, event replay and the command line tools</a></p>
-<h3 id="how-do-i-try-it-without-sending-everybody-ten-updates">How do I try it without sending everybody ten updates?<a class="headerlink" href="#how-do-i-try-it-without-sending-everybody-ten-updates" title="Permanent link">&para;</a></h3>
-<p>Fork the <a href="https://github.com/firestar5683/ZeroG">example ZeroG repo</a>. Keep <code>zerog.py</code>, <code>catalog.py</code>, <code>studio.py</code> and <code>studio.html</code> together. Remove the example folders from your fork once you're done looking at them.</p>
-<p>Activate the Python environment for a copy of StarPilot you trust. Run this in your ZeroG fork. You'll need Python 3.11 or newer and Pillow for the example pictures. Use your module's ID for <code>$ID</code> and your own name for <code>$AUTHOR</code>.</p>
-<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">STARPILOT</span><span class="o">=</span>../StarPilot
-python3<span class="w"> </span>zerog.py<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span><span class="w"> </span>--kind<span class="w"> </span>dashboard<span class="w"> </span>--author<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$AUTHOR</span><span class="s2">&quot;</span>
-python3<span class="w"> </span>zerog.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span>
-python3<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span><span class="w"> </span>--live
+<p>Click <strong>Check compatibility</strong> after saving your changes. It checks your package and dependencies against the local StarPilot checkout without running your module. <strong>Replay</strong> runs your code with your computer's permissions. Check the actual behavior on your comma before sharing it.</p>
+<h3 id="test-it-on-your-comma">Test it on your comma<a class="headerlink" href="#test-it-on-your-comma" title="Permanent link">&para;</a></h3>
+<p>You can go back and forth without pushing to GitHub or changing the module version. Keep the comma parked throughout the test.</p>
+<p><strong>On your computer</strong></p>
+<p>Connect to the same trusted network as your comma. Direct uploads need working SSH access. If you haven't set it up, you can <a href="#somebody-sent-me-their-repo">use your repo instead</a> after publishing your package.</p>
+<p>Stop Studio with Ctrl+C. In the same terminal, still in <code>ZeroG</code>, replace <code>HOST</code> with your configured SSH host. Run the first command and check that it returns the right device without prompting. Then run the second command.</p>
+<div class="highlight"><pre><span></span><code>ssh<span class="w"> </span>-o<span class="w"> </span><span class="nv">BatchMode</span><span class="o">=</span>yes<span class="w"> </span>-o<span class="w"> </span><span class="nv">StrictHostKeyChecking</span><span class="o">=</span>yes<span class="w"> </span>HOST<span class="w"> </span>hostname
+python<span class="w"> </span>zerog.py<span class="w"> </span>studio<span class="w"> </span>--starpilot<span class="w"> </span>../StarPilot<span class="w"> </span>--device<span class="w"> </span>HOST
 </code></pre></div>
-<p>Open the address it prints. Change the title in <code>module.json</code> and save it. You should see the change in a couple seconds. The preview shows the layout. The code that supplies the values lives in <code>files/extension/service.py</code>.</p>
-<p>To see what the dashboard actually draws, <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-see-it-without-pushing-it">run your service locally and feed the result to the preview</a>. Try each switch with <code>--settings settings.json</code>. You shouldn't have to install a module on your comma just to find out what it looks like with one feature turned off.</p>
-<p>Got three other modules in your repo that are half done? You can leave them there. Give <code>test</code> or <code>install</code> the IDs you want to try. They'll pull in anything those modules need from <code>depends</code> in the same repo. Leave the IDs off to check or send everything.</p>
-<p>Run <code>python3 zerog.py install "$ID" --output build.zip</code> to see exactly what would go on the comma. Open the zip and check the files. Your repo's <code>zerog.json</code> stays put.</p>
-<p>Already have SSH set up? While parked, use <code>python3 zerog.py install "$ID" --device "$DEVICE"</code> with your SSH host. Open <strong>ZeroG → Sources → Review upload</strong>. Check the digest and install it from Browse. You can do that as many times as you want without publishing anything or changing the version number.</p>
-<p>Want it to work on two branches? Check out both copies of StarPilot somewhere you trust. Run <code>python3 zerog.py test --against ../StarPilot-stable</code>. It checks the whole catalog on both copies and tells you which one has a problem. Run that before you publish. A release needs to have the API your module uses.</p>
-<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#start-a-module-from-scratch">Pick a different starter, replay events or share code between packages</a>.</p>
+<p>Open the address Studio prints this time. Select your module and click <strong>Check compatibility</strong>. If it passes, click <strong>Prepare upload</strong>. Check the destination and confirm. Leave the SHA-256 value on screen. Each upload replaces the last file waiting for review. Your module isn't installed yet.</p>
+<p><strong>In <a href="../galaxy/#local-access">local Galaxy</a></strong></p>
+<ol>
+<li>Open your comma's local Galaxy address in another tab. Go to <strong>ZeroG → Sources → Review upload</strong>. If Galaxy was already open, reload it first.</li>
+<li>Galaxy takes you to <strong>Browse</strong>. Pick your package from <code>device/ZeroG · development</code>. Tap <strong>Install</strong> or <strong>Update</strong>. Compare the full SHA-256 under <strong>Development upload</strong> with the value in Studio. If they differ, cancel and send the build again.</li>
+<li>Review the changes and permissions. If you trust the code, confirm and tap <strong>Apply changes</strong>. Restart while parked if prompted. Wait for startup checks to finish.</li>
+<li>Open <strong>ZeroG → Installed</strong>. For the service starter, open its details and check <strong>Module activity</strong>. Look for <strong>Running</strong> and a rising batch count. Try the module's <strong>Settings</strong> switch. Disable the module, restart if prompted and check that the original behavior returns.</li>
+</ol>
+<p>To try another change, edit the files on your computer, click <strong>Reload files</strong> in Studio and repeat the check, upload and review. Bump the version when you publish. You'll still need separate tests for anything that changes how the car drives.</p>
+<h3 id="how-do-i-try-it-without-sending-everybody-ten-updates">How do I try it without sending everybody ten updates?<a class="headerlink" href="#how-do-i-try-it-without-sending-everybody-ten-updates" title="Permanent link">&para;</a></h3>
+<p>Prefer the terminal? Studio is optional. From your <code>ZeroG</code> folder with the Python environment active, set <code>ID</code> to your module ID and <code>DEVICE</code> to your SSH host. For a dashboard, run the following. Skip <code>create</code> for an existing module.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">STARPILOT</span><span class="o">=</span>../StarPilot
+python<span class="w"> </span>zerog.py<span class="w"> </span>create<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span><span class="w"> </span>--kind<span class="w"> </span>dashboard
+python<span class="w"> </span>zerog.py<span class="w"> </span><span class="nb">test</span><span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span>
+python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class="w"> </span><span class="s2">&quot;</span><span class="nv">$ID</span><span class="s2">&quot;</span><span class="w"> </span>--live
+</code></pre></div>
+<p>Open the printed address to see the layout. Save a change to <code>module.json</code> and watch the preview refresh. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-see-it-without-pushing-it">Feed it output from your service</a> to see your own data. Press Ctrl+C to stop the preview.</p>
+<p>Run <code>python zerog.py install "$ID" --output build.zip</code> to inspect the package without sending it. When you're ready, run <code>python zerog.py install "$ID" --device "$DEVICE"</code> while parked. Compare the SHA-256 it prints and <a href="#test-it-on-your-comma">finish in local Galaxy</a>.</p>
+<p>Give <code>test</code> or <code>install</code> one or more IDs to include just those modules and their required dependencies from your repo. Leave the IDs off to include everything. To check another StarPilot release too, add <code>--against ../StarPilot-stable</code> to <code>test</code> and point it at that checkout.</p>
+<h3 id="which-kind-of-module-do-i-need">Which kind of module do I need?<a class="headerlink" href="#which-kind-of-module-do-i-need" title="Permanent link">&para;</a></h3>
+<p><strong>Want something to run in the background?</strong> <a href="#where-do-i-put-my-code">Start with a service</a>. You can leave the screen alone.</p>
+<p><strong>Adding driving models?</strong> <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#i-just-want-to-add-my-models">Point ZeroG at your model list</a> with <code>files/models.json</code>. You can update your own list without patching ours. Models run code. Make sure you trust the person who can change that list.</p>
+<p><strong>Changing one Python function?</strong> <a href="../zerog-ports/#can-i-change-one-function">Use a runtime hook</a>. You can leave the original file alone.</p>
+<p><strong>Adding a radar?</strong> <a href="../zerog-ports/#can-i-plug-in-a-radar">Write a decoder</a> without replacing any StarPilot files.</p>
+<p>Already have a branch with the changes you want? <a href="../zerog-ports/#my-code-is-already-in-a-branch">Turn it into a System module</a> without copying every file over by hand.</p>
+<p>Keep <code>zerog.py</code>, <code>catalog.py</code>, <code>studio.py</code> and <code>studio.html</code> together. Remove the example folders you don't want in your fork. One folder per module, even if you have ten of them in the same repo.</p>
+<p>For a sound, replace <code>modules/sad-trombone/files/engage.wav</code>, rename the folder and change the ID in <code>module.json</code> to match. Run <code>python3 catalog.py</code> from the top of the repo. Commit the files <strong>and</strong> the <code>zerog.json</code> it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.</p>
+<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md">Here's the walkthrough with the file formats and examples</a>. If you're working on a car, look at <a href="https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car">the four files in the Intrepid port</a>. Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.</p>
+<p>Want to let people try an update without replacing the one everybody else uses? Leave the working copy on <code>main</code> and put the test copy on <code>beta</code>. You can also mark an individual module with <code>"channel": "beta"</code>. Use <code>"experimental": true</code> if you need the extra warning on either channel. Put what might break in <code>notes</code>.</p>
+<p>Want to share a port without waiting for us to add it? <a href="../zerog-ports/#making-your-own-port">Package it as an experimental vehicle port</a> and give people your repo and branch. A plain source package only tracks compatibility.</p>
+<p>If you changed the UI, manager, messages or other parts of StarPilot too, <a href="../zerog-ports/#what-if-the-change-goes-all-the-way-from-the-ui-to-panda">add <code>--system</code> to your package build</a>.</p>
+<p>If your change touches a shared controller or needs to run when Panda starts, <a href="../zerog-ports/#i-changed-more-than-the-car-folder">check which files you can include and how to test them</a>.</p>
 <h3 id="can-i-check-it-before-i-push">Can I check it before I push?<a class="headerlink" href="#can-i-check-it-before-i-push" title="Permanent link">&para;</a></h3>
 <p>Yep. Activate the Python environment for the copy of StarPilot you're building for. From your ZeroG repo, run <code>python3 catalog.py --starpilot ../StarPilot</code>. Change that path to wherever you have StarPilot checked out.</p>
 <p>That runs Galaxy's checks on your files. If you saved your sound in the wrong format or forgot to include a package yours needs, you'll find out now. Fix the error and run it again. Until it passes, <code>zerog.json</code> still has your old files listed.</p>
@@ -2940,7 +3021,7 @@ python3<span class="w"> </span>zerog.py<span class="w"> </span>preview<span clas
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:00:11 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:41:52 UTC">December 29, 2026</span>
   </span>
 
     
