@@ -2676,13 +2676,14 @@
 <p>You can install <strong>Sad Trombone</strong> by itself. We're not making you change your entire screen to get a sound.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#make-a-starboard-theme">Make your own StarBoard theme</a></p>
 <h2 id="somebody-sent-me-their-repo">Somebody sent me their repo<a class="headerlink" href="#somebody-sent-me-their-repo" title="Permanent link">&para;</a></h2>
-<p>Tap <strong>Add source</strong>, pick GitHub or GitLab and enter their username and branch. For example, <code>firestar5683/main</code> opens the <code>main</code> branch of the example <code>ZeroG</code> repo. It's already there. If they named theirs something else, use <code>username/repo-name@branch</code>.</p>
+<p>Tap <strong>Add source</strong> and pick GitHub or GitLab. Paste the link or type <code>owner/repo</code>. For the example repo, that's <code>firestar5683/ZeroG</code>. Galaxy uses the repo's default branch.</p>
+<p>If they want you to try a specific branch, use <code>owner/repo@branch</code>. A username by itself opens that person's <code>ZeroG</code> repo. The old <code>username/branch</code> shortcut still works for public repos unless they also have a repo with that name. In that case use <code>username/ZeroG@branch</code>.</p>
 <p>Tap <strong>Find packages</strong>, check the owner and add the source. Pick what you want from <strong>Browse</strong>. Search by name, author or vehicle. If you've added a bunch of repos, narrow it down by source or package type.</p>
 <h3 id="can-i-use-a-private-repo">Can I use a private repo?<a class="headerlink" href="#can-i-use-a-private-repo" title="Permanent link">&para;</a></h3>
 <p>Yes. If you're just trying something with a few people, give them read access to the repo. Everybody uses their own token. <strong>Don't send them yours.</strong></p>
 <ol>
 <li>Park and connect directly to Galaxy. Local Galaxy uses HTTP. Use your own hotspot or a secure tunnel. Stay off shared Wi-Fi.</li>
-<li>In <strong>ZeroG → Sources</strong>, pick GitHub or GitLab and enter <code>owner/repo@branch</code>. Check <strong>Private repository</strong>.</li>
+<li>In <strong>ZeroG → Sources</strong>, pick GitHub or GitLab and enter <code>owner/repo</code> or <code>owner/repo@branch</code>. Check <strong>Private repository</strong>.</li>
 <li>Put a short-lived token in the token field. On GitHub, select just that repo and give it read access to <strong>Contents</strong>. On GitLab, use <code>read_api</code>. A project token keeps access to one project.</li>
 <li>Tap <strong>Find packages</strong> and check the owner. Installing a private module gives it the same access to your comma as a public one.</li>
 </ol>
@@ -2695,7 +2696,7 @@
 <h3 id="share-one-package">Share one package<a class="headerlink" href="#share-one-package" title="Permanent link">&para;</a></h3>
 <p>Open the package and tap <strong>Share package</strong>. Send the link or copy it. Whoever gets it can paste the whole thing into <strong>Add source</strong> in Galaxy. They get to look at the same version you did and decide if they want it. If the branch has moved and Galaxy can't find that copy, grab a new link.</p>
 <h3 id="try-a-beta">Try a beta<a class="headerlink" href="#try-a-beta" title="Permanent link">&para;</a></h3>
-<p>If a developer gives you <code>username/beta</code>, add it like any other source. Go back to <strong>Browse</strong> and turn on <strong>Show betas</strong>. If you already have the regular version installed, disable it before trying the beta from another branch. You can switch back the same way.</p>
+<p>If a developer gives you <code>owner/repo@beta</code>, add it like any other source. Go back to <strong>Browse</strong> and turn on <strong>Show betas</strong>. If you already have the regular version installed, disable it before trying the beta from another branch. You can switch back the same way.</p>
 <p><strong>Experimental</strong> is a separate warning. Check the release notes before you try it. You'll have to confirm you're okay with the risk even if you've installed something else from that same developer.</p>
 <h2 id="what-does-author-tested-on-mean">What does “Author tested on” mean?<a class="headerlink" href="#what-does-author-tested-on-mean" title="Permanent link">&para;</a></h2>
 <p>If it says <strong>Author tested on StarPilot 7.1.5</strong>, that's the version the developer tried. It might work just fine on the version you're running.</p>
@@ -2813,7 +2814,7 @@ python3<span class="w"> </span>zerog.py<span class="w"> </span>preview<span clas
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 11:09:11 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 17:11:22 UTC">December 29, 2026</span>
   </span>
 
     
