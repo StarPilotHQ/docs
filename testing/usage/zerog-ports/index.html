@@ -2556,6 +2556,8 @@
 <p>Both StarPilot versions need the automatic rebuild feature. If your module includes its own Panda firmware, it still needs a build for the exact StarPilot commit.</p>
 <p>If you see <strong>Incompatible with StarPilot</strong>, you can stay on your current version. To update anyway, switch back to <strong>Auto</strong> in Vehicle Settings, open ZeroG, choose <strong>Disable incompatible modules…</strong>, review the list and confirm. Retry the update in Software. <strong>If the only thing supporting your car was that port, you just disabled support for your car.</strong></p>
 <h2 id="what-if-it-wont-start">What if it won't start?<a class="headerlink" href="#what-if-it-wont-start" title="Permanent link">&para;</a></h2>
+<p>If a System module worked until the first drive and then said <strong>Port files changed or are missing</strong>, check for a StarPilot update. Older builds could unpack a driving or driver monitoring model into the module's folder. That changed the files ZeroG checks on startup. We moved that cache out of the build.</p>
+<p>If ZeroG turned the module off, it stays off after the update. Review the package and enable it again under <strong>ZeroG → Installed</strong> while parked. If the warning comes back, leave the module off and let the developer know. The same warning can mean a file really did change.</p>
 <p>Restart while parked. If the new build didn't finish starting, StarPilot checks the last working build and restores its modules and settings together. Anything you just added stays installed and off.</p>
 <p>If the old build is damaged, needs a package you turned off or no longer matches your release, StarPilot falls back to the original vehicle software. It won't turn a port back on after you removed it. Check your vehicle selection before driving. If you're stuck at the logo or a traceback, <a href="../zerog/#stuck-at-the-logo-or-looking-at-a-traceback">use Safe Mode</a>. That disables the modules and lets StarPilot use its own firmware again. An interrupted flash can still require hardware recovery.</p>
 <h2 id="making-your-own-port">Making your own port<a class="headerlink" href="#making-your-own-port" title="Permanent link">&para;</a></h2>
@@ -2636,7 +2638,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 05:57:02 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 06:02:20 UTC">December 29, 2026</span>
   </span>
 
     
