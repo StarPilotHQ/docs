@@ -1091,6 +1091,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#do-i-have-to-write-the-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      Do I have to write the JSON?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#where-do-i-put-my-code" class="md-nav__link">
     <span class="md-ellipsis">
       Where do I put my code?
@@ -2662,6 +2671,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#do-i-have-to-write-the-json" class="md-nav__link">
+    <span class="md-ellipsis">
+      Do I have to write the JSON?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#where-do-i-put-my-code" class="md-nav__link">
     <span class="md-ellipsis">
       Where do I put my code?
@@ -2895,7 +2913,17 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>studio<span class=
 <p>Already have both repos? Skip the clones. Use a trusted StarPilot checkout that matches the release on your comma. The commands above use <code>testing</code>. If your folders are somewhere else, change <code>../StarPilot</code> to point to yours.</p>
 <p>Leave the terminal open. On that same computer, open the full address it prints, including the port after <code>http://127.0.0.1:</code>. That's Studio. Press Ctrl+C in the terminal to stop it. Next time, start in the parent folder and run the activation, <code>cd ZeroG</code> and Studio commands again.</p>
 <h3 id="create-a-module-in-studio">Create a module in Studio<a class="headerlink" href="#create-a-module-in-studio" title="Permanent link">&para;</a></h3>
-<p>Click <strong>New module</strong>, enter a unique package ID, a display name and your name as the author. Pick <strong>service</strong> to try the walkthrough below. Click <strong>Create files</strong> and open the <code>ZeroG</code> folder in your editor.</p>
+<p>Want to see what your code can do with data from the car? Open <strong>API explorer</strong>. You'll see the signals and hooks available in the copy of StarPilot you started Studio with.</p>
+<ol>
+<li>Under <strong>carState</strong>, click <strong>vEgo</strong>. Give the package an ID and a name, fill in the author and click <strong>Create files</strong>. Studio writes the Python service, the Galaxy cards and <code>module.json</code> for you.</li>
+<li>Open <strong>Replay</strong> and read the generated service. The numbers in <strong>Sample inputs</strong> are made up. For <code>vEgo</code> they're in meters per second. Change a few, click <strong>Fill events</strong> and look at what the service will receive.</li>
+<li>Once you've reviewed the code, check the box and click <strong>Run once → View output</strong>. Drag the slider. The chart and the Galaxy card show what the service returned at that point. You can do all of this with the comma unplugged.</li>
+</ol>
+<p>Want a different starting point? Click <strong>New module</strong> and pick the parts you want. Pick <strong>service</strong> for the counter walkthrough below. If you want to change one function, find it in <strong>API explorer</strong> and click <strong>Create hook</strong>.</p>
+<h3 id="do-i-have-to-write-the-json">Do I have to write the JSON?<a class="headerlink" href="#do-i-have-to-write-the-json" title="Permanent link">&para;</a></h3>
+<p>Studio generates it when you create the module. Open <strong>Manifest</strong> to edit the listing, set the versions you've tested, pick service events, change the cards and add Galaxy switches. Check the permissions on the right. A new subscription can add access. Removing a subscription leaves existing permissions in place.</p>
+<p><strong>Save manifest</strong> checks the package and writes <code>modules/&lt;id&gt;/module.json</code>. If you've changed the same file in your editor, reload it before trying again. You'll still write the code that uses a new event or switch. The service starts in parked mode. Pick when it should run under <strong>Service inputs</strong>.</p>
+<p>Ready to share? <strong>Checks &amp; upload → Build catalog</strong> checks all the packages in your repo and writes <code>zerog.json</code>. Review the changes and commit the catalog with your modules. You can skip that step for a <a href="#test-it-on-your-comma">direct upload</a>.</p>
 <h3 id="where-do-i-put-my-code">Where do I put my code?<a class="headerlink" href="#where-do-i-put-my-code" title="Permanent link">&para;</a></h3>
 <p>Start in <code>modules/&lt;id&gt;/</code>. The <code>module.json</code> file tells ZeroG what to load, which events you want and what switches to show in Galaxy. The code goes under <code>files/</code>.</p>
 <table>
@@ -3021,7 +3049,7 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:41:52 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 21:02:43 UTC">December 29, 2026</span>
   </span>
 
     
