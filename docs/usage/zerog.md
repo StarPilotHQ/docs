@@ -61,6 +61,19 @@ Tap **Add source**, pick GitHub or GitLab and enter their username and branch. F
 
 Tap **Find packages**, check the owner and add the source. Pick what you want from **Browse**. Search by name, author or vehicle. If you've added a bunch of repos, narrow it down by source or package type.
 
+### Can I use a private repo?
+
+Yes. If you're just trying something with a few people, give them read access to the repo. Everybody uses their own token. **Don't send them yours.**
+
+1. Park and connect directly to Galaxy. Local Galaxy uses HTTP. Use your own hotspot or a secure tunnel. Stay off shared Wi-Fi.
+2. In **ZeroG → Sources**, pick GitHub or GitLab and enter `owner/repo@branch`. Check **Private repository**.
+3. Put a short-lived token in the token field. On GitHub, select just that repo and give it read access to **Contents**. On GitLab, use `read_api`. A project token keeps access to one project.
+4. Tap **Find packages** and check the owner. Installing a private module gives it the same access to your comma as a public one.
+
+Galaxy keeps the token in memory for that session, up to 30 minutes. Tap **Forget token** to drop it sooner. To revoke it everywhere, do that on GitHub or GitLab.
+
+Your catalog and installed files stay on the comma. Anyone who can use Galaxy on that device can see the listing. **Check all sources** skips private repos until you **Reconnect** in Sources. You don't have to reinstall anything. **Share package** is off for private sources.
+
 ### Check for updates
 
 When you open ZeroG while parked, Galaxy checks our signed package list if it's been at least an hour since the last check. If your build supports the online catalog, new packages show up without a StarPilot update. If you're offline, you can still browse the last list you saved.
@@ -92,6 +105,10 @@ Usually no. ZeroG tries the module you already have against the new release. If 
 ## What am I agreeing to when I install a hook?
 
 Open the package and look at the list of functions it changes. A hook runs inside StarPilot. It can read your data and change how the car behaves. The list tells you where the code runs. It doesn't limit what the code can do. Check `files/hooks.py` and make sure you trust the repo owner before installing it.
+
+If two modules change the same function, open either one under **Installed** and look at **Hook order on next start**. The first one in line gets the call. If it handles the whole thing itself, the next one never gets called. Turn the first one off and restart to try the other one by itself.
+
+**Off** means the module or its switch is off. **Unavailable on this release** means an optional part doesn't exist on your version of StarPilot. ZeroG checks again when you update.
 
 If something's acting up, go to **ZeroG → Installed**, disable the module and restart while parked. If you can't get past the logo, [use Safe Mode](#stuck-at-the-logo-or-looking-at-a-traceback).
 

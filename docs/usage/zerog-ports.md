@@ -82,9 +82,15 @@ Yes. You don't have to send us a PR asking us to put a hook there first.
 
 Find the Python function or method you want to change. Add `hooks` to `module.json` and pair its full name with the name of your function in `files/hooks.py`. Set `experimental` to `true`. Leave out the StarPilot commit. Run `python3 catalog.py --starpilot ../StarPilot` and commit the updated `zerog.json` with your module.
 
-Your function gets the next function in line, your [module settings](./zerog.md#give-your-module-a-settings-section) and the original arguments. If two modules hook the same thing, the one installed last gets called first. Call `next_call(*args, **kwargs)` once to keep the other module and the original working.
+Your function gets the next function in line, your [module settings](./zerog.md#give-your-module-a-settings-section) and the original arguments. By default, the last module installed gets called first. Call `next_call(*args, **kwargs)` once to keep the other module and the original working.
 
-If we move or remove the function, ZeroG stops the update and tells you what it couldn't find. If we change what the function does, you'll still need to test yours. A hook runs inside StarPilot and can affect every car. [Read the install warning](./zerog.md#what-am-i-agreeing-to-when-i-install-a-hook).
+Say one part of your module uses a function we just added to testing. People on stable can still use the rest of it if their build supports Hooks API 2. Mark just that target `optional`. When their version catches up, ZeroG picks it up on the next build. If the whole module needs that function, leave it required. A missing required target stops the update.
+
+Want somebody to be able to turn off just that part? Add a toggle to your module and put its ID in `when`. You can also set `priority` to control which module runs first. Higher numbers go first. Look under **Installed → your module → Hook order on next start** to see what'll happen.
+
+Hooks API 2 also handles Python properties and async functions. Use `@get` or `@set` after the property name, or `@async` after the function name. [Check the exact syntax and release requirements](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#hooks-api-2).
+
+If we change what a function does, you'll still need to test yours. A hook runs inside StarPilot and can affect every car. [Read the install warning](./zerog.md#what-am-i-agreeing-to-when-i-install-a-hook).
 
 [How to write and test a hook](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function) · [Instructions for your agent](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks)
 
