@@ -11,7 +11,7 @@ If you want to see how a port works, install the [2003 Dodge Intrepid](./zerog.m
 
 Yes. **Trusted Packages** is how we pick what shows up in Browse for everybody. You can add a developer's repo yourself.
 
-1. Park and connect directly to Galaxy on the comma's local network. Open **ZeroG Store → Sources**, pick GitHub or GitLab and enter the repo and branch.
+1. Park and connect directly to Galaxy on the comma's local network. Open **ZeroG → Sources**, pick GitHub or GitLab and enter the repo and branch.
 2. Open the package. Check who owns the repo, the exact version, the files they changed and which cars they actually tested. Anybody can put somebody else's name in the author field.
 3. If you see **Track compatibility**, that's all the developer packaged. You can check for conflicts with an update. Nothing runs on your comma.
 4. If you see **Install**, read the warnings before you confirm. An external port can run the developer's Python during installation and at startup. It can change how your car behaves. We can't vouch for it and you're responsible for what you install.
@@ -42,7 +42,7 @@ Connect directly to Galaxy. Leave over 6 GiB free, stay parked and keep the comm
 
 An external port is built for one exact StarPilot commit. Even if the version number looks the same, a different commit needs a matching build.
 
-If you see **Incompatible with StarPilot**, you can stay on your current version. To update anyway, switch back to **Auto** in Vehicle Settings, open ZeroG Store, choose **Disable incompatible modules…**, review the list and confirm. Retry the update in Software. **If the only thing supporting your car was that port, you just disabled support for your car.**
+If you see **Incompatible with StarPilot**, you can stay on your current version. To update anyway, switch back to **Auto** in Vehicle Settings, open ZeroG, choose **Disable incompatible modules…**, review the list and confirm. Retry the update in Software. **If the only thing supporting your car was that port, you just disabled support for your car.**
 
 ## What if it won't start?
 
@@ -52,7 +52,7 @@ Restart while parked. If the trial didn't finish, StarPilot tries the last worki
 
 Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep the same folders you have in StarPilot under `files/`. Only include the files you changed. The [exporter and build instructions](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-about-an-actual-port-or-a-panda-change) walk through the base commit, the platform IDs and the Panda builds. Run `python3 catalog.py` and commit the updated `zerog.json` along with your port.
 
-Put your switches in [Settings → ZeroG](./zerog.md#give-your-module-a-settings-section).
+Put your switches in [your module's settings](./zerog.md#give-your-module-a-settings-section).
 
 ### My changes are in a few different folders
 

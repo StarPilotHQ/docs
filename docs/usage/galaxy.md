@@ -71,7 +71,7 @@ combines replayable clips and skips missing ranges.
 
 ## ZeroG
 
-Open **ZeroG Store** to install a theme, sound or vehicle port. To change something you already installed, go to **Settings → ZeroG** and tap the module's name.
+Open **ZeroG** to browse free themes, sounds and vehicle ports. To change a module you already have, open **Installed** and tap **Settings** on its card.
 
 [Module settings](./zerog.md#module-settings) · [Make a module](./zerog.md#make-your-own-module) · [Vehicle ports](./zerog-ports.md) · [Safe Mode](./zerog.md#stuck-at-the-logo-or-looking-at-a-traceback)
 

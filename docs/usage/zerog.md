@@ -17,15 +17,17 @@ New languages and translation fixes belong in StarPilot itself. Open a PR so eve
 
 ## Install a module
 
-1. Park and open **ZeroG Store** in Galaxy. Tap a package to see what it changes.
+ZeroG is free. You can browse and install modules right from Galaxy.
+
+1. Park and open **ZeroG** in Galaxy. Tap a package to see what it changes.
 2. Check **View source**. Look at who actually owns the repo and what files you're about to install. Anybody can put someone else's name in the author field.
 3. Tap **Install** and confirm you trust that owner and version. You can turn it off again under **Installed**. **Uninstall** removes your copy.
 
 **We can't vouch for somebody else's code.** A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.
 
-We approve one version of one package at a time. If we add your theme to the store, that doesn't put the rest of your repo in **Browse**. Nothing installs itself.
+We approve one version of one package at a time. If we approve your theme, that doesn't put the rest of your repo in **Browse**. Nothing installs itself.
 
-## How do I get my package in the default StarPilot store?
+## How do I get my package listed in Browse?
 
 Want everybody to see it in **Browse** without having to add your repo? [Open a ticket in Discord](https://firestar.link/discord) and ask us to review it.
 
@@ -33,7 +35,7 @@ Tap **Share package** and drop the link in the ticket. Tell us what it does, whi
 
 ## Module settings
 
-Open **ZeroG Store → Installed**. If a module has settings, tap **Settings** on its card. That takes you straight to its section in **Galaxy → Settings → ZeroG**.
+Open **Galaxy → ZeroG → Installed** and tap **Settings** on the module's card. You'll only see that button if the module has something you can change.
 
 Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.
 
@@ -43,7 +45,7 @@ Like the road from Aurora but want the rest of your screen to stay purple? Insta
 
 ![StarBoard styles in Galaxy](../assets/images/zerog/starboard.png){ width="340" }
 
-Tap a color to save it. The picture in the store will show your pick. **Match style** follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. **Leave unchanged** lets whatever was underneath show through.
+Tap a color to save it. The preview in **Browse** will show your pick. **Match style** follows the one you picked up top. You can also pick the panels, widgets and Galaxy accent separately. **Leave unchanged** lets whatever was underneath show through.
 
 On a C4, try **Panels → Aurora**. Open Settings to see the color on the cards. You'll also see it on the Widget Stack and the MAX box when you change your set speed. The home screen stays the same. Pick **Leave unchanged** under Panels to keep your usual colors.
 
@@ -61,7 +63,7 @@ Tap **Find packages**, check the owner and add the source. Pick what you want fr
 
 ### Check for updates
 
-When you open ZeroG while parked, Galaxy checks our signed package list if it's been at least an hour since the last check. Once your build has the online store, you can get new listings without updating StarPilot. If you're offline, you can still browse the last list you saved.
+When you open ZeroG while parked, Galaxy checks our signed package list if it's been at least an hour since the last check. If your build supports the online catalog, new packages show up without a StarPilot update. If you're offline, you can still browse the last list you saved.
 
 Want to check right now? Tap **Updates → Check all sources**. That checks our list and any repos you've added. Pick the updates you want to install. If a repo didn't respond, you can retry it under **Sources**.
 
@@ -119,7 +121,7 @@ If the comma is running slow, tell us if it still happens with the module disabl
 
 If the logo is still up after 90 seconds, StarPilot tries to open the recovery screen. If you can't tap anything, power cycle the comma while parked. When ZeroG sees the last startup never finished drawing the screen, it starts with every module disabled. This works once the StarPilot launcher has reached ZeroG. It can't fix a device that never boots that far.
 
-Open **Galaxy → ZeroG Store → Exit Safe Mode**. Your downloads are still there and everything stays off. Check your vehicle selection, then turn things back on one at a time. Leave the one that broke startup off.
+Open **Galaxy → ZeroG → Exit Safe Mode**. Your downloads are still there and everything stays off. Check your vehicle selection, then turn things back on one at a time. Leave the one that broke startup off.
 
 ### What if ZeroG can't read the package list?
 
@@ -167,7 +169,7 @@ Add `"testedOn": ["7.1.5"]` to your module's `module.json`. Put each version you
 
 If your module does five things, somebody's going to want two of them. Give them a switch for each feature that can work on its own. If one needs another turned on, say so right there.
 
-For a bigger project, keep related switches together in your module's section under **Galaxy → Settings → ZeroG**. People can also get there from **Installed → Settings** on your module. Try turning one feature off and make sure the others keep working.
+For a bigger project, keep related switches together. People get to them by tapping **Settings** on your module under **ZeroG → Installed**. Try turning one feature off and make sure the others keep working.
 
 A theme with `sticker.png` gets a **Show sticker** switch automatically. Leave `showSticker` out of the manifest.
 
