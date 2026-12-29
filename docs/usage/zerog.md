@@ -23,6 +23,8 @@ ZeroG is free. You can browse and install modules right from Galaxy.
 2. Check **View source**. Look at who actually owns the repo and what files you're about to install. Anybody can put someone else's name in the author field.
 3. Tap **Install** and confirm you trust that owner and version. You can turn it off again under **Installed**. **Uninstall** removes your copy.
 
+Installing a few things? Tap **Add to queue** on each one. Tap the count to see the list or take one back out. **Review changes** shows what will be installed, including anything those packages need. Check the owner and version of each one before tapping **Apply changes**. If a repo changed while you were looking, check that package again.
+
 **We can't vouch for somebody else's code.** A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.
 
 We approve one version of one package at a time. If we approve your theme, that doesn't put the rest of your repo in **Browse**. Nothing installs itself.
@@ -41,13 +43,21 @@ Make changes while parked. If it's a vehicle port, restart the comma to apply th
 
 ## Can I save my setup before I try something?
 
-Yes. Park, connect directly to Galaxy and go to **ZeroG → Installed → Restore points**. Tap **Save current setup**.
+Park, connect directly to Galaxy and open **ZeroG → Installed → Saved setups & recovery**. Give your setup a name and tap **Save setup**. If you decide you liked it better yesterday, tap **Restore** next to the one you want.
 
-If you decide you liked it better yesterday, open that list again. Check the date, packages and versions, then tap **Restore**. ZeroG checks the files and rebuilds what it needs for the version of StarPilot you're on.
+We keep five recent restore points. You can also keep eight named setups. **Clear history** leaves the named ones alone. To delete one of those, tap **Remove** next to its name.
 
-We keep the last five setups, including changes ZeroG saves for you. They include your modules and their settings. They don't rewind StarPilot, your other settings or files a module wrote on its own. If you removed a source, add it back first.
+Restoring brings back the modules and their regular settings. It doesn't rewind StarPilot or undo changes a module made to other files. Add any missing sources again. ZeroG checks the saved packages against your current version and rebuilds what it needs. You may have to enter private fields again.
 
-**Clear history** drops those restore points and frees up files ZeroG no longer needs. If the comma won't start, use [Safe Mode](#stuck-at-the-logo-or-looking-at-a-traceback).
+### How do I figure out which one broke it?
+
+If you can get into Galaxy, save your setup first. Tap **Troubleshoot** to see which modules ZeroG can turn off together. It leaves the vehicle stack and the packages it needs alone. Confirm, restart if prompted and try the same thing again. If the problem went away, restore your setup and check the group you just turned off. If you still have the problem, try the next group.
+
+Can't get past the boot logo? Use [Safe Mode](#stuck-at-the-logo-or-looking-at-a-traceback).
+
+### Can I send somebody my setup?
+
+Tap **Share public packages**. They can paste the list into **Add source**. They'll need the same sources and package versions before they can review it. The list leaves out disabled modules, private repos, development uploads and all of your settings.
 
 ## Where did the rest of the module go?
 
@@ -97,6 +107,8 @@ Your catalog and installed files stay on the comma. Anyone who can use Galaxy on
 When you open ZeroG while parked, Galaxy checks our signed package list if it's been at least an hour since the last check. If your build supports the online catalog, new packages show up without a StarPilot update. If you're offline, you can still browse the last list you saved.
 
 Want to check right now? Tap **Updates → Check all sources**. That checks our list and any repos you've added. Pick the updates you want to install. If a repo didn't respond, you can retry it under **Sources**.
+
+You can review the eligible updates together. If you're skipping one, open the ones you want and add them to the queue. Modules you turned off stay out of the group update.
 
 If a package comes off our list, it doesn't uninstall itself. You can still turn it off or remove it under **Installed**.
 
@@ -210,6 +222,22 @@ If you changed the UI, manager, messages or other parts of StarPilot too, [add `
 
 If your change touches a shared controller or needs to run when Panda starts, [check which files you can include and how to test them](./zerog-ports.md#i-changed-more-than-the-car-folder).
 
+### Can I build it on my computer?
+
+Yes. Open a terminal in your copy of the example repo. Activate the Python environment from a StarPilot checkout you trust. If the two folders are next to each other, run
+
+```sh
+python3 zerog.py studio --starpilot ../StarPilot
+```
+
+Open the local address it prints. Pick **StarBoard** and try the styles, then hit **New module**. Want a widget and a page in Galaxy? Start with **widget** and check **dashboard**. They go in the same folder with separate switches. Edit the files there and tap **Reload files**.
+
+Use **API explorer** to find the function you want to change. **Check compatibility** checks the package and its dependencies. Add `--against PATH` for each additional StarPilot checkout you want to check. You can do all of that without running the module.
+
+**Replay** runs code on your computer with your permissions. Read it first. The previews show the layout. You still need to try it on the actual device.
+
+[Studio, event replay and the command line tools](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#zerog-studio)
+
 ### How do I try it without sending everybody ten updates?
 
 Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep `zerog.py` and `catalog.py`. Remove the example folders from your fork once you're done looking at them.
@@ -247,9 +275,17 @@ For a port, start with the commit you built it from. Try the same package on the
 
 ### Does it need another package?
 
-Add `depends` to your `module.json`. Use the other package's ID as the key and its exact version as the value. If another package can't run alongside yours, add its ID to the `conflicts` array.
+If yours can't work without another module in the same repo, put its ID and the version you need in `depends`. Galaxy includes it in the review. Use `conflicts` for IDs that can't run together.
 
-Both checks stay inside your source. Nobody gets signed up for a second install. ZeroG tells them what they're missing. If you need to change both versions at once, disable the one that depends on the other first. Update both, then turn it back on.
+An exact version still works. Use `~1.2.3` if later fixes in 1.2 are fine or `^1.2.3` if any release from 1.2.3 up to 2.0.0 works. Both exclude beta versions with a suffix.
+
+Can yours use a feature if it's there, but work fine without it? Put that ID and version in `optionalDepends`. ZeroG leaves it up to the user to install it.
+
+### Can two modules talk to each other?
+
+Yes. A background service can publish a small update and another service from the same source can listen for it. You can also subscribe to specific CAN IDs if the usual vehicle fields don't have what you need. These are sampled, receive-only updates. A radar decoder needs the [radar interface](./zerog-ports.md#can-i-plug-in-a-radar).
+
+[How to subscribe to messages and CAN frames](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#service-inputs)
 
 ### List the StarPilot versions you tested
 
@@ -270,6 +306,7 @@ Run `python3 catalog.py` again and commit the updated catalog. Galaxy draws the 
 - Use up to 24 controls per module. Give each one a unique ID of up to 48 characters. Start with a letter and stick to English letters, numbers and underscores. Labels can be 80 characters and optional descriptions can be 240.
 - A toggle needs a boolean default. A select needs 2 to 16 different choices of up to 64 characters each and a default from that list.
 - Sliders use whole numbers from -1,000,000 to 1,000,000. Use a positive step that lands on both the default and the maximum when you count up from the minimum.
+- Use `text` for a regular field up to 192 characters. For a webhook URL that includes a token, use `secret` with an empty default. A service can read up to 1,024 characters with `context.secret(key)`. Enter it directly in Galaxy on a trusted network. Save a blank value to clear it. The module can read it. Keep it out of logs and messages.
 - Keep the ID and type the same between versions. If the old value still fits, the update keeps it. Otherwise it uses your new default.
 
 ### Using an agent
