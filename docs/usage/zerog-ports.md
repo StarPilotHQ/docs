@@ -72,6 +72,18 @@ Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep the s
 
 Put your switches in [your module's settings](./zerog.md#give-your-module-a-settings-section).
 
+### Can I change one function?
+
+Yes. You don't have to send us a PR asking us to put a hook there first.
+
+Find the Python function or method you want to change. Add `hooks` to `module.json` and pair its full name with the name of your function in `files/hooks.py`. Set `experimental` to `true`. Leave out the StarPilot commit. Run `python3 catalog.py --starpilot ../StarPilot` and commit the updated `zerog.json` with your module.
+
+Your function gets the next function in line, your [module settings](./zerog.md#give-your-module-a-settings-section) and the original arguments. If two modules hook the same thing, the one installed last gets called first. Call `next_call(*args, **kwargs)` once to keep the other module and the original working.
+
+If we move or remove the function, ZeroG stops the update and tells you what it couldn't find. If we change what the function does, you'll still need to test yours. A hook runs inside StarPilot and can affect every car. [Read the install warning](./zerog.md#what-am-i-agreeing-to-when-i-install-a-hook).
+
+[How to write and test a hook](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function) · [Instructions for your agent](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks)
+
 ### Can I plug in a radar?
 
 Yes. Use [Radar API 1](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy). Put your decoder in `files/radar.py`. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch `card.py` or build a whole copy of StarPilot.

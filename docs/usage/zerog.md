@@ -89,6 +89,12 @@ If yours isn't on the list, you'll get a heads-up when you tap **Install**. You 
 
 Usually no. ZeroG tries the module you already have against the new release. If it needs to rebuild, stay parked and give it time. [Here's what happens if the build fails or the module changes Panda](./zerog-ports.md#what-happens-when-starpilot-updates).
 
+## What am I agreeing to when I install a hook?
+
+Open the package and look at the list of functions it changes. A hook runs inside StarPilot. It can read your data and change how the car behaves. The list tells you where the code runs. It doesn't limit what the code can do. Check `files/hooks.py` and make sure you trust the repo owner before installing it.
+
+If something's acting up, go to **ZeroG → Installed**, disable the module and restart while parked. If you can't get past the logo, [use Safe Mode](#stuck-at-the-logo-or-looking-at-a-traceback).
+
 ## Can I install more than one System module?
 
 Yes. You can leave your vehicle port installed and add a System module. If you have two that change the same file, try it. Changing two different things in one file is usually fine.
@@ -148,6 +154,8 @@ This saves a copy of the broken list on the comma and gives you an empty one. Yo
 ## Make your own module
 
 **Adding driving models?** [Point ZeroG at your model list](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#i-just-want-to-add-my-models) with `files/models.json`. You can update your own list without patching ours. Models run code. Make sure you trust the person who can change that list.
+
+**Changing one Python function?** [Use a runtime hook](./zerog-ports.md#can-i-change-one-function). You can leave the original file alone.
 
 **Adding a radar?** [Write a decoder](./zerog-ports.md#can-i-plug-in-a-radar) without replacing any StarPilot files.
 
