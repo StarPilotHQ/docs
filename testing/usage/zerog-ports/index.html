@@ -2574,7 +2574,10 @@
 <p>If we change what a function does, you'll still need to test yours. A hook runs inside StarPilot and can affect every car. <a href="../zerog/#what-am-i-agreeing-to-when-i-install-a-hook">Read the install warning</a>.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function">How to write and test a hook</a> · <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks">Instructions for your agent</a></p>
 <h3 id="can-i-plug-in-a-radar">Can I plug in a radar?<a class="headerlink" href="#can-i-plug-in-a-radar" title="Permanent link">&para;</a></h3>
-<p>Yes. Use <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy">Radar API 1</a>. Put your decoder in <code>files/radar.py</code>. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch <code>card.py</code> or build a whole copy of StarPilot.</p>
+<p>Yes. Use the <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy">radar decoder guide</a>. Put your decoder in <code>files/radar.py</code>. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch <code>card.py</code> or build a whole copy of StarPilot.</p>
+<p>Use <strong>Radar API 2</strong> if you need the CAN IDs seen at startup or want to show what's going on with the sensor. Add <code>--radar-api 2</code> when you create the decoder. Existing Radar API 1 modules still work.</p>
+<p>Open <strong>Galaxy → ZeroG → Installed</strong> and select the module. <strong>Last radar report</strong> shows <code>searching</code>, <code>active</code>, <code>blocked</code> or <code>lost</code> and the reason if the developer supplied one. Tap <strong>Refresh</strong> to check again. With StarPilot longitudinal control, the driver gets the standard radar alerts.</p>
+<p>Unplugging the sensor and getting a scan with no targets are two different things. Only return <code>[]</code> for a completed empty scan. A decoder crash or 200 ms without a fresh report raises a fault. StarPilot doesn't automatically switch to vision.</p>
 <p>The decoder runs separately, only on the vehicles you list and only when StarPilot has no active factory radar. It can't set up a new bus through this interface. Use one decoder per vehicle. Bad tracks can affect braking and acceleration, so check the data against a recording and try it on the bench first.</p>
 <h3 id="my-code-is-already-in-a-branch">My code is already in a branch<a class="headerlink" href="#my-code-is-already-in-a-branch" title="Permanent link">&para;</a></h3>
 <p>Use the latest <code>catalog.py</code> from the example ZeroG repo. In a separate StarPilot checkout, fetch your branch and leave the StarPilot release you're building for checked out. Then run this from your ZeroG repo with your own module ID, branch and vehicle.</p>
@@ -2644,7 +2647,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 13:22:34 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 18:03:01 UTC">December 29, 2026</span>
   </span>
 
     
