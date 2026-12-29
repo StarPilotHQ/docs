@@ -223,6 +223,8 @@ python3 zerog.py preview "$ID" --live
 
 Open the address it prints. Change the title in `module.json` and save it. You should see the change in a couple seconds. The preview shows the layout. The code that supplies the values lives in `files/extension/service.py`.
 
+To see what the dashboard actually draws, [run your service locally and feed the result to the preview](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-see-it-without-pushing-it). Try each switch with `--settings settings.json`. You shouldn't have to install a module on your comma just to find out what it looks like with one feature turned off.
+
 Already have SSH set up? While parked, use `python3 zerog.py install --device "$DEVICE"` with your SSH host. Open **ZeroG → Sources → Review upload**. Check the digest and install it from Browse. You can do that as many times as you want without publishing anything or changing the version number.
 
 Want it to work on two branches? Check out both copies of StarPilot somewhere you trust. Run `python3 zerog.py test --against ../StarPilot-stable`. It checks both copies and tells you which one has a problem. A release needs to have the API your module uses.
