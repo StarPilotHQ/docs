@@ -148,7 +148,9 @@ If all you need is a card, a chart or a button, [start with a dashboard](./zerog
 
 Pick the events your module actually uses. If it only needs to run every few seconds while you're parked, give it a timer and set `mode` to `parked`. You don't have to add another process to manager. Use the [radar interface](#can-i-plug-in-a-radar) for a decoder. The background service only gets occasional samples.
 
-If a button needs to run Python, a system package can [handle its own requests](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-galaxy-page-needs-to-talk-to-python). Leave Galaxy's server alone. Once your package finishes starting, park and sign in directly on the local network to try it.
+If a button needs to run Python, a system package can [handle its own requests](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-galaxy-page-needs-to-talk-to-python). Leave Galaxy's server alone. Put a regular `def handle(action, data)` in `openpilot/starpilot/galaxy/module_api.py` and return a dict.
+
+From your ZeroG repo, run `python3 zerog.py test MODULE_ID` with `STARPILOT` set to your target checkout. If you forgot the second argument, you can catch it on your computer. The comma checks the function again when it builds your package. You'll still need to try the button. Once the new build starts, park and sign in directly on the local network.
 
 ### My car needs a new safety mode
 
