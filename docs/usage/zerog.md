@@ -39,6 +39,22 @@ Open **Galaxy → ZeroG → Installed** and tap **Settings** on the module's car
 
 Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.
 
+## Can I save my setup before I try something?
+
+Yes. Park, connect directly to Galaxy and go to **ZeroG → Installed → Restore points**. Tap **Save current setup**.
+
+If you decide you liked it better yesterday, open that list again. Check the date, packages and versions, then tap **Restore**. ZeroG checks the files and rebuilds what it needs for the version of StarPilot you're on.
+
+We keep the last five setups, including changes ZeroG saves for you. They include your modules and their settings. They don't rewind StarPilot, your other settings or files a module wrote on its own. If you removed a source, add it back first.
+
+**Clear history** drops those restore points and frees up files ZeroG no longer needs. If the comma won't start, use [Safe Mode](#stuck-at-the-logo-or-looking-at-a-traceback).
+
+## Where did the rest of the module go?
+
+Open **ZeroG → Installed** and tap the module. If it has a page of its own, you'll see it there. A module can also put a card on Home, in Navigation, in StarPort, on the models page or in Software. Tap **Open** on a card to see what's behind it. Buttons that run an action only work while parked.
+
+**Settings** on the module's card still takes you straight to its switches. If your comma starts getting slow, open **Module activity** on its detail page. You'll see whether the background job is running, how much CPU and memory it's used and how long its slowest call took. Those numbers cover the job itself. Code running inside a different StarPilot process counts toward that process.
+
 ## StarBoard
 
 Like the road from Aurora but want the rest of your screen to stay purple? Install **StarBoard** in Browse. Tap **Settings** on the StarBoard card, pick **Nebula** and change **Road** to **Aurora**. That's it.
@@ -191,6 +207,27 @@ Want to share a port without waiting for us to add it? [Package it as an experim
 If you changed the UI, manager, messages or other parts of StarPilot too, [add `--system` to your package build](./zerog-ports.md#what-if-the-change-goes-all-the-way-from-the-ui-to-panda).
 
 If your change touches a shared controller or needs to run when Panda starts, [check which files you can include and how to test them](./zerog-ports.md#i-changed-more-than-the-car-folder).
+
+### How do I try it without sending everybody ten updates?
+
+Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep `zerog.py` and `catalog.py`. Remove the example folders from your fork once you're done looking at them.
+
+Run this in your fork with Python 3.11 or newer. Use your module's ID for `$ID` and your own name for `$AUTHOR`.
+
+```sh
+export STARPILOT=../StarPilot
+python3 zerog.py create "$ID" --kind dashboard --author "$AUTHOR"
+python3 zerog.py test
+python3 zerog.py preview "$ID" --live
+```
+
+Open the address it prints. Change the title in `module.json` and save it. You should see the change in a couple seconds. The preview shows the layout. The code that supplies the values lives in `files/extension/service.py`.
+
+Already have SSH set up? While parked, use `python3 zerog.py install --device "$DEVICE"` with your SSH host. Open **ZeroG → Sources → Review upload**. Check the digest and install it from Browse. You can do that as many times as you want without publishing anything or changing the version number.
+
+Want it to work on two branches? Check out both copies of StarPilot somewhere you trust. Run `python3 zerog.py test --against ../StarPilot-stable`. It checks both copies and tells you which one has a problem. A release needs to have the API your module uses.
+
+[Pick a different starter, replay events or share code between packages](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#start-a-module-from-scratch).
 
 ### Can I check it before I push?
 

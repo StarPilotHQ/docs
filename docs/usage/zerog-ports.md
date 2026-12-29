@@ -144,6 +144,10 @@ Test a clean install. Disable it and restart. Check that StarPilot works both wa
 
 For switches, sliders and lists, [use the settings that come with ZeroG](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#where-do-the-toggles-go). They'll show up under your module's name.
 
+If all you need is a card, a chart or a button, [start with a dashboard](./zerog.md#how-do-i-try-it-without-sending-everybody-ten-updates). You can include it in the same package as your port. Put `extension` next to `port` in `module.json`. The service and its assets go under `files/extension/`.
+
+Pick the events your module actually uses. If it only needs to run every few seconds while you're parked, give it a timer and set `mode` to `parked`. You don't have to add another process to manager. Use the [radar interface](#can-i-plug-in-a-radar) for a decoder. The background service only gets occasional samples.
+
 If a button needs to run Python, a system package can [handle its own requests](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-galaxy-page-needs-to-talk-to-python). Leave Galaxy's server alone. Once your package finishes starting, park and sign in directly on the local network to try it.
 
 ### My car needs a new safety mode
