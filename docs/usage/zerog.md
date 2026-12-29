@@ -85,6 +85,20 @@ If it says **Author tested on StarPilot 7.1.5**, that's the version the develope
 
 If yours isn't on the list, you'll get a heads-up when you tap **Install**. You can still try it. If the developer didn't list any versions, there's no extra message. ZeroG still checks for conflicts, and a native port still needs the right build.
 
+## Do I need a new package every time StarPilot updates?
+
+Usually no. ZeroG tries the module you already have against the new release. If it needs to rebuild, stay parked and give it time. [Here's what happens if the build fails or the module changes Panda](./zerog-ports.md#what-happens-when-starpilot-updates).
+
+## Can I install more than one System module?
+
+Yes. You can leave your vehicle port installed and add a System module. If you have two that change the same file, try it. Changing two different things in one file is usually fine.
+
+Stay parked and connected to Galaxy. ZeroG builds the enabled modules together. If it can't sort out an overlap, it'll tell you which file and packages are involved. Your last build stays put. You can disable one under **ZeroG → Installed** and try again. You don't have to uninstall it.
+
+Turning a module off can take a while too. ZeroG has to rebuild what's left without that module's changes. Restart while parked when Galaxy asks.
+
+[What merges, what happens to Panda and how rollback works](./zerog-ports.md#what-if-two-modules-change-the-same-file)
+
 ## Yes, the 2003 Dodge Intrepid
 
 We wanted an example you could actually install and find in the vehicle list. It registers a vehicle and loads its own interface. **It's Dashcam Mode only.** It won't detect an Intrepid, steer it or run cruise control.
@@ -93,7 +107,7 @@ We wanted an example you could actually install and find in the vehicle list. It
 2. Open **Vehicle Settings** and look for **Dodge Intrepid**. You can select it to try the example.
 3. When you're done, switch back to **Auto** before you disable or uninstall the port. Restart again to go back to the vehicle software that came with StarPilot.
 
-You can have one native port installed at a time. On the Intrepid, **Rebuild Panda** checks the build and leaves the firmware on the board alone. An external port can include its own Panda changes. Galaxy tells you before you install one that updates the board.
+On the Intrepid, **Rebuild Panda** checks the build and leaves the firmware on the board alone. An external port can include its own Panda changes. Galaxy tells you before you install one that updates the board.
 
 If you see [**Full system access**](./zerog-ports.md#why-does-it-say-full-system-access), the package can change what runs on the entire comma. Make sure you trust the owner before you tap **Install**. Their code can run during the build. Stay parked and keep power connected.
 
@@ -133,6 +147,12 @@ This saves a copy of the broken list on the comma and gives you an empty one. Yo
 
 ## Make your own module
 
+**Adding driving models?** [Point ZeroG at your model list](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#i-just-want-to-add-my-models) with `files/models.json`. You can update your own list without patching ours. Models run code. Make sure you trust the person who can change that list.
+
+**Adding a radar?** [Write a decoder](./zerog-ports.md#can-i-plug-in-a-radar) without replacing any StarPilot files.
+
+Already have a branch with the changes you want? [Turn it into a System module](./zerog-ports.md#my-code-is-already-in-a-branch) without copying every file over by hand.
+
 Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Pick the example closest to what you want and delete the other example folders from your fork. One folder per module, even if you have ten of them in the same repo.
 
 For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder and change the ID in `module.json` to match. Run `python3 catalog.py` from the top of the repo. Commit the files **and** the `zerog.json` it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.
@@ -153,7 +173,7 @@ Yep. Activate the Python environment for the copy of StarPilot you're building f
 
 That runs Galaxy's checks on your files. If you saved your sound in the wrong format or forgot to include a package yours needs, you'll find out now. Fix the error and run it again. Until it passes, `zerog.json` still has your old files listed.
 
-For a port, use the exact commit you plan to support. You still need to install it on a bench and check that you can get back to the original version.
+For a port, start with the commit you built it from. Try the same package on the other releases you plan to support. Check that you can get back to the original version on the bench.
 
 ### Does it need another package?
 

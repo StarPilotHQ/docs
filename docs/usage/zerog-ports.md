@@ -38,21 +38,57 @@ A port can change a lot more than your car. If you see **Full system access**, t
 
 Connect directly to Galaxy. Leave over 6 GiB free, stay parked and keep the comma powered. It builds a separate copy of StarPilot and checks it before you restart. If the build fails, your current install stays put.
 
+## What if two modules change the same file?
+
+If one changes the top of a file and another changes the bottom, you probably want both. ZeroG starts with the copy that came with StarPilot and tries to apply both edits. Identical edits only go in once. Two modules can even change different keys in the same JSON object.
+
+If both set the same thing to different values, neither gets to win just because you installed it last. For a file conflict, send the developer the file name, both module versions and your StarPilot commit. Check the package details for any conflicts the developer already listed.
+
+Every enabled vehicle port and System module goes into one build. ZeroG checks each car in that build. If two packages disagree about Dashcam Mode for the same car, or expect different Panda images for the same board, the install stops. A firmware change still has to match the developer's build for your hardware.
+
+**Switch to Auto before removing your selected car's port.** Keep the comma powered while ZeroG rebuilds the remaining modules. If you just need everything off, use **Disable all modules** under **Installed**.
+
 ## What happens when StarPilot updates?
 
-An external port is built for one exact StarPilot commit. Even if the version number looks the same, a different commit needs a matching build.
+You don't need a new version of a module every time we push to testing. For System modules and external ports that use our Panda firmware, the comma tries to carry your installed version forward. If we both edited the same file, it'll try to keep both changes.
+
+ZeroG builds and checks the new copy before StarPilot switches over. Leave the comma powered and stay parked. The first start checks the build again. If a trial fails after a software update, StarPilot won't start an old build on a different release. It can fall back to the new release with the modules off.
+
+Both StarPilot versions need the automatic rebuild feature. If your module includes its own Panda firmware, it still needs a build for the exact StarPilot commit.
 
 If you see **Incompatible with StarPilot**, you can stay on your current version. To update anyway, switch back to **Auto** in Vehicle Settings, open ZeroG, choose **Disable incompatible modules…**, review the list and confirm. Retry the update in Software. **If the only thing supporting your car was that port, you just disabled support for your car.**
 
 ## What if it won't start?
 
-Restart while parked. If the trial didn't finish, StarPilot tries the last working port or goes back to the original vehicle software. If you're stuck at the logo or a traceback, [use Safe Mode](./zerog.md#stuck-at-the-logo-or-looking-at-a-traceback). That disables the modules and lets StarPilot use its own firmware again. An interrupted flash can still require hardware recovery.
+Restart while parked. If the new build didn't finish starting, StarPilot checks the last working build and restores its modules and settings together. Anything you just added stays installed and off.
+
+If the old build is damaged, needs a package you turned off or no longer matches your release, StarPilot falls back to the original vehicle software. It won't turn a port back on after you removed it. Check your vehicle selection before driving. If you're stuck at the logo or a traceback, [use Safe Mode](./zerog.md#stuck-at-the-logo-or-looking-at-a-traceback). That disables the modules and lets StarPilot use its own firmware again. An interrupted flash can still require hardware recovery.
 
 ## Making your own port
+
+Keep each change small. Start from the StarPilot commit you're targeting, even if you already run several modules. If you copy files out of your running build, you can accidentally ship somebody else's changes too. [Here's how to test your module alongside another one](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#will-it-work-with-other-modules).
 
 Fork the [example ZeroG repo](https://github.com/firestar5683/ZeroG). Keep the same folders you have in StarPilot under `files/`. Only include the files you changed. The [exporter and build instructions](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-about-an-actual-port-or-a-panda-change) walk through the base commit, the platform IDs and the Panda builds. Run `python3 catalog.py` and commit the updated `zerog.json` along with your port.
 
 Put your switches in [your module's settings](./zerog.md#give-your-module-a-settings-section).
+
+### Can I plug in a radar?
+
+Yes. Use [Radar API 1](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy). Put your decoder in `files/radar.py`. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch `card.py` or build a whole copy of StarPilot.
+
+The decoder runs separately, only on the vehicles you list and only when StarPilot has no active factory radar. It can't set up a new bus through this interface. Use one decoder per vehicle. Bad tracks can affect braking and acceleration, so check the data against a recording and try it on the bench first.
+
+### My code is already in a branch
+
+Use the latest `catalog.py` from the example ZeroG repo. In a separate StarPilot checkout, fetch your branch and leave the StarPilot release you're building for checked out. Then run this from your ZeroG repo with your own module ID, branch and vehicle.
+
+```sh
+python3 catalog.py --starpilot ../StarPilot --system MODULE_ID --from FEATURE_BRANCH --platform PLATFORM_ID
+```
+
+That grabs your committed changes, checks them against the release and puts the package in your catalog. Check the name, author and description before you push. They come from your last commit.
+
+Leave off the platform for a UI change. If you're changing Panda, use the full build instructions below. Either way, test it on a parked comma before sharing it. [See what the command does](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-code-is-already-in-a-branch).
 
 ### My changes are in a few different folders
 
