@@ -43,7 +43,7 @@ Yes. You can download compatible GPU models before connecting Chestnut. Running 
 
 ## Why is my car driving terribly?
 
-If a custom setting may be contributing, try [Safe Mode](./usage/settings.md#safe-mode). It temporarily bypasses supported custom features and tuning without erasing their saved settings. To restore default toggle values, back up your settings first and follow [Backup and reset](./usage/settings.md#backup-and-reset).
+If it started after you changed a setting, park and undo that change first. If you want to start over, [back up your toggles](./usage/settings.md#backup-and-reset) before resetting them.
 
 If the behavior persists, include your vehicle, hardware, software version and route details in a [support ticket](./ticketsystem.md).
 

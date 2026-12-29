@@ -30,8 +30,9 @@ If you have trouble finding any settings, use [Galaxy](./galaxy.md)'s toggle sea
 
     *Search helps when you know the feature name but not its category. Tap the image to open it full size.*
 
-If behavior feels off or the car drives unexpectedly, 
-try resetting your toggles to default or using safe mode.
+If you used the old Safe Mode switch under **Developer**, check your settings while parked
+before your next drive. We removed that switch, so your saved choices can take effect again.
+[ZeroG Safe Mode](./zerog.md#stuck-at-the-logo-or-looking-at-a-traceback) still turns off your modules.
 
 > [!WARNING] Changing tuning values
 > If you’re going to change a value, make small changes within the setting’s allowed range.
@@ -42,13 +43,6 @@ try resetting your toggles to default or using safe mode.
 
 Follow each setting’s apply-timing note. A saved choice may take effect on the next drive
 or after a restart.
-
-## Safe Mode
-
-Safe Mode temporarily bypasses the custom features and tuning that support it, without
-erasing their saved settings. This can help check whether a custom setting is contributing
-to unexpected behavior. Its effects depend on the vehicle and feature. Follow any restart
-prompt.
 
 ## Openpilot Toggles
 
