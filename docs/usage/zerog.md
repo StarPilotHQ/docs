@@ -316,6 +316,16 @@ If you changed the UI, manager, messages or other parts of StarPilot too, [add `
 
 If your change touches a shared controller or needs to run when Panda starts, [check which files you can include and how to test them](./zerog-ports.md#i-changed-more-than-the-car-folder).
 
+### Can I use different sounds for steering and cruise?
+
+Yep. Pick `aol_engage` for steering and `longitudinal_engage` for cruise. You can pick separate disengage sounds too. If you only care about one of them, just pick that one.
+
+In Studio, create a service and open **Manifest**. Choose **driving** and select the events you want. You can also get a notification when a lead appears, disappears or pulls away, when the planner sees a stop, or when StarPilot shows the green light alert. Lead departure and green light follow their regular alert toggles.
+
+Want a sound when StarPilot sees a speed limit? Use `slc_detected`. If you want it when you're asked to accept a limit, use `slc_confirmation_requested`. For the accepted limit, use `slc_confirmed`.
+
+[See all the event names and where to put the WAV files](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-play-a-sound-for-something-else). These play alongside the built-in sounds. Use the latest `catalog.py` and a StarPilot checkout with `DriveEvents` listed in `python3 zerog.py api`.
+
 ### Can I check it before I push?
 
 Yep. Activate the Python environment for the copy of StarPilot you're building for. From your ZeroG repo, run `python3 catalog.py --starpilot ../StarPilot`. Change that path to wherever you have StarPilot checked out.
