@@ -96,6 +96,22 @@ If we change what a function does, you'll still need to test yours. A hook runs 
 
 [How to write and test a hook](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function) · [Instructions for your agent](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks)
 
+### Can one module run two background processes?
+
+Yes. Say you want to record something while you drive, do the math when you park and use the result on your next drive. That can all go in one module.
+
+Open ZeroG Studio **on your computer**. Choose **+ New module → controller**, check **workers** and click **Create files**. If you already have a module, you can [add just the workers](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-one-module-run-two-background-processes).
+
+- `worker_capture.py` runs while you're driving.
+- `worker_process.py` runs while you're parked. It can pick up the last batch the first worker saved.
+- `hooks.py` calls the stock controller until you change it. You can hook both the lateral controller factory and the longitudinal update in the same package.
+
+We gave each part its own toggle. The starter measures how often the recorder runs. It doesn't change how your car drives.
+
+Use `module_snapshot` to load a finished result at startup. If you need a new controller file and changes to your car's `carcontroller.py` too, put them in the [same port](#my-changes-are-in-a-few-different-folders). Test it in replay before you try it on a car.
+
+[Worker limits and how to read the result](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#how-does-my-controller-get-the-result) · [Instructions for your agent](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#managed-workers-and-controller-handoff)
+
 ### Can my UI follow my head?
 
 Yes. In Studio, pick **New module → hook**, type `road.render` and check **Read head position and rotation**. Galaxy shows that request before you install the package.
@@ -138,7 +154,7 @@ If you need a table or model file, keep it with the car code. You can include JS
 
 ### I changed more than the car folder
 
-You can include `card.py`, `controlsd.py`, `plannerd.py`, `selfdrived.py` and existing Python modules directly under `openpilot/selfdrive/controls/lib/`. [Here's the full list of paths](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-a-file-all-the-cars-use).
+You can include `card.py`, `controlsd.py`, `plannerd.py`, `selfdrived.py` and new or existing Python modules directly under `openpilot/selfdrive/controls/lib/`. [Here's the full list of paths](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-a-file-all-the-cars-use).
 
 Keep the original folder structure. The exporter fills in `requires` with the original file IDs. Leave those alone. Put the platform check in your code so somebody moving their comma to a different car still gets the normal StarPilot behavior. Test both cars in replay.
 
