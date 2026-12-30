@@ -874,6 +874,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-do-i-find-something-in-browse" class="md-nav__link">
+    <span class="md-ellipsis">
+      How do I find something in Browse?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-do-i-get-my-package-listed-in-browse" class="md-nav__link">
     <span class="md-ellipsis">
       How do I get my package listed in Browse?
@@ -1030,6 +1039,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#who-do-i-tell-if-something-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Who do I tell if something breaks?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-do-you-need-if-i-report-a-problem" class="md-nav__link">
     <span class="md-ellipsis">
       What do you need if I report a problem?
@@ -1130,6 +1148,15 @@
   <a href="#which-kind-of-module-do-i-need" class="md-nav__link">
     <span class="md-ellipsis">
       Which kind of module do I need?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#can-i-use-different-sounds-for-steering-and-cruise" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I use different sounds for steering and cruise?
     </span>
   </a>
   
@@ -2454,6 +2481,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#how-do-i-find-something-in-browse" class="md-nav__link">
+    <span class="md-ellipsis">
+      How do I find something in Browse?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-do-i-get-my-package-listed-in-browse" class="md-nav__link">
     <span class="md-ellipsis">
       How do I get my package listed in Browse?
@@ -2610,6 +2646,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#who-do-i-tell-if-something-breaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Who do I tell if something breaks?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#what-do-you-need-if-i-report-a-problem" class="md-nav__link">
     <span class="md-ellipsis">
       What do you need if I report a problem?
@@ -2716,6 +2761,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#can-i-use-different-sounds-for-steering-and-cruise" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I use different sounds for steering and cruise?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#can-i-check-it-before-i-push" class="md-nav__link">
     <span class="md-ellipsis">
       Can I check it before I push?
@@ -2811,9 +2865,18 @@
 <p>Installing a few things? Tap <strong>Add to queue</strong> on each one. Tap the count to see the list or take one back out. <strong>Review changes</strong> shows what will be installed, including anything those packages need. Check the owner and version of each one before tapping <strong>Apply changes</strong>. If a repo changed while you were looking, check that package again.</p>
 <p><strong>We can't vouch for somebody else's code.</strong> A module can be buggy or malicious. You're responsible for what you install on your comma. If you don't know who made it or what it does, leave it alone.</p>
 <p>We approve one version of one package at a time. If we approve your theme, that doesn't put the rest of your repo in <strong>Browse</strong>. Nothing installs itself.</p>
+<h2 id="how-do-i-find-something-in-browse">How do I find something in Browse?<a class="headerlink" href="#how-do-i-find-something-in-browse" title="Permanent link">&para;</a></h2>
+<p>Tap a category in <strong>ZeroG → Browse</strong>. On a phone, tap <strong>More</strong> to see the rest. If you're looking for something for your car, try <strong>Vehicle Specific</strong>. That includes individual features as well as full vehicle ports.</p>
+<p>You can still search or narrow it down to one repo. The numbers change as you filter. Tap <strong>All</strong> to keep your search and drop the category, or <strong>Clear filters</strong> to start over.</p>
+<p>Making a module? Pick up to three categories in <strong>Studio → Manifest → Browse categories</strong>. Leave it blank and ZeroG will sort it for you. If you've already published a module, you don't have to update it just to show up here.</p>
+<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#where-should-my-package-show-up">Choose categories in module.json</a></p>
 <h2 id="how-do-i-get-my-package-listed-in-browse">How do I get my package listed in Browse?<a class="headerlink" href="#how-do-i-get-my-package-listed-in-browse" title="Permanent link">&para;</a></h2>
 <p>Want everybody to see it in <strong>Browse</strong> without having to add your repo? <a href="https://firestar.link/discord">Open a ticket in Discord</a> and ask us to review it.</p>
-<p>Tap <strong>Share package</strong> and drop the link in the ticket. Tell us what it does, which version you want us to look at and what you tested it on. If it's a port, include the year, make, model, trim and hardware. When you have a new version ready, send us the new link.</p>
+<p><strong>Turn on Issues in your GitHub or GitLab repo.</strong> That’s where <strong>Report a problem</strong> sends people. If you forked the example repo, check that your own Issues page opens when you’re signed out. You don’t need to give us your Discord username or change your manifest.</p>
+<p>Run <code>python3 catalog.py --check --featured --only ID</code> from your repo with your module ID. It checks the public issue tracker on <code>origin</code>. If you publish somewhere else, add <code>--repo</code> followed by the repo’s HTTPS URL.</p>
+<p>Prefer Discord? If you keep Issues off, we need a public Discord username before we can feature your package. Enter it without the @ in <strong>Studio → Manifest</strong> or set <code>discord</code> in <code>module.json</code>. Run <code>python3 catalog.py</code> and commit both files. If you just turned on Issues, refresh your source in Galaxy. No new package version needed.</p>
+<p>Tap <strong>Share package</strong> and drop the link in the ticket. Tell us what it does, which version you want us to look at and what you tested it on. If it's a port, include the year, make, model, trim and hardware. We’ll check that users can reach you before we list it.</p>
+<p>We check featured packages for signs of malicious code before listing them. Developers can publish updates after that. Check the owner and the changes before you install. StarPilot isn’t responsible for what a third-party module does.</p>
 <h2 id="module-settings">Module settings<a class="headerlink" href="#module-settings" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Galaxy → ZeroG → Installed</strong> and tap <strong>Settings</strong> on the module's card. You'll only see that button if the module has something you can change.</p>
 <p>Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.</p>
@@ -2880,9 +2943,15 @@
 <p>If you see <a href="../zerog-ports/#why-does-it-say-full-system-access"><strong>Full system access</strong></a>, the package can change what runs on the entire comma. Make sure you trust the owner before you tap <strong>Install</strong>. Their code can run during the build. Stay parked and keep power connected.</p>
 <p>If a StarPilot update would break your port, the update stops. ZeroG shows you which module is in the way and why. You can stay on your current version or disable the affected modules and retry the update. If the port is your car's only support, disabling it takes that support away.</p>
 <p><a href="../zerog-ports/">See how ZeroG checks a vehicle port before installing it.</a></p>
+<h2 id="who-do-i-tell-if-something-breaks">Who do I tell if something breaks?<a class="headerlink" href="#who-do-i-tell-if-something-breaks" title="Permanent link">&para;</a></h2>
+<p>If it’s a safety issue, tell us right away. Don’t go out and try to make it happen again.</p>
+<p>For other issues, park first. Disable the module in <strong>Galaxy → ZeroG → Installed</strong> and restart. If that clears it up, tap <strong>Report a problem</strong> on the module. Check for an existing issue before you open another one. Include your StarPilot version, the module version and what happened. Keep your logs out of public issues.</p>
+<p>If the developer uses Discord instead, you’ll see their username on the package page. Older packages may only link to the repo.</p>
+<p>Still happening? Tell us which modules you disabled. <strong>Galaxy → Troubleshoot → Copy report</strong> includes the modules you have enabled now. It won’t tell us which ones were running on an earlier drive.</p>
 <h2 id="what-do-you-need-if-i-report-a-problem">What do you need if I report a problem?<a class="headerlink" href="#what-do-you-need-if-i-report-a-problem" title="Permanent link">&para;</a></h2>
 <p>Send us the route and tell us when it happened. If you changed anything after that drive, let us know. A screenshot of your settings today might be different from what you had yesterday.</p>
 <p>On builds with ZeroG diagnostics, each qlog and rlog segment includes your installed module IDs, versions, saved settings and whether you had them enabled. We can also see which vehicle or system build started, whether you're in Safe Mode and if a restart is pending. Keep passwords, tokens and personal information out of module settings.</p>
+<p>For an unexpected slowdown, tell us the time as closely as you can. On newer builds we can check whether a module suggested a lower speed around then. We still need the rest of the log to see what the car did.</p>
 <p>If we're working on your steering, turn off anything that changes how the car drives, restart while parked and record a new route. Turning a port off after the drive won't change what was running on that route.</p>
 <p>If the comma is running slow, tell us if it still happens with the module disabled. We can check CPU and memory for a separate process. When a theme runs inside the UI, the log only gives us the total for the UI. <a href="https://github.com/StarPilotHQ/StarPilot/blob/testing/tools/diagnostics/README.md#check-zerog-before-tuning-a-route">Read the route diagnostics</a>.</p>
 <h2 id="stuck-at-the-logo-or-looking-at-a-traceback">Stuck at the logo or looking at a traceback?<a class="headerlink" href="#stuck-at-the-logo-or-looking-at-a-traceback" title="Permanent link">&para;</a></h2>
@@ -2997,6 +3066,11 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
 <p>Want to share a port without waiting for us to add it? <a href="../zerog-ports/#making-your-own-port">Package it as an experimental vehicle port</a> and give people your repo and branch. A plain source package only tracks compatibility.</p>
 <p>If you changed the UI, manager, messages or other parts of StarPilot too, <a href="../zerog-ports/#what-if-the-change-goes-all-the-way-from-the-ui-to-panda">add <code>--system</code> to your package build</a>.</p>
 <p>If your change touches a shared controller or needs to run when Panda starts, <a href="../zerog-ports/#i-changed-more-than-the-car-folder">check which files you can include and how to test them</a>.</p>
+<h3 id="can-i-use-different-sounds-for-steering-and-cruise">Can I use different sounds for steering and cruise?<a class="headerlink" href="#can-i-use-different-sounds-for-steering-and-cruise" title="Permanent link">&para;</a></h3>
+<p>Yep. Pick <code>aol_engage</code> for steering and <code>longitudinal_engage</code> for cruise. You can pick separate disengage sounds too. If you only care about one of them, just pick that one.</p>
+<p>In Studio, create a service and open <strong>Manifest</strong>. Choose <strong>driving</strong> and select the events you want. You can also get a notification when a lead appears, disappears or pulls away, when the planner sees a stop, or when StarPilot shows the green light alert. Lead departure and green light follow their regular alert toggles.</p>
+<p>Want a sound when StarPilot sees a speed limit? Use <code>slc_detected</code>. If you want it when you're asked to accept a limit, use <code>slc_confirmation_requested</code>. For the accepted limit, use <code>slc_confirmed</code>.</p>
+<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-play-a-sound-for-something-else">See all the event names and where to put the WAV files</a>. These play alongside the built-in sounds. Use the latest <code>catalog.py</code> and a StarPilot checkout with <code>DriveEvents</code> listed in <code>python3 zerog.py api</code>.</p>
 <h3 id="can-i-check-it-before-i-push">Can I check it before I push?<a class="headerlink" href="#can-i-check-it-before-i-push" title="Permanent link">&para;</a></h3>
 <p>Yep. Activate the Python environment for the copy of StarPilot you're building for. From your ZeroG repo, run <code>python3 catalog.py --starpilot ../StarPilot</code>. Change that path to wherever you have StarPilot checked out.</p>
 <p>That runs Galaxy's checks on your files. If you saved your sound in the wrong format or forgot to include a package yours needs, you'll find out now. Fix the error and run it again. Until it passes, <code>zerog.json</code> still has your old files listed.</p>
@@ -3050,7 +3124,7 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 00:38:04 UTC">December 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 21:52:26 UTC">December 30, 2026</span>
   </span>
 
     
