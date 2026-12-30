@@ -961,6 +961,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#can-one-module-run-two-background-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can one module run two background processes?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#can-my-ui-follow-my-head" class="md-nav__link">
     <span class="md-ellipsis">
       Can my UI follow my head?
@@ -2392,6 +2401,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#can-one-module-run-two-background-processes" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can one module run two background processes?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#can-my-ui-follow-my-head" class="md-nav__link">
     <span class="md-ellipsis">
       Can my UI follow my head?
@@ -2592,6 +2610,17 @@
 <p>Hooks API 2 also handles Python properties and async functions. Use <code>@get</code> or <code>@set</code> after the property name, or <code>@async</code> after the function name. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#hooks-api-2">Check the exact syntax and release requirements</a>.</p>
 <p>If we change what a function does, you'll still need to test yours. A hook runs inside StarPilot and can affect every car. <a href="../zerog/#what-am-i-agreeing-to-when-i-install-a-hook">Read the install warning</a>.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function">How to write and test a hook</a> · <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks">Instructions for your agent</a></p>
+<h3 id="can-one-module-run-two-background-processes">Can one module run two background processes?<a class="headerlink" href="#can-one-module-run-two-background-processes" title="Permanent link">&para;</a></h3>
+<p>Yes. Say you want to record something while you drive, do the math when you park and use the result on your next drive. That can all go in one module.</p>
+<p>Open ZeroG Studio <strong>on your computer</strong>. Choose <strong>+ New module → controller</strong>, check <strong>workers</strong> and click <strong>Create files</strong>. If you already have a module, you can <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-one-module-run-two-background-processes">add just the workers</a>.</p>
+<ul>
+<li><code>worker_capture.py</code> runs while you're driving.</li>
+<li><code>worker_process.py</code> runs while you're parked. It can pick up the last batch the first worker saved.</li>
+<li><code>hooks.py</code> calls the stock controller until you change it. You can hook both the lateral controller factory and the longitudinal update in the same package.</li>
+</ul>
+<p>We gave each part its own toggle. The starter measures how often the recorder runs. It doesn't change how your car drives.</p>
+<p>Use <code>module_snapshot</code> to load a finished result at startup. If you need a new controller file and changes to your car's <code>carcontroller.py</code> too, put them in the <a href="#my-changes-are-in-a-few-different-folders">same port</a>. Test it in replay before you try it on a car.</p>
+<p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#how-does-my-controller-get-the-result">Worker limits and how to read the result</a> · <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#managed-workers-and-controller-handoff">Instructions for your agent</a></p>
 <h3 id="can-my-ui-follow-my-head">Can my UI follow my head?<a class="headerlink" href="#can-my-ui-follow-my-head" title="Permanent link">&para;</a></h3>
 <p>Yes. In Studio, pick <strong>New module → hook</strong>, type <code>road.render</code> and check <strong>Read head position and rotation</strong>. Galaxy shows that request before you install the package.</p>
 <p>Read <code>next_call.head_pose</code> in your hook. You get the position of your face in the picture and the angle of your head. You don't get the picture itself or a measurement of how far you are from the screen.</p>
@@ -2613,7 +2642,7 @@
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#put-the-port-together">Here's the command and what goes in each folder.</a></p>
 <p>If you need a table or model file, keep it with the car code. You can include JSON, CSV and TOML. Check what the interface actually loads on startup. Try a vehicle you didn't change too. Disable the port and make sure both are back where they started.</p>
 <h3 id="i-changed-more-than-the-car-folder">I changed more than the car folder<a class="headerlink" href="#i-changed-more-than-the-car-folder" title="Permanent link">&para;</a></h3>
-<p>You can include <code>card.py</code>, <code>controlsd.py</code>, <code>plannerd.py</code>, <code>selfdrived.py</code> and existing Python modules directly under <code>openpilot/selfdrive/controls/lib/</code>. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-a-file-all-the-cars-use">Here's the full list of paths</a>.</p>
+<p>You can include <code>card.py</code>, <code>controlsd.py</code>, <code>plannerd.py</code>, <code>selfdrived.py</code> and new or existing Python modules directly under <code>openpilot/selfdrive/controls/lib/</code>. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-a-file-all-the-cars-use">Here's the full list of paths</a>.</p>
 <p>Keep the original folder structure. The exporter fills in <code>requires</code> with the original file IDs. Leave those alone. Put the platform check in your code so somebody moving their comma to a different car still gets the normal StarPilot behavior. Test both cars in replay.</p>
 <h3 id="what-if-the-change-goes-all-the-way-from-the-ui-to-panda">What if the change goes all the way from the UI to Panda?<a class="headerlink" href="#what-if-the-change-goes-all-the-way-from-the-ui-to-panda" title="Permanent link">&para;</a></h3>
 <p>You can put it in one package. Add <code>--system</code> to <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-half-of-starpilot">the packing command</a>. Send the files you changed. The comma already has the rest.</p>
@@ -2670,7 +2699,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 00:38:04 UTC">December 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 02:05:18 UTC">December 30, 2026</span>
   </span>
 
     
