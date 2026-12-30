@@ -90,11 +90,13 @@ Your catalog and installed files stay on the comma. Anyone who can use Galaxy on
 
 ### Check for updates
 
-When you open ZeroG while parked, Galaxy checks our signed package list if it's been at least an hour since the last check. If your build supports the online catalog, new packages show up without a StarPilot update. If you're offline, you can still browse the last list you saved.
+When you open ZeroG while parked, Galaxy checks the list of featured packages if it's been at least an hour since the last check. If your build supports the online catalog, new packages show up without a StarPilot update. If you're offline, you can still browse the last list you saved.
 
 Want to check right now? Tap **Updates → Check all sources**. That checks our list and any repos you've added. Pick the updates you want to install. If a repo didn't respond, you can retry it under **Sources**.
 
 You can review the eligible updates together. If you're skipping one, open the ones you want and add them to the queue. Modules you turned off stay out of the group update.
+
+We can feature a whole repo or just one package. A **Trusted package** badge applies to the specific version we reviewed. Seeing a package in Browse by itself doesn't mean we've reviewed that version.
 
 If a package comes off our list, it doesn't uninstall itself. You can still turn it off or remove it under **Installed**.
 

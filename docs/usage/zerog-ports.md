@@ -9,7 +9,7 @@ If you want to see how a port works, install the [2003 Dodge Intrepid](./zerog.m
 
 ## Can I install a port we haven't added?
 
-Yes. **Trusted Packages** is how we pick what shows up in Browse for everybody. You can add a developer's repo yourself.
+Yes. You can add a developer's repo yourself even if we haven't put it in Browse.
 
 1. Park and connect directly to Galaxy on the comma's local network. Open **ZeroG → Sources**, pick GitHub or GitLab and enter the repo and branch.
 2. Open the package. Check who owns the repo, the exact version, the files they changed and which cars they actually tested. Anybody can put somebody else's name in the author field.
@@ -95,6 +95,14 @@ Hooks API 2 also handles Python properties and async functions. Use `@get` or `@
 If we change what a function does, you'll still need to test yours. A hook runs inside StarPilot and can affect every car. [Read the install warning](./zerog.md#what-am-i-agreeing-to-when-i-install-a-hook).
 
 [How to write and test a hook](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function) · [Instructions for your agent](https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks)
+
+### Can my UI follow my head?
+
+Yes. In Studio, pick **New module → hook**, type `road.render` and check **Read head position and rotation**. Galaxy shows that request before you install the package.
+
+Read `next_call.head_pose` in your hook. You get the position of your face in the picture and the angle of your head. You don't get the picture itself or a measurement of how far you are from the screen.
+
+If the comma loses track of you, the value goes back to `None`. Put your layer back where it started. You can [try this in Replay](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#how-do-i-follow-head-movement) on your computer before you touch the comma.
 
 ### Can I plug in a radar?
 
