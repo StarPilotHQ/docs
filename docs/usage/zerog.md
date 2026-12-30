@@ -45,7 +45,13 @@ Making a module? Pick up to three categories in **Studio → Manifest → Browse
 
 Want everybody to see it in **Browse** without having to add your repo? [Open a ticket in Discord](https://firestar.link/discord) and ask us to review it.
 
-Tap **Share package** and drop the link in the ticket. Tell us what it does, which version you want us to look at and what you tested it on. If it's a port, include the year, make, model, trim and hardware. When you have a new version ready, send us the new link.
+**We need a working contact for every package we feature.** In **Studio → Manifest**, enter a public Discord username without the @ or check **I accept reports in this repo’s Issues**. If you use Issues, turn them on in your repo first. GitHub often turns them off on forks. Check that someone who’s signed out can find the page.
+
+Editing `module.json` yourself? Set `discord` to your username or set `"issues": true`. Run `python3 catalog.py --check --featured --only ID` with your module ID to check for missing contact info. Run `python3 catalog.py` and commit both files. A contact change alone doesn’t need a version bump.
+
+Tap **Share package** and drop the link and your support contact in the ticket. Tell us what it does, which version you want us to look at and what you tested it on. If it's a port, include the year, make, model, trim and hardware. When you have a new version ready, send us the new link.
+
+We check featured packages for signs of malicious code before listing them. Developers can publish updates after that. Check the owner and the changes before you install. StarPilot isn’t responsible for what a third-party module does.
 
 ## Module settings
 
@@ -166,11 +172,21 @@ If a StarPilot update would break your port, the update stops. ZeroG shows you w
 
 [See how ZeroG checks a vehicle port before installing it.](./zerog-ports.md)
 
+## Who do I tell if something breaks?
+
+If it’s a safety issue, tell us right away. Don’t go out and try to make it happen again.
+
+For other issues, park first. Disable the module in **Galaxy → ZeroG → Installed** and restart. If that clears it up, tap the module and look for **Module support**. Use the Discord username or issue tracker listed there. Older packages may only link to the repo. Include your StarPilot version, the module version and what happened. Keep your logs out of public issues.
+
+Still happening? Tell us which modules you disabled. **Galaxy → Troubleshoot → Copy report** includes the modules you have enabled now. It won’t tell us which ones were running on an earlier drive.
+
 ## What do you need if I report a problem?
 
 Send us the route and tell us when it happened. If you changed anything after that drive, let us know. A screenshot of your settings today might be different from what you had yesterday.
 
 On builds with ZeroG diagnostics, each qlog and rlog segment includes your installed module IDs, versions, saved settings and whether you had them enabled. We can also see which vehicle or system build started, whether you're in Safe Mode and if a restart is pending. Keep passwords, tokens and personal information out of module settings.
+
+For an unexpected slowdown, tell us the time as closely as you can. On newer builds we can check whether a module suggested a lower speed around then. We still need the rest of the log to see what the car did.
 
 If we're working on your steering, turn off anything that changes how the car drives, restart while parked and record a new route. Turning a port off after the drive won't change what was running on that route.
 
