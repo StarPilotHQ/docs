@@ -45,11 +45,13 @@ Making a module? Pick up to three categories in **Studio → Manifest → Browse
 
 Want everybody to see it in **Browse** without having to add your repo? [Open a ticket in Discord](https://firestar.link/discord) and ask us to review it.
 
-**We need a working contact for every package we feature.** In **Studio → Manifest**, enter a public Discord username without the @ or check **I accept reports in this repo’s Issues**. If you use Issues, turn them on in your repo first. GitHub often turns them off on forks. Check that someone who’s signed out can find the page.
+**Turn on Issues in your GitHub or GitLab repo.** That’s where **Report a problem** sends people. If you forked the example repo, check that your own Issues page opens when you’re signed out. You don’t need to give us your Discord username or change your manifest.
 
-Editing `module.json` yourself? Set `discord` to your username or set `"issues": true`. Run `python3 catalog.py --check --featured --only ID` with your module ID to check for missing contact info. Run `python3 catalog.py` and commit both files. A contact change alone doesn’t need a version bump.
+Run `python3 catalog.py --check --featured --only ID` from your repo with your module ID. It checks the public issue tracker on `origin`. If you publish somewhere else, add `--repo` followed by the repo’s HTTPS URL.
 
-Tap **Share package** and drop the link and your support contact in the ticket. Tell us what it does, which version you want us to look at and what you tested it on. If it's a port, include the year, make, model, trim and hardware. When you have a new version ready, send us the new link.
+Prefer Discord? If you keep Issues off, we need a public Discord username before we can feature your package. Enter it without the @ in **Studio → Manifest** or set `discord` in `module.json`. Run `python3 catalog.py` and commit both files. If you just turned on Issues, refresh your source in Galaxy. No new package version needed.
+
+Tap **Share package** and drop the link in the ticket. Tell us what it does, which version you want us to look at and what you tested it on. If it's a port, include the year, make, model, trim and hardware. We’ll check that users can reach you before we list it.
 
 We check featured packages for signs of malicious code before listing them. Developers can publish updates after that. Check the owner and the changes before you install. StarPilot isn’t responsible for what a third-party module does.
 
@@ -176,7 +178,9 @@ If a StarPilot update would break your port, the update stops. ZeroG shows you w
 
 If it’s a safety issue, tell us right away. Don’t go out and try to make it happen again.
 
-For other issues, park first. Disable the module in **Galaxy → ZeroG → Installed** and restart. If that clears it up, tap the module and look for **Module support**. Use the Discord username or issue tracker listed there. Older packages may only link to the repo. Include your StarPilot version, the module version and what happened. Keep your logs out of public issues.
+For other issues, park first. Disable the module in **Galaxy → ZeroG → Installed** and restart. If that clears it up, tap **Report a problem** on the module. Check for an existing issue before you open another one. Include your StarPilot version, the module version and what happened. Keep your logs out of public issues.
+
+If the developer uses Discord instead, you’ll see their username on the package page. Older packages may only link to the repo.
 
 Still happening? Tell us which modules you disabled. **Galaxy → Troubleshoot → Copy report** includes the modules you have enabled now. It won’t tell us which ones were running on an earlier drive.
 
