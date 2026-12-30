@@ -31,6 +31,16 @@ Installing a few things? Tap **Add to queue** on each one. Tap the count to see 
 
 We approve one version of one package at a time. If we approve your theme, that doesn't put the rest of your repo in **Browse**. Nothing installs itself.
 
+## How do I find something in Browse?
+
+Tap a category in **ZeroG → Browse**. On a phone, tap **More** to see the rest. If you're looking for something for your car, try **Vehicle Specific**. That includes individual features as well as full vehicle ports.
+
+You can still search or narrow it down to one repo. The numbers change as you filter. Tap **All** to keep your search and drop the category, or **Clear filters** to start over.
+
+Making a module? Pick up to three categories in **Studio → Manifest → Browse categories**. Leave it blank and ZeroG will sort it for you. If you've already published a module, you don't have to update it just to show up here.
+
+[Choose categories in module.json](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#where-should-my-package-show-up)
+
 ## How do I get my package listed in Browse?
 
 Want everybody to see it in **Browse** without having to add your repo? [Open a ticket in Discord](https://firestar.link/discord) and ask us to review it.
