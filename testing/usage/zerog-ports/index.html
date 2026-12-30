@@ -961,6 +961,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#can-my-ui-follow-my-head" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can my UI follow my head?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#can-i-plug-in-a-radar" class="md-nav__link">
     <span class="md-ellipsis">
       Can I plug in a radar?
@@ -2383,6 +2392,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#can-my-ui-follow-my-head" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can my UI follow my head?
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#can-i-plug-in-a-radar" class="md-nav__link">
     <span class="md-ellipsis">
       Can I plug in a radar?
@@ -2527,7 +2545,7 @@
 <h1 id="zerog-vehicle-ports">ZeroG vehicle ports<a class="headerlink" href="#zerog-vehicle-ports" title="Permanent link">&para;</a></h1>
 <p>If you want to see how a port works, install the <a href="../zerog/#yes-the-2003-dodge-intrepid">2003 Dodge Intrepid</a>. It shows up in Vehicle Settings and loads its own interface. It only runs in Dashcam Mode.</p>
 <h2 id="can-i-install-a-port-we-havent-added">Can I install a port we haven't added?<a class="headerlink" href="#can-i-install-a-port-we-havent-added" title="Permanent link">&para;</a></h2>
-<p>Yes. <strong>Trusted Packages</strong> is how we pick what shows up in Browse for everybody. You can add a developer's repo yourself.</p>
+<p>Yes. You can add a developer's repo yourself even if we haven't put it in Browse.</p>
 <ol>
 <li>Park and connect directly to Galaxy on the comma's local network. Open <strong>ZeroG → Sources</strong>, pick GitHub or GitLab and enter the repo and branch.</li>
 <li>Open the package. Check who owns the repo, the exact version, the files they changed and which cars they actually tested. Anybody can put somebody else's name in the author field.</li>
@@ -2574,6 +2592,10 @@
 <p>Hooks API 2 also handles Python properties and async functions. Use <code>@get</code> or <code>@set</code> after the property name, or <code>@async</code> after the function name. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#hooks-api-2">Check the exact syntax and release requirements</a>.</p>
 <p>If we change what a function does, you'll still need to test yours. A hook runs inside StarPilot and can affect every car. <a href="../zerog/#what-am-i-agreeing-to-when-i-install-a-hook">Read the install warning</a>.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function">How to write and test a hook</a> · <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks">Instructions for your agent</a></p>
+<h3 id="can-my-ui-follow-my-head">Can my UI follow my head?<a class="headerlink" href="#can-my-ui-follow-my-head" title="Permanent link">&para;</a></h3>
+<p>Yes. In Studio, pick <strong>New module → hook</strong>, type <code>road.render</code> and check <strong>Read head position and rotation</strong>. Galaxy shows that request before you install the package.</p>
+<p>Read <code>next_call.head_pose</code> in your hook. You get the position of your face in the picture and the angle of your head. You don't get the picture itself or a measurement of how far you are from the screen.</p>
+<p>If the comma loses track of you, the value goes back to <code>None</code>. Put your layer back where it started. You can <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#how-do-i-follow-head-movement">try this in Replay</a> on your computer before you touch the comma.</p>
 <h3 id="can-i-plug-in-a-radar">Can I plug in a radar?<a class="headerlink" href="#can-i-plug-in-a-radar" title="Permanent link">&para;</a></h3>
 <p>Yes. Use the <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-add-a-radar-without-editing-cardpy">radar decoder guide</a>. Put your decoder in <code>files/radar.py</code>. It gets timestamped CAN frames and the car's speed. Give it back the tracks for each completed scan. You don't have to patch <code>card.py</code> or build a whole copy of StarPilot.</p>
 <p>Use <strong>Radar API 2</strong> if you need the CAN IDs seen at startup or want to show what's going on with the sensor. Add <code>--radar-api 2</code> when you create the decoder. Existing Radar API 1 modules still work.</p>
@@ -2648,7 +2670,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 29, 2026 20:00:11 UTC">December 29, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 00:38:04 UTC">December 30, 2026</span>
   </span>
 
     
