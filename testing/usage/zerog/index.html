@@ -980,9 +980,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#try-a-beta" class="md-nav__link">
+  <a href="#try-another-branch" class="md-nav__link">
     <span class="md-ellipsis">
-      Try a beta
+      Try another branch
     </span>
   </a>
   
@@ -2587,9 +2587,9 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#try-a-beta" class="md-nav__link">
+  <a href="#try-another-branch" class="md-nav__link">
     <span class="md-ellipsis">
-      Try a beta
+      Try another branch
     </span>
   </a>
   
@@ -2914,8 +2914,10 @@
 <p>If a package comes off our list, it doesn't uninstall itself. You can still turn it off or remove it under <strong>Installed</strong>.</p>
 <h3 id="share-one-package">Share one package<a class="headerlink" href="#share-one-package" title="Permanent link">&para;</a></h3>
 <p>Open the package and tap <strong>Share package</strong>. Send the link or copy it. Whoever gets it can paste the whole thing into <strong>Add source</strong> in Galaxy. They get to look at the same version you did and decide if they want it. If the branch has moved and Galaxy can't find that copy, grab a new link.</p>
-<h3 id="try-a-beta">Try a beta<a class="headerlink" href="#try-a-beta" title="Permanent link">&para;</a></h3>
-<p>If a developer gives you <code>owner/repo@beta</code>, add it like any other source. Go back to <strong>Browse</strong> and turn on <strong>Show betas</strong>. If you already have the regular version installed, disable it before trying the beta from another branch. You can switch back the same way.</p>
+<h3 id="try-another-branch">Try another branch<a class="headerlink" href="#try-another-branch" title="Permanent link">&para;</a></h3>
+<p>Every package from the sources you’ve added shows up in <strong>Browse</strong>. Adding another branch won’t change what’s installed.</p>
+<p>Want to try a developer’s testing branch? Tap <strong>Add source</strong> and enter <code>owner/repo@testing</code>, using the branch name they gave you. If you have both branches in Galaxy, open the package and pick the branch and version you want. Check the branch on the review screen before installing.</p>
+<p>If you already have the regular copy installed, disable it first. To switch back, disable the test copy and enable the regular one. Each branch keeps its own settings.</p>
 <p><strong>Experimental</strong> is a separate warning. Check the release notes before you try it. You'll have to confirm you're okay with the risk even if you've installed something else from that same developer.</p>
 <h2 id="what-does-author-tested-on-mean">What does “Author tested on” mean?<a class="headerlink" href="#what-does-author-tested-on-mean" title="Permanent link">&para;</a></h2>
 <p>If it says <strong>Author tested on StarPilot 7.1.5</strong>, that's the version the developer tried. It might work just fine on the version you're running.</p>
@@ -3062,7 +3064,7 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
 <p>Keep <code>zerog.py</code>, <code>catalog.py</code>, <code>studio.py</code> and <code>studio.html</code> together. Remove the example folders you don't want in your fork. One folder per module, even if you have ten of them in the same repo.</p>
 <p>For a sound, replace <code>modules/sad-trombone/files/engage.wav</code>, rename the folder and change the ID in <code>module.json</code> to match. Run <code>python3 catalog.py</code> from the top of the repo. Commit the files <strong>and</strong> the <code>zerog.json</code> it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md">Here's the walkthrough with the file formats and examples</a>. If you're working on a car, look at <a href="https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car">the four files in the Intrepid port</a>. Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.</p>
-<p>Want to let people try an update without replacing the one everybody else uses? Leave the working copy on <code>main</code> and put the test copy on <code>beta</code>. You can also mark an individual module with <code>"channel": "beta"</code>. Use <code>"experimental": true</code> if you need the extra warning on either channel. Put what might break in <code>notes</code>.</p>
+<p>Want a few people to try an update? Keep the working copy on <code>main</code>, put the changes on <code>testing</code> and build <code>zerog.json</code> on both branches. Give your testers <code>owner/repo@testing</code>. If the module needs a warning, set <code>"experimental": true</code> and explain what might break in <code>notes</code>.</p>
 <p>Want to share a port without waiting for us to add it? <a href="../zerog-ports/#making-your-own-port">Package it as an experimental vehicle port</a> and give people your repo and branch. A plain source package only tracks compatibility.</p>
 <p>If you changed the UI, manager, messages or other parts of StarPilot too, <a href="../zerog-ports/#what-if-the-change-goes-all-the-way-from-the-ui-to-panda">add <code>--system</code> to your package build</a>.</p>
 <p>If your change touches a shared controller or needs to run when Panda starts, <a href="../zerog-ports/#i-changed-more-than-the-car-folder">check which files you can include and how to test them</a>.</p>
@@ -3124,7 +3126,7 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 02:58:46 UTC">December 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 03:57:04 UTC">December 31, 2026</span>
   </span>
 
     
