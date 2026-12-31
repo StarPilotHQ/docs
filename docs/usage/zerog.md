@@ -130,7 +130,7 @@ Want to try a developer’s testing branch? Tap **Add source** and enter `owner/
 
 If you already have the regular copy installed, disable it first. To switch back, disable the test copy and enable the regular one. Each branch keeps its own settings.
 
-**Experimental** is a separate warning. Check the release notes before you try it. You'll have to confirm you're okay with the risk even if you've installed something else from that same developer.
+The developer decides whether to put **Experimental** on a package. Check the release notes either way. Galaxy still tells you what the package can access before you install it.
 
 ## What does “Author tested on” mean?
 
@@ -342,9 +342,11 @@ For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder 
 
 [Here's the walkthrough with the file formats and examples](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md). If you're working on a car, look at [the four files in the Intrepid port](https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car). Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.
 
-Want a few people to try an update? Keep the working copy on `main`, put the changes on `testing` and build `zerog.json` on both branches. Give your testers `owner/repo@testing`. If the module needs a warning, set `"experimental": true` and explain what might break in `notes`.
+Want a few people to try an update? Keep the working copy on `main`, put the changes on `testing` and build `zerog.json` on both branches. Give your testers `owner/repo@testing`. In `module.json`, set `"experimental": true` to show the **Experimental** label or `"experimental": false` to leave it off. Both show up in Browse. If you change it on a published package, bump the version and rebuild the catalog.
 
-Want to share a port without waiting for us to add it? [Package it as an experimental vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility.
+Older versions of StarPilot require `true` for extensions, hooks, radar, vehicle and system ports, and model lists. If you support older devices, check the catalog against those releases before you publish.
+
+Want to share a port without waiting for us to add it? [Package it as a vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility.
 
 If you changed the UI, manager, messages or other parts of StarPilot too, [add `--system` to your package build](./zerog-ports.md#what-if-the-change-goes-all-the-way-from-the-ui-to-panda).
 

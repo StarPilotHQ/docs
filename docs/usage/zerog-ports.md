@@ -82,7 +82,7 @@ Yes. You don't have to send us a PR asking us to put a hook there first.
 
 If you picked **hook** in Studio, put your changes in `files/extension/hooks.py`. Studio already put the target in `extension.bindings` in `module.json`.
 
-Writing a standalone hook by hand? Find the Python function or method you want to change. Add `hooks` to `module.json` and pair its full name with the name of your function in `files/hooks.py`. Set `experimental` to `true`. Leave out the StarPilot commit. Run `python3 catalog.py --starpilot ../StarPilot` and commit the updated `zerog.json` with your module.
+Writing a standalone hook by hand? Find the Python function or method you want to change. Add `hooks` to `module.json` and pair its full name with the name of your function in `files/hooks.py`. Set `experimental` to `true` or `false`. Leave out the StarPilot commit. Run `python3 catalog.py --starpilot ../StarPilot` and commit the updated `zerog.json` with your module.
 
 Your function gets the next function in line, your [module settings](./zerog.md#give-your-module-a-settings-section) and the original arguments. By default, the last module installed gets called first. Call `next_call(*args, **kwargs)` once to keep the other module and the original working.
 
