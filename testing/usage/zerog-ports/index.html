@@ -2612,7 +2612,7 @@
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-i-change-one-function">How to write and test a hook</a> · <a href="https://github.com/firestar5683/ZeroG/blob/main/ZEROG_AGENT.md#runtime-hooks">Instructions for your agent</a></p>
 <h3 id="can-one-module-run-two-background-processes">Can one module run two background processes?<a class="headerlink" href="#can-one-module-run-two-background-processes" title="Permanent link">&para;</a></h3>
 <p>Yes. Say you want to record something while you drive, do the math when you park and use the result on your next drive. That can all go in one module.</p>
-<p>Open ZeroG Studio <strong>on your computer</strong>. Choose <strong>+ New module → controller</strong>, check <strong>workers</strong> and click <strong>Create files</strong>. If you already have a module, you can <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-one-module-run-two-background-processes">add just the workers</a>.</p>
+<p>Open ZeroG Studio <strong>on your computer</strong>. Choose <strong>+ New module → controller</strong>, check <strong>workers</strong>, choose <strong>Yes</strong> or <strong>No</strong> under <strong>Experimental?</strong> and click <strong>Create files</strong>. If you already have a module, you can <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-one-module-run-two-background-processes">add just the workers</a>.</p>
 <ul>
 <li><code>worker_capture.py</code> runs while you're driving.</li>
 <li><code>worker_process.py</code> runs while you're parked. It can pick up the last batch the first worker saved.</li>
@@ -2633,12 +2633,13 @@
 <p>The decoder runs separately, only on the vehicles you list and only when StarPilot has no active factory radar. It can't set up a new bus through this interface. Use one decoder per vehicle. Bad tracks can affect braking and acceleration, so check the data against a recording and try it on the bench first.</p>
 <h3 id="my-code-is-already-in-a-branch">My code is already in a branch<a class="headerlink" href="#my-code-is-already-in-a-branch" title="Permanent link">&para;</a></h3>
 <p>Use the latest <code>catalog.py</code> from the example ZeroG repo. In a separate StarPilot checkout, fetch your branch and leave the StarPilot release you're building for checked out. Then run this from your ZeroG repo with your own module ID, branch and vehicle.</p>
-<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>catalog.py<span class="w"> </span>--starpilot<span class="w"> </span>../StarPilot<span class="w"> </span>--system<span class="w"> </span>MODULE_ID<span class="w"> </span>--from<span class="w"> </span>FEATURE_BRANCH<span class="w"> </span>--platform<span class="w"> </span>PLATFORM_ID
+<div class="highlight"><pre><span></span><code>python3<span class="w"> </span>catalog.py<span class="w"> </span>--starpilot<span class="w"> </span>../StarPilot<span class="w"> </span>--system<span class="w"> </span>MODULE_ID<span class="w"> </span>--experimental<span class="w"> </span><span class="nb">true</span><span class="w"> </span>--from<span class="w"> </span>FEATURE_BRANCH<span class="w"> </span>--platform<span class="w"> </span>PLATFORM_ID
 </code></pre></div>
+<p>Choose <code>--experimental true</code> to show the <strong>Experimental</strong> label or <code>--experimental false</code> to leave it off. The command requires one of the two.</p>
 <p>That grabs your committed changes, checks them against the release and puts the package in your catalog. Check the name, author and description before you push. They come from your last commit.</p>
 <p>Leave off the platform for a UI change. If you're changing Panda, use the full build instructions below. Either way, test it on a parked comma before sharing it. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#my-code-is-already-in-a-branch">See what the command does</a>.</p>
 <h3 id="my-changes-are-in-a-few-different-folders">My changes are in a few different folders<a class="headerlink" href="#my-changes-are-in-a-few-different-folders" title="Permanent link">&para;</a></h3>
-<p>That's fine. You can keep them separate while you work on them. Run <code>pack-port</code> from the exact StarPilot version you're building for. Give it each source folder, your package info and the platforms you're adding. It puts everything in one module, figures out which original files you replaced and builds the Panda profiles you asked for.</p>
+<p>That's fine. You can keep them separate while you work on them. Run <code>pack-port</code> from the exact StarPilot version you're building for. Give it each source folder, your package info and the platforms you're adding. Your metadata file must include <code>"experimental": true</code> or <code>"experimental": false</code>. It puts everything in one module, figures out which original files you replaced and builds the Panda profiles you asked for.</p>
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#put-the-port-together">Here's the command and what goes in each folder.</a></p>
 <p>If you need a table or model file, keep it with the car code. You can include JSON, CSV and TOML. Check what the interface actually loads on startup. Try a vehicle you didn't change too. Disable the port and make sure both are back where they started.</p>
 <h3 id="i-changed-more-than-the-car-folder">I changed more than the car folder<a class="headerlink" href="#i-changed-more-than-the-car-folder" title="Permanent link">&para;</a></h3>
@@ -2648,7 +2649,7 @@
 <p>You can put it in one package. Add <code>--system</code> to <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-changed-half-of-starpilot">the packing command</a>. Send the files you changed. The comma already has the rest.</p>
 <p>That covers the UI, messages, parameters, manager, services, shared libraries and vehicle code. If you changed Panda or a header it uses, include the profiles for the boards you tested. The launcher, updater, recovery code and Panda transport stay with StarPilot.</p>
 <p>Only changing the UI? Keep <code>--system</code> and leave off <code>--platform</code> and <code>--dashcam</code>. You can include the images, icons and sounds your changes use. Give new sounds their own filenames. <a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-only-changed-the-ui">Here's what goes where</a>.</p>
-<p>If you're exporting a whole branch, add <code>--runtime-only</code> to <code>export</code>. Check the list of tests, docs and development files it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.</p>
+<p>If you're exporting a whole branch, use <code>export</code> with <code>--runtime-only</code> and your choice of <code>--experimental true</code> or <code>--experimental false</code>. Check the list of tests, docs and development files it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.</p>
 <p>Run <code>stage</code> first, check the merged files and make sure manager still confirms startup. Run <code>python3 catalog.py --starpilot ../StarPilot</code> in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5, or 6 if it adds a new safety mode. Older versions of ZeroG won't load it.</p>
 <p>Test a clean install. Disable it and restart. Check that StarPilot works both ways before you ask anybody else to try it.</p>
 <h3 id="can-my-module-have-its-own-buttons-in-galaxy">Can my module have its own buttons in Galaxy?<a class="headerlink" href="#can-my-module-have-its-own-buttons-in-galaxy" title="Permanent link">&para;</a></h3>
@@ -2699,7 +2700,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 04:21:12 UTC">December 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 04:38:50 UTC">December 31, 2026</span>
   </span>
 
     
