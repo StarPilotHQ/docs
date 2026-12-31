@@ -2883,7 +2883,7 @@
 <h2 id="can-i-save-my-setup-before-i-try-something">Can I save my setup before I try something?<a class="headerlink" href="#can-i-save-my-setup-before-i-try-something" title="Permanent link">&para;</a></h2>
 <p>Park, connect directly to Galaxy and open <strong>ZeroG → Installed → Saved setups &amp; recovery</strong>. Give your setup a name and tap <strong>Save setup</strong>. If you decide you liked it better yesterday, tap <strong>Restore</strong> next to the one you want.</p>
 <p>We keep five recent restore points. You can also keep eight named setups. <strong>Clear history</strong> leaves the named ones alone. To delete one of those, tap <strong>Remove</strong> next to its name.</p>
-<p>Restoring brings back the modules and their regular settings. It doesn't rewind StarPilot or undo changes a module made to other files. Add any missing sources again. ZeroG checks the saved packages against your current version and rebuilds what it needs. You may have to enter private fields again.</p>
+<p>Restoring brings back the modules and their regular settings. It doesn't rewind StarPilot or undo changes a module made to other files. Add any missing sources again. ZeroG checks the saved packages against your current version and rebuilds what it needs. Restore points leave private fields alone. If you cleared a password or uninstalled the module, restoring a setup won't bring that password back.</p>
 <h3 id="how-do-i-figure-out-which-one-broke-it">How do I figure out which one broke it?<a class="headerlink" href="#how-do-i-figure-out-which-one-broke-it" title="Permanent link">&para;</a></h3>
 <p>If you can get into Galaxy, save your setup first. Tap <strong>Troubleshoot</strong> to see which modules ZeroG can turn off together. It leaves the vehicle stack and the packages it needs alone. Confirm, restart if prompted and try the same thing again. If the problem went away, restore your setup and check the group you just turned off. If you still have the problem, try the next group.</p>
 <p>Can't get past the boot logo? Use <a href="#stuck-at-the-logo-or-looking-at-a-traceback">Safe Mode</a>.</p>
@@ -3094,7 +3094,7 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
 <li>Use up to 24 controls per module. Give each one a unique ID of up to 48 characters. Start with a letter and stick to English letters, numbers and underscores. Labels can be 80 characters and optional descriptions can be 240.</li>
 <li>A toggle needs a boolean default. A select needs 2 to 16 different choices of up to 64 characters each and a default from that list.</li>
 <li>Sliders use whole numbers from -1,000,000 to 1,000,000. Use a positive step that lands on both the default and the maximum when you count up from the minimum.</li>
-<li>Use <code>text</code> for a regular field up to 192 characters. For a webhook URL that includes a token, use <code>secret</code> with an empty default. A service can read up to 1,024 characters with <code>context.secret(key)</code>. Enter it directly in Galaxy on a trusted network. Save a blank value to clear it. The module can read it. Keep it out of logs and messages.</li>
+<li>Use <code>text</code> for a regular field up to 192 characters. For a webhook URL that includes a token, use <code>secret</code> with an empty default. A service can read up to 1,024 characters with <code>context.secret(key)</code>. Enter it directly in Galaxy on a trusted network. Updates from the same source keep the value as long as the package ID, setting ID and <code>secret</code> type stay the same. Save a blank value to clear it. The module and its updates can read it. Keep it out of logs and messages.</li>
 <li>Keep the ID and type the same between versions. If the old value still fits, the update keeps it. Otherwise it uses your new default.</li>
 </ul>
 <h3 id="using-an-agent">Using an agent<a class="headerlink" href="#using-an-agent" title="Permanent link">&para;</a></h3>
@@ -3124,7 +3124,7 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 30, 2026 21:52:26 UTC">December 30, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 02:58:46 UTC">December 31, 2026</span>
   </span>
 
     
