@@ -67,7 +67,7 @@ Park, connect directly to Galaxy and open **ZeroG → Installed → Saved setups
 
 We keep five recent restore points. You can also keep eight named setups. **Clear history** leaves the named ones alone. To delete one of those, tap **Remove** next to its name.
 
-Restoring brings back the modules and their regular settings. It doesn't rewind StarPilot or undo changes a module made to other files. Add any missing sources again. ZeroG checks the saved packages against your current version and rebuilds what it needs. You may have to enter private fields again.
+Restoring brings back the modules and their regular settings. It doesn't rewind StarPilot or undo changes a module made to other files. Add any missing sources again. ZeroG checks the saved packages against your current version and rebuilds what it needs. Restore points leave private fields alone. If you cleared a password or uninstalled the module, restoring a setup won't bring that password back.
 
 ### How do I figure out which one broke it?
 
@@ -397,7 +397,7 @@ Run `python3 catalog.py` again and commit the updated catalog. Galaxy draws the 
 - Use up to 24 controls per module. Give each one a unique ID of up to 48 characters. Start with a letter and stick to English letters, numbers and underscores. Labels can be 80 characters and optional descriptions can be 240.
 - A toggle needs a boolean default. A select needs 2 to 16 different choices of up to 64 characters each and a default from that list.
 - Sliders use whole numbers from -1,000,000 to 1,000,000. Use a positive step that lands on both the default and the maximum when you count up from the minimum.
-- Use `text` for a regular field up to 192 characters. For a webhook URL that includes a token, use `secret` with an empty default. A service can read up to 1,024 characters with `context.secret(key)`. Enter it directly in Galaxy on a trusted network. Save a blank value to clear it. The module can read it. Keep it out of logs and messages.
+- Use `text` for a regular field up to 192 characters. For a webhook URL that includes a token, use `secret` with an empty default. A service can read up to 1,024 characters with `context.secret(key)`. Enter it directly in Galaxy on a trusted network. Updates from the same source keep the value as long as the package ID, setting ID and `secret` type stay the same. Save a blank value to clear it. The module and its updates can read it. Keep it out of logs and messages.
 - Keep the ID and type the same between versions. If the old value still fits, the update keeps it. Otherwise it uses your new default.
 
 ### Using an agent
