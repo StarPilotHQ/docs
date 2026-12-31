@@ -122,9 +122,13 @@ If a package comes off our list, it doesn't uninstall itself. You can still turn
 
 Open the package and tap **Share package**. Send the link or copy it. Whoever gets it can paste the whole thing into **Add source** in Galaxy. They get to look at the same version you did and decide if they want it. If the branch has moved and Galaxy can't find that copy, grab a new link.
 
-### Try a beta
+### Try another branch
 
-If a developer gives you `owner/repo@beta`, add it like any other source. Go back to **Browse** and turn on **Show betas**. If you already have the regular version installed, disable it before trying the beta from another branch. You can switch back the same way.
+Every package from the sources you’ve added shows up in **Browse**. Adding another branch won’t change what’s installed.
+
+Want to try a developer’s testing branch? Tap **Add source** and enter `owner/repo@testing`, using the branch name they gave you. If you have both branches in Galaxy, open the package and pick the branch and version you want. Check the branch on the review screen before installing.
+
+If you already have the regular copy installed, disable it first. To switch back, disable the test copy and enable the regular one. Each branch keeps its own settings.
 
 **Experimental** is a separate warning. Check the release notes before you try it. You'll have to confirm you're okay with the risk even if you've installed something else from that same developer.
 
@@ -338,7 +342,7 @@ For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder 
 
 [Here's the walkthrough with the file formats and examples](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md). If you're working on a car, look at [the four files in the Intrepid port](https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car). Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.
 
-Want to let people try an update without replacing the one everybody else uses? Leave the working copy on `main` and put the test copy on `beta`. You can also mark an individual module with `"channel": "beta"`. Use `"experimental": true` if you need the extra warning on either channel. Put what might break in `notes`.
+Want a few people to try an update? Keep the working copy on `main`, put the changes on `testing` and build `zerog.json` on both branches. Give your testers `owner/repo@testing`. If the module needs a warning, set `"experimental": true` and explain what might break in `notes`.
 
 Want to share a port without waiting for us to add it? [Package it as an experimental vehicle port](./zerog-ports.md#making-your-own-port) and give people your repo and branch. A plain source package only tracks compatibility.
 
