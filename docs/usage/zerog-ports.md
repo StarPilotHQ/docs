@@ -100,7 +100,7 @@ If we change what a function does, you'll still need to test yours. A hook runs 
 
 Yes. Say you want to record something while you drive, do the math when you park and use the result on your next drive. That can all go in one module.
 
-Open ZeroG Studio **on your computer**. Choose **+ New module → controller**, check **workers** and click **Create files**. If you already have a module, you can [add just the workers](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-one-module-run-two-background-processes).
+Open ZeroG Studio **on your computer**. Choose **+ New module → controller**, check **workers**, choose **Yes** or **No** under **Experimental?** and click **Create files**. If you already have a module, you can [add just the workers](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#can-one-module-run-two-background-processes).
 
 - `worker_capture.py` runs while you're driving.
 - `worker_process.py` runs while you're parked. It can pick up the last batch the first worker saved.
@@ -137,8 +137,10 @@ The decoder runs separately, only on the vehicles you list and only when StarPil
 Use the latest `catalog.py` from the example ZeroG repo. In a separate StarPilot checkout, fetch your branch and leave the StarPilot release you're building for checked out. Then run this from your ZeroG repo with your own module ID, branch and vehicle.
 
 ```sh
-python3 catalog.py --starpilot ../StarPilot --system MODULE_ID --from FEATURE_BRANCH --platform PLATFORM_ID
+python3 catalog.py --starpilot ../StarPilot --system MODULE_ID --experimental true --from FEATURE_BRANCH --platform PLATFORM_ID
 ```
+
+Choose `--experimental true` to show the **Experimental** label or `--experimental false` to leave it off. The command requires one of the two.
 
 That grabs your committed changes, checks them against the release and puts the package in your catalog. Check the name, author and description before you push. They come from your last commit.
 
@@ -146,7 +148,7 @@ Leave off the platform for a UI change. If you're changing Panda, use the full b
 
 ### My changes are in a few different folders
 
-That's fine. You can keep them separate while you work on them. Run `pack-port` from the exact StarPilot version you're building for. Give it each source folder, your package info and the platforms you're adding. It puts everything in one module, figures out which original files you replaced and builds the Panda profiles you asked for.
+That's fine. You can keep them separate while you work on them. Run `pack-port` from the exact StarPilot version you're building for. Give it each source folder, your package info and the platforms you're adding. Your metadata file must include `"experimental": true` or `"experimental": false`. It puts everything in one module, figures out which original files you replaced and builds the Panda profiles you asked for.
 
 [Here's the command and what goes in each folder.](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#put-the-port-together)
 
@@ -166,7 +168,7 @@ That covers the UI, messages, parameters, manager, services, shared libraries an
 
 Only changing the UI? Keep `--system` and leave off `--platform` and `--dashcam`. You can include the images, icons and sounds your changes use. Give new sounds their own filenames. [Here's what goes where](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#what-if-i-only-changed-the-ui).
 
-If you're exporting a whole branch, add `--runtime-only` to `export`. Check the list of tests, docs and development files it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.
+If you're exporting a whole branch, use `export` with `--runtime-only` and your choice of `--experimental true` or `--experimental false`. Check the list of tests, docs and development files it left in your repo. Run those yourself. A system package can be up to 32 MiB including pictures.
 
 Run `stage` first, check the merged files and make sure manager still confirms startup. Run `python3 catalog.py --starpilot ../StarPilot` in your ZeroG repo with the path to the checkout you built against. A system package makes the whole catalog format 5, or 6 if it adds a new safety mode. Older versions of ZeroG won't load it.
 

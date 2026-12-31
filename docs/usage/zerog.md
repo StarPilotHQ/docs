@@ -130,7 +130,7 @@ Want to try a developer’s testing branch? Tap **Add source** and enter `owner/
 
 If you already have the regular copy installed, disable it first. To switch back, disable the test copy and enable the regular one. Each branch keeps its own settings.
 
-The developer decides whether to put **Experimental** on a package. Check the release notes either way. Galaxy still tells you what the package can access before you install it.
+Every developer has to tell us whether their package is experimental. We show **Experimental** when they choose yes. Check the release notes either way. Galaxy still tells you what the package can access before you install it.
 
 ## What does “Author tested on” mean?
 
@@ -249,7 +249,7 @@ Leave the terminal open. On that same computer, open the full address it prints,
 
 Want to see what your code can do with data from the car? Open **API explorer**. You'll see the signals and hooks available in the copy of StarPilot you started Studio with.
 
-1. Under **carState**, click **vEgo**. Give the package an ID and a name, fill in the author and click **Create files**. Studio writes the Python service, the Galaxy cards and `module.json` for you.
+1. Under **carState**, click **vEgo**. Give the package an ID and a name, fill in the author and choose **Yes** or **No** under **Experimental?**. Click **Create files**. Studio writes the Python service, the Galaxy cards and `module.json` for you.
 2. Open **Replay** and read the generated service. The numbers in **Sample inputs** are made up. For `vEgo` they're in meters per second. Change a few, click **Fill events** and look at what the service will receive.
 3. Once you've reviewed the code, check the box and click **Run once → View output**. Drag the slider. The chart and the Galaxy card show what the service returned at that point. You can do all of this with the comma unplugged.
 
@@ -309,11 +309,11 @@ To try another change, edit the files on your computer, click **Reload files** i
 
 ### How do I try it without sending everybody ten updates?
 
-Prefer the terminal? Studio is optional. From your `ZeroG` folder with the Python environment active, set `ID` to your module ID and `DEVICE` to your SSH host. For a dashboard, run the following. Skip `create` for an existing module.
+Prefer the terminal? Studio is optional. From your `ZeroG` folder with the Python environment active, set `ID` to your module ID and `DEVICE` to your SSH host. For a dashboard, run the following. Skip `create` for an existing module. Every module needs an explicit choice. Use `--experimental true` to show the **Experimental** label or `--experimental false` to leave it off.
 
 ```sh
 export STARPILOT=../StarPilot
-python zerog.py create "$ID" --kind dashboard
+python zerog.py create "$ID" --experimental true --kind dashboard
 python zerog.py test "$ID"
 python zerog.py preview "$ID" --live
 ```
@@ -342,7 +342,7 @@ For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder 
 
 [Here's the walkthrough with the file formats and examples](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md). If you're working on a car, look at [the four files in the Intrepid port](https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car). Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.
 
-Want a few people to try an update? Keep the working copy on `main`, put the changes on `testing` and build `zerog.json` on both branches. Give your testers `owner/repo@testing`. In `module.json`, set `"experimental": true` to show the **Experimental** label or `"experimental": false` to leave it off. Both show up in Browse. If you change it on a published package, bump the version and rebuild the catalog.
+Want a few people to try an update? Keep the working copy on `main`, put the changes on `testing` and build `zerog.json` on both branches. Give your testers `owner/repo@testing`. Both branches show up in Browse. Every `module.json` must include `"experimental": true` or `"experimental": false`. If you have an older module, check that the field is there. Leave the quotes off the value. If you change it on a published package, bump the version and rebuild the catalog.
 
 Older versions of StarPilot require `true` for extensions, hooks, radar, vehicle and system ports, and model lists. If you support older devices, check the catalog against those releases before you publish.
 
