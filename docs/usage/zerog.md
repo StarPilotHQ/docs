@@ -61,6 +61,20 @@ Open **Galaxy → ZeroG → Installed** and tap **Settings** on the module's car
 
 Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.
 
+## Can I run a module from my steering wheel?
+
+If the author gave it a shortcut, yes. Install the module, enable it and restart if prompted. Then, while parked, open **Wheel Controls** in Galaxy.
+
+1. Tap **Set up** under **Quick Select**.
+2. Pick a slot, open **Control** and look under **ZeroG**. Choose the action and turn on **Enabled**.
+3. Go back and assign that Quick Select number to a button. If you used slot 2, pick **Quick Select 2**.
+
+Leave **Show onroad** off if you only want the button. You can put a different shortcut on a long press if your car has that option. Changing a slot changes every button assigned to it.
+
+On a supported Tesla, pick the shortcut directly on the right scroll wheel's nudge or hold. The car's fixed controls stay assigned.
+
+If you don't see the action, check that the module and its service are enabled. A button that only works while parked in Galaxy won't show up here.
+
 ## Can I save my setup before I try something?
 
 Park, connect directly to Galaxy and open **ZeroG → Installed → Saved setups & recovery**. Give your setup a name and tap **Save setup**. If you decide you liked it better yesterday, tap **Restore** next to the one you want.
@@ -387,6 +401,36 @@ Yes. A background service can publish a small update and another service from th
 ### List the StarPilot versions you tested
 
 Add `"testedOn": ["7.1.5"]` to your module's `module.json`. Put each version you actually tried in that list and run `python3 catalog.py` again. It's optional. When you release an update, make sure the list still applies to that version of your module.
+
+### Steering wheel buttons and Quick Select
+
+In Studio, open **Manifest → Wheel buttons and Quick Select** on a module with a service. Choose **always** or **driving** under **Run service**. Click **+ Add shortcut**, enter an ID and a label, then save. Studio adds the event and the permission. You still write what the button does in `files/extension/service.py`.
+
+If you're editing `module.json` yourself, merge these fields into `extension`. Keep the events and permissions you already use.
+
+```json
+{
+  "version": 1,
+  "access": ["python", "actions"],
+  "service": {
+    "mode": "driving",
+    "events": ["shortcut"],
+    "shortcuts": {"toggle_overlay": "Toggle overlay"}
+  }
+}
+```
+
+Inside your existing `handle(event, data, context)`, check `event == "shortcut"` and `data["id"] == "toggle_overlay"`. Pick an ID you'll keep. You can change the label later without making everyone reassign their buttons.
+
+To test it on your computer, replay this line in Studio.
+
+```json
+{"event":"shortcut","data":{"id":"toggle_overlay"}}
+```
+
+On the comma, enable the module and restart if prompted. In Galaxy, go to **Wheel Controls → Set up**, pick the action under **ZeroG** and enable its Quick Select slot. Assign that number to a supported button. On a supported Tesla, select the action directly for a right wheel nudge or hold.
+
+You can offer up to eight shortcuts per service. Leave anything that needs the car to be parked on its regular Galaxy `action`. A shortcut runs onroad and a press can be dropped if your service is busy or unavailable.
 
 ### Give your module a settings section
 
