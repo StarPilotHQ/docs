@@ -2561,7 +2561,6 @@
 
 
 <h1 id="zerog-vehicle-ports">ZeroG vehicle ports<a class="headerlink" href="#zerog-vehicle-ports" title="Permanent link">&para;</a></h1>
-<p>If you want to see how a port works, install the <a href="../zerog/#yes-the-2003-dodge-intrepid">2003 Dodge Intrepid</a>. It shows up in Vehicle Settings and loads its own interface. It only runs in Dashcam Mode.</p>
 <h2 id="can-i-install-a-port-we-havent-added">Can I install a port we haven't added?<a class="headerlink" href="#can-i-install-a-port-we-havent-added" title="Permanent link">&para;</a></h2>
 <p>Yes. You can add a developer's repo yourself even if we haven't put it in Browse.</p>
 <ol>
@@ -2574,7 +2573,7 @@
 <h2 id="does-it-change-anything-on-my-other-car">Does it change anything on my other car?<a class="headerlink" href="#does-it-change-anything-on-my-other-car" title="Permanent link">&para;</a></h2>
 <p>It can. If Galaxy says <strong>Replaces shared driving code for all vehicles</strong>, those files load on every car you use with that comma. The list of supported vehicles doesn't keep the code from running on a different car. If you're moving the comma to another car and you're unsure, switch to <strong>Auto</strong>, disable the port and restart first.</p>
 <h2 id="does-it-change-panda">Does it change Panda?<a class="headerlink" href="#does-it-change-panda" title="Permanent link">&para;</a></h2>
-<p>On the Intrepid, no. <strong>Rebuild Panda</strong> builds the application that came with StarPilot and checks the port again.</p>
+<p>It depends on the port. If it uses the firmware that comes with StarPilot, <strong>Rebuild Panda</strong> checks the build and leaves the board alone.</p>
 <p>If the developer added code that runs when Panda starts, Galaxy says <strong>Changes Panda board startup</strong>. It runs every time that firmware starts. The comma runs checks, builds the application from source and compares it with the hashes the developer published. If the build fails or the hashes don't match, your previous install stays put. A matching hash doesn't tell you whether the code is safe.</p>
 <p><strong>Leave the vehicle off and keep the comma powered through the restart.</strong> StarPilot checks the connected boards before writing firmware. If the port needs a build for another board or a different wake setting, the developer needs to include it.</p>
 <h2 id="why-does-it-say-full-system-access">Why does it say full system access?<a class="headerlink" href="#why-does-it-say-full-system-access" title="Permanent link">&para;</a></h2>
@@ -2700,7 +2699,7 @@
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 04:38:50 UTC">December 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 06:32:38 UTC">January 1, 2027</span>
   </span>
 
     
