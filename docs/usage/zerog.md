@@ -109,7 +109,9 @@ Want it on the car screen too? Open the **StarPort** layout, pick the card and c
 
 ## Which version of ZeroG do I have?
 
-Open **ZeroG → Sources**. You'll see your ZeroG level next to your StarPilot version. If a package needs a higher level, update StarPilot, then tap **Check all sources**. You can still install the other packages from that repo.
+Open **Galaxy → ZeroG**. The number next to ZeroG is the version on your comma. Under **Sources** you can see both versions, for example **ZeroG v1.0.0 · StarPilot 7.1.5**. The number on a package belongs to that package.
+
+If a module needs a newer ZeroG, update StarPilot, then tap **Check all sources**. The other packages in the repo are still available.
 
 **Tested on** tells you which StarPilot versions the author tried. You can try another version. If a required hook is missing, ZeroG stops the install. Already up to date? Send that error to the author.
 
@@ -246,7 +248,9 @@ This saves a copy of the broken list on the comma and gives you an empty one. Yo
 
 ## Make your own module
 
-Studio picks the minimum ZeroG level from the features you use. For a round road card, go to **Manifest → Display cards**, choose **Round** and set the diameter. A 54 px circle uses `"shape": "round", "size": 54` in the `road` view. Leave the size blank to use the defaults. The user can change it later in Colors & Layout.
+Usually you can leave **Minimum ZeroG version** blank in Studio. We already check which features and hooks your module uses. If you need a change that first shipped in a particular version of ZeroG, enter the oldest version that works. In `module.json` that's `"minZeroG": "1.0.0"`. Use **Tested on** for the StarPilot versions you've tried.
+
+For a round road card, go to **Manifest → Display cards**, choose **Round** and set the diameter. A 54 px circle uses `"shape": "round", "size": 54` in the `road` view. Leave the size blank to use the defaults. The user can change it later in Colors & Layout.
 
 A service or worker has eight seconds to answer the first time it starts, including imports. After that it gets two seconds per reply. Keep each worker step under two seconds, including the first one.
 
