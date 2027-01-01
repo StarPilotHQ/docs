@@ -1,6 +1,6 @@
 ---
 title: ZeroG
-description: Install a ZeroG module in Galaxy, try the Dodge Intrepid example, recover from a bad boot or publish your own module.
+description: Install a ZeroG module in Galaxy, recover from a bad boot or publish your own module.
 ---
 
 # ZeroG
@@ -176,15 +176,11 @@ Turning a module off can take a while too. ZeroG has to rebuild what's left with
 
 [What merges, what happens to Panda and how rollback works](./zerog-ports.md#what-if-two-modules-change-the-same-file)
 
-## Yes, the 2003 Dodge Intrepid
+## What if I installed a vehicle port?
 
-We wanted an example you could actually install and find in the vehicle list. It registers a vehicle and loads its own interface. **It's Dashcam Mode only.** It won't detect an Intrepid, steer it or run cruise control.
+If you picked the car in **Vehicle Settings**, switch back to **Auto** before you disable or uninstall the port. Restart while parked.
 
-1. Install **Dodge Intrepid Port** and restart the comma while parked. Give it a chance to finish checking the port.
-2. Open **Vehicle Settings** and look for **Dodge Intrepid**. You can select it to try the example.
-3. When you're done, switch back to **Auto** before you disable or uninstall the port. Restart again to go back to the vehicle software that came with StarPilot.
-
-On the Intrepid, **Rebuild Panda** checks the build and leaves the firmware on the board alone. An external port can include its own Panda changes. Galaxy tells you before you install one that updates the board.
+Some ports include Panda changes. Galaxy tells you before you install one that updates the board.
 
 If you see [**Full system access**](./zerog-ports.md#why-does-it-say-full-system-access), the package can change what runs on the entire comma. Make sure you trust the owner before you tap **Install**. Their code can run during the build. Stay parked and keep power connected.
 
@@ -354,7 +350,7 @@ Keep `zerog.py`, `catalog.py`, `studio.py` and `studio.html` together. Remove th
 
 For a sound, replace `modules/sad-trombone/files/engage.wav`, rename the folder and change the ID in `module.json` to match. Run `python3 catalog.py` from the top of the repo. Commit the files **and** the `zerog.json` it generates. Push, then add your own username in Galaxy and try it. Bump the version and rerun the script each time you change it.
 
-[Here's the walkthrough with the file formats and examples](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md). If you're working on a car, look at [the four files in the Intrepid port](https://github.com/firestar5683/ZeroG/tree/main/modules/dodge-intrepid/files/opendbc_repo/opendbc/car). Keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.
+[Here's the walkthrough with the file formats and examples](https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md). If you're working on a car, keep the same folder structure you have in StarPilot. The exporter in the walkthrough records which versions of the original files you changed.
 
 Want a few people to try an update? Keep the working copy on `main`, put the changes on `testing` and build `zerog.json` on both branches. Give your testers `owner/repo@testing`. Both branches show up in Browse. Every `module.json` must include `"experimental": true` or `"experimental": false`. If you have an older module, check that the field is there. Leave the quotes off the value. If you change it on a published package, bump the version and rebuild the catalog.
 

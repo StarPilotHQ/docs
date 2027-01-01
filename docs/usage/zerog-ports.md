@@ -5,8 +5,6 @@ description: Install an external vehicle port, check a Panda build and get back 
 
 # ZeroG vehicle ports
 
-If you want to see how a port works, install the [2003 Dodge Intrepid](./zerog.md#yes-the-2003-dodge-intrepid). It shows up in Vehicle Settings and loads its own interface. It only runs in Dashcam Mode.
-
 ## Can I install a port we haven't added?
 
 Yes. You can add a developer's repo yourself even if we haven't put it in Browse.
@@ -24,7 +22,7 @@ It can. If Galaxy says **Replaces shared driving code for all vehicles**, those 
 
 ## Does it change Panda?
 
-On the Intrepid, no. **Rebuild Panda** builds the application that came with StarPilot and checks the port again.
+It depends on the port. If it uses the firmware that comes with StarPilot, **Rebuild Panda** checks the build and leaves the board alone.
 
 If the developer added code that runs when Panda starts, Galaxy says **Changes Panda board startup**. It runs every time that firmware starts. The comma runs checks, builds the application from source and compares it with the hashes the developer published. If the build fails or the hashes don't match, your previous install stays put. A matching hash doesn't tell you whether the code is safe.
 
