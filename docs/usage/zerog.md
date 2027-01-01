@@ -99,6 +99,20 @@ Open **ZeroG → Installed** and tap the module. If it has a page of its own, yo
 
 **Settings** on the module's card still takes you straight to its switches. If your comma starts getting slow, open **Module activity** on its detail page. You'll see whether the background job is running, how much CPU and memory it's used and how long its slowest call took. Those numbers cover the job itself. Code running inside a different StarPilot process counts toward that process.
 
+If a worker stops, open **Module activity** while connected directly to your comma. When there's an error, you'll see the last few lines there. Read them before posting a screenshot. A module can print private information.
+
+## Can I resize a ZeroG card?
+
+Open **Galaxy → Colors & Layout** and pick the card under **Edit**. A round card has one size slider. For a rectangle, change the width and height or drag the corner. Save it. Big and Small keep their own sizes and positions.
+
+Want it on the car screen too? Open the **StarPort** layout, pick the card and check **Show on StarPort**. Move it where you want it and save. It starts off, even if you already have the card on your comma. Keep it clear of other widgets. Alerts and prompts take priority.
+
+## Which version of ZeroG do I have?
+
+Open **ZeroG → Sources**. You'll see your ZeroG level next to your StarPilot version. If a package needs a higher level, update StarPilot, then tap **Check all sources**. You can still install the other packages from that repo.
+
+**Tested on** tells you which StarPilot versions the author tried. You can try another version. If a required hook is missing, ZeroG stops the install. Already up to date? Send that error to the author.
+
 ## Somebody sent me their repo
 
 Tap **Add source** and pick GitHub or GitLab. Paste the link or type `owner/repo`. For the example repo, that's `firestar5683/ZeroG`. Galaxy uses the repo's default branch.
@@ -231,6 +245,10 @@ If the list itself is damaged, restart while parked. Connect directly to the com
 This saves a copy of the broken list on the comma and gives you an empty one. You'll need to add your sources and install your packages again. Your other StarPilot settings stay put. If you just need to turn off a bad module, use **Exit Safe Mode** instead.
 
 ## Make your own module
+
+Studio picks the minimum ZeroG level from the features you use. For a round road card, go to **Manifest → Display cards**, choose **Round** and set the diameter. A 54 px circle uses `"shape": "round", "size": 54` in the `road` view. Leave the size blank to use the defaults. The user can change it later in Colors & Layout.
+
+A service or worker has eight seconds to answer the first time it starts, including imports. After that it gets two seconds per reply. Keep each worker step under two seconds, including the first one.
 
 **ZeroG Studio runs on your computer. Galaxy runs on your comma.** You can open both in the same browser. Write the code in your usual editor, try it in Studio, then use Galaxy to install it on the comma.
 
