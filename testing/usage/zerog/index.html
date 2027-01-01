@@ -901,6 +901,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#can-i-run-a-module-from-my-steering-wheel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I run a module from my steering wheel?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-i-save-my-setup-before-i-try-something" class="md-nav__link">
     <span class="md-ellipsis">
       Can I save my setup before I try something?
@@ -1193,6 +1202,15 @@
   <a href="#list-the-starpilot-versions-you-tested" class="md-nav__link">
     <span class="md-ellipsis">
       List the StarPilot versions you tested
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#steering-wheel-buttons-and-quick-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      Steering wheel buttons and Quick Select
     </span>
   </a>
   
@@ -2508,6 +2526,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#can-i-run-a-module-from-my-steering-wheel" class="md-nav__link">
+    <span class="md-ellipsis">
+      Can I run a module from my steering wheel?
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#can-i-save-my-setup-before-i-try-something" class="md-nav__link">
     <span class="md-ellipsis">
       Can I save my setup before I try something?
@@ -2806,6 +2833,15 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#steering-wheel-buttons-and-quick-select" class="md-nav__link">
+    <span class="md-ellipsis">
+      Steering wheel buttons and Quick Select
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#give-your-module-a-settings-section" class="md-nav__link">
     <span class="md-ellipsis">
       Give your module a settings section
@@ -2880,6 +2916,16 @@
 <h2 id="module-settings">Module settings<a class="headerlink" href="#module-settings" title="Permanent link">&para;</a></h2>
 <p>Open <strong>Galaxy → ZeroG → Installed</strong> and tap <strong>Settings</strong> on the module's card. You'll only see that button if the module has something you can change.</p>
 <p>Make changes while parked. If it's a vehicle port, restart the comma to apply them. Disabling a module keeps your settings. Uninstalling it clears them. If you’re just tracking someone’s source, there's nothing running to configure.</p>
+<h2 id="can-i-run-a-module-from-my-steering-wheel">Can I run a module from my steering wheel?<a class="headerlink" href="#can-i-run-a-module-from-my-steering-wheel" title="Permanent link">&para;</a></h2>
+<p>If the author gave it a shortcut, yes. Install the module, enable it and restart if prompted. Then, while parked, open <strong>Wheel Controls</strong> in Galaxy.</p>
+<ol>
+<li>Tap <strong>Set up</strong> under <strong>Quick Select</strong>.</li>
+<li>Pick a slot, open <strong>Control</strong> and look under <strong>ZeroG</strong>. Choose the action and turn on <strong>Enabled</strong>.</li>
+<li>Go back and assign that Quick Select number to a button. If you used slot 2, pick <strong>Quick Select 2</strong>.</li>
+</ol>
+<p>Leave <strong>Show onroad</strong> off if you only want the button. You can put a different shortcut on a long press if your car has that option. Changing a slot changes every button assigned to it.</p>
+<p>On a supported Tesla, pick the shortcut directly on the right scroll wheel's nudge or hold. The car's fixed controls stay assigned.</p>
+<p>If you don't see the action, check that the module and its service are enabled. A button that only works while parked in Galaxy won't show up here.</p>
 <h2 id="can-i-save-my-setup-before-i-try-something">Can I save my setup before I try something?<a class="headerlink" href="#can-i-save-my-setup-before-i-try-something" title="Permanent link">&para;</a></h2>
 <p>Park, connect directly to Galaxy and open <strong>ZeroG → Installed → Saved setups &amp; recovery</strong>. Give your setup a name and tap <strong>Save setup</strong>. If you decide you liked it better yesterday, tap <strong>Restore</strong> next to the one you want.</p>
 <p>We keep five recent restore points. You can also keep eight named setups. <strong>Clear history</strong> leaves the named ones alone. To delete one of those, tap <strong>Remove</strong> next to its name.</p>
@@ -3087,6 +3133,25 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
 <p><a href="https://github.com/firestar5683/ZeroG/blob/main/HOWTO.md#service-inputs">How to subscribe to messages and CAN frames</a></p>
 <h3 id="list-the-starpilot-versions-you-tested">List the StarPilot versions you tested<a class="headerlink" href="#list-the-starpilot-versions-you-tested" title="Permanent link">&para;</a></h3>
 <p>Add <code>"testedOn": ["7.1.5"]</code> to your module's <code>module.json</code>. Put each version you actually tried in that list and run <code>python3 catalog.py</code> again. It's optional. When you release an update, make sure the list still applies to that version of your module.</p>
+<h3 id="steering-wheel-buttons-and-quick-select">Steering wheel buttons and Quick Select<a class="headerlink" href="#steering-wheel-buttons-and-quick-select" title="Permanent link">&para;</a></h3>
+<p>In Studio, open <strong>Manifest → Wheel buttons and Quick Select</strong> on a module with a service. Choose <strong>always</strong> or <strong>driving</strong> under <strong>Run service</strong>. Click <strong>+ Add shortcut</strong>, enter an ID and a label, then save. Studio adds the event and the permission. You still write what the button does in <code>files/extension/service.py</code>.</p>
+<p>If you're editing <code>module.json</code> yourself, merge these fields into <code>extension</code>. Keep the events and permissions you already use.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">&quot;version&quot;</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">&quot;access&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;python&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;actions&quot;</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">&quot;service&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">&quot;mode&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;driving&quot;</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">&quot;events&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;shortcut&quot;</span><span class="p">],</span>
+<span class="w">    </span><span class="nt">&quot;shortcuts&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">&quot;toggle_overlay&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;Toggle overlay&quot;</span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>Inside your existing <code>handle(event, data, context)</code>, check <code>event == "shortcut"</code> and <code>data["id"] == "toggle_overlay"</code>. Pick an ID you'll keep. You can change the label later without making everyone reassign their buttons.</p>
+<p>To test it on your computer, replay this line in Studio.</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span><span class="nt">&quot;event&quot;</span><span class="p">:</span><span class="s2">&quot;shortcut&quot;</span><span class="p">,</span><span class="nt">&quot;data&quot;</span><span class="p">:{</span><span class="nt">&quot;id&quot;</span><span class="p">:</span><span class="s2">&quot;toggle_overlay&quot;</span><span class="p">}}</span>
+</code></pre></div>
+<p>On the comma, enable the module and restart if prompted. In Galaxy, go to <strong>Wheel Controls → Set up</strong>, pick the action under <strong>ZeroG</strong> and enable its Quick Select slot. Assign that number to a supported button. On a supported Tesla, select the action directly for a right wheel nudge or hold.</p>
+<p>You can offer up to eight shortcuts per service. Leave anything that needs the car to be parked on its regular Galaxy <code>action</code>. A shortcut runs onroad and a press can be dropped if your service is busy or unavailable.</p>
 <h3 id="give-your-module-a-settings-section">Give your module a settings section<a class="headerlink" href="#give-your-module-a-settings-section" title="Permanent link">&para;</a></h3>
 <p>If your module does five things, somebody's going to want two of them. Give them a switch for each feature that can work on its own. If one needs another turned on, say so right there.</p>
 <p>For a bigger project, keep related switches together. People get to them by tapping <strong>Settings</strong> on your module under <strong>ZeroG → Installed</strong>. Try turning one feature off and make sure the others keep working.</p>
@@ -3127,7 +3192,7 @@ python<span class="w"> </span>zerog.py<span class="w"> </span>preview<span class
     <span class="md-icon" title="Last update">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 13.1c-.1 0-.3.1-.4.2l-1 1 2.1 2.1 1-1c.2-.2.2-.6 0-.8l-1.3-1.3c-.1-.1-.2-.2-.4-.2m-1.9 1.8-6.1 6V23h2.1l6.1-6.1zM12.5 7v5.2l4 2.4-1 1L11 13V7zM11 21.9c-5.1-.5-9-4.8-9-9.9C2 6.5 6.5 2 12 2c5.3 0 9.6 4.1 10 9.3-.3-.1-.6-.2-1-.2s-.7.1-1 .2C19.6 7.2 16.2 4 12 4c-4.4 0-8 3.6-8 8 0 4.1 3.1 7.5 7.1 7.9l-.1.2z"/></svg>
     </span>
-    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="December 31, 2026 04:38:50 UTC">December 31, 2026</span>
+    <span class="git-revision-date-localized-plugin git-revision-date-localized-plugin-date" title="January 1, 2027 03:09:24 UTC">January 1, 2027</span>
   </span>
 
     
